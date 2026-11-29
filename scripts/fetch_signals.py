@@ -1082,12 +1082,18 @@ def collect_yc_companies(limit: int = 400) -> List[dict]:
                 name, comp.get("slug") or "", root_domain
             )
             if repo_slug:
-                if repo_stars >= 500:
-                    score += 12
-                    parts.append(f"+12 active GitHub repo ({repo_slug}, {repo_stars}★)")
+                if repo_stars >= 5000:
+                    score += 20
+                    parts.append(f"+20 breakout GitHub repo ({repo_slug}, {repo_stars}★)")
+                elif repo_stars >= 1000:
+                    score += 15
+                    parts.append(f"+15 major GitHub repo ({repo_slug}, {repo_stars}★)")
+                elif repo_stars >= 100:
+                    score += 10
+                    parts.append(f"+10 active GitHub repo ({repo_slug}, {repo_stars}★)")
                 elif repo_stars >= 25:
-                    score += 7
-                    parts.append(f"+7 public GitHub repo ({repo_slug}, {repo_stars}★)")
+                    score += 6
+                    parts.append(f"+6 public GitHub repo ({repo_slug}, {repo_stars}★)")
                 else:
                     score += 3
                     parts.append(f"+3 verified GitHub org ({repo_slug})")
@@ -1207,6 +1213,86 @@ def save_seen_state(seen_items: Dict[str, dict], seen_path: Path, now_str: str) 
         "items": seen_items,
     }
     seen_path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+
+EARLY_PLATFORMS = {"Custom / Other", "Next.js Custom", "GitHub Pages"}
+ESTABLISHED_PLATFORMS = {
+    "Mintlify", "Docusaurus", "Astro / Starlight", "VitePress",
+    "Fumadocs", "MkDocs", "GitBook", "ReadMe", "Stoplight",
+    "Fern", "Hugo", "Antora", "Read the Docs", "Redocly",
+}
+
+
+def classify_opportunity_track(lead: dict, all_signals: set) -> Tuple[str, str]:
+    """
+    Assign a primary actionable track for a technical writer:
+      1. Portfolio PR       -> Open docs issue or active scaffold repo ready for a PR
+      2. Full-Time Pitch    -> Scaling team (6+) or breakout OSS (1,000★+) needing dedicated ownership
+      3. Docs Rescue        -> Traction (100★+ or 4+ people) on ad-hoc/custom docs or mid-migration
+      4. 0→1 Contract       -> Lean/early team with greenfield or brand-new docs
+    Returns (track_label, action_hint).
+    """
+    stars = int(lead.get("stars") or 0)
+    team_size = _as_int(lead.get("team_size"))
+    platform = lead.get("platform") or "Greenfield / None"
+    has_repo = bool(lead.get("repo"))
+    has_domain = bool(lead.get("domain"))
+    detail = lead.get("detail") or ""
+
+    # 1. Portfolio PR: concrete open documentation issue on a public repo
+    if "DOC_ISSUE_OPEN" in all_signals and has_repo:
+        return (
+            "Portfolio PR",
+            "Scoped open docs issue on a public repo—ideal for a visible pull request.",
+        )
+
+    # 2. Full-Time Pitch: org/repo scale where engineering can no longer own docs part-time
+    if (
+        (team_size is not None and team_size >= 6 and (has_repo or has_domain))
+        or (stars >= 1000 and (team_size is None or team_size >= 4))
+    ):
+        scale_note = f"team of {team_size}" if team_size else f"{stars:,}★ repo"
+        return (
+            "Full-Time Pitch",
+            f"Scaling org ({scale_note})—reach out to founders/eng leadership about a founding writer role.",
+        )
+
+    # 3. Docs Rescue / Migration: active migration commit OR growing project stuck on ad-hoc docs
+    if "DOCS_CONFIG_ADDED" in all_signals and MIGRATION_LANG.search(detail):
+        return (
+            "Docs Rescue",
+            "Active docs migration underway—offer architecture review or migration assistance.",
+        )
+    if platform in EARLY_PLATFORMS and (
+        stars >= 100 or (team_size is not None and team_size >= 4)
+    ):
+        return (
+            "Docs Rescue",
+            f"Growing traction on {platform}—pitch restructuring into a maintainable docs-as-code pipeline.",
+        )
+
+    # 4. 0→1 Contract: lean team or new launch needing foundational docs setup
+    if platform == "Greenfield / None" and (has_domain or has_repo):
+        return (
+            "0→1 Contract",
+            "No public docs detected yet—pitch a fixed-scope quickstart, IA, and toolchain setup.",
+        )
+    if "DOCS_CONFIG_ADDED" in all_signals:
+        return (
+            "0→1 Contract",
+            f"Fresh {platform} scaffold—offer a short contract to build out core guides and IA.",
+        )
+
+    # Fallback for established-platform lean teams or unverified hosted subdomains
+    if platform in ESTABLISHED_PLATFORMS and (team_size is not None and team_size <= 5):
+        return (
+            "0→1 Contract",
+            f"Lean team on early {platform} setup—offer fractional help scaling core user journeys.",
+        )
+
+    return (
+        "0→1 Contract",
+        "Early-stage developer product—reach out to offer foundational documentation help.",
+    )
 
 
 def merge_with_existing_state(
@@ -1347,6 +1433,7 @@ def merge_with_existing_state(
                 lead["score"] = min(115, lead["score"] + 10)
                 lead["score_breakdown"] += f" · +10 historical multi-signal ({', '.join(sorted(combined_signals))})"
 
+
         # Apply encounter-count influence to score
         if seen_count >= 10 and star_delta == 0:
             lead["score"] = max(20, lead["score"] - 10)
@@ -1382,6 +1469,10 @@ def merge_with_existing_state(
         all_recorded_signals = sorted(
             distinct_signals | set((prev or {}).get("signal_types") or [])
         )
+        track, track_hint = classify_opportunity_track(lead, set(all_recorded_signals))
+        lead["opportunity_track"] = track
+        lead["opportunity_hint"] = track_hint
+
         seen_items[k] = {
             "name": lead.get("name", ""),
             "url": lead.get("url", ""),
@@ -1395,6 +1486,7 @@ def merge_with_existing_state(
             "last_score": lead["score"],
             "platform": lead.get("platform", "Greenfield / None"),
             "signal_types": all_recorded_signals,
+            "opportunity_track": track,
         }
 
         merged_leads.append(lead)

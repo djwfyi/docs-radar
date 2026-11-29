@@ -13,12 +13,24 @@
 {{ $newCount := 0 }}
 {{ $highScoreCount := 0 }}
 {{ $greenfieldCount := 0 }}
+{{ $portfolioCount := 0 }}
+{{ $contractCount := 0 }}
+{{ $rescueCount := 0 }}
+{{ $fullTimeCount := 0 }}
+
 {{ range $leads }}
   {{ $plat := .platform | default "Greenfield / None" }}
   {{ $isGreenfield := or (eq .doc_status "missing") (eq $plat "Greenfield / None") }}
+  {{ $track := .opportunity_track | default "0→1 Contract" }}
+
   {{ if .is_new }}{{ $newCount = add $newCount 1 }}{{ end }}
   {{ if ge .score 80 }}{{ $highScoreCount = add $highScoreCount 1 }}{{ end }}
   {{ if $isGreenfield }}{{ $greenfieldCount = add $greenfieldCount 1 }}{{ end }}
+
+  {{ if eq $track "Portfolio PR" }}{{ $portfolioCount = add $portfolioCount 1 }}{{ end }}
+  {{ if eq $track "0→1 Contract" }}{{ $contractCount = add $contractCount 1 }}{{ end }}
+  {{ if eq $track "Docs Rescue" }}{{ $rescueCount = add $rescueCount 1 }}{{ end }}
+  {{ if eq $track "Full-Time Pitch" }}{{ $fullTimeCount = add $fullTimeCount 1 }}{{ end }}
 {{ end }}
 
 <section class="radar-wrap">
@@ -106,28 +118,40 @@
   </details>
 
   <div class="controls-bar">
-    <div class="filter-buttons" role="group" aria-label="Signal filters">
-      <button type="button" class="filter-btn active" data-filter="ALL">All ({{ len $leads }})</button>
-      <button type="button" class="filter-btn" data-filter="NEW">New</button>
-      <button type="button" class="filter-btn" data-filter="GREENFIELD">Greenfield</button>
-      <button type="button" class="filter-btn" data-filter="DOC_ISSUE_OPEN">Open Issues</button>
-      <button type="button" class="filter-btn" data-filter="DOCS_CONFIG_ADDED">Scaffold Commits</button>
-      <button type="button" class="filter-btn" data-filter="SHOW_HN_DEVTOOL">Show HN</button>
-      <button type="button" class="filter-btn" data-filter="YC_BATCH">YC Batch</button>
-    </div>
+      <div class="filter-stack">
+        <div class="filter-buttons" role="group" aria-label="Opportunity track filters">
+          <span class="filter-group-label">Action Track:</span>
+          <button type="button" class="track-btn active" data-track="ALL">All Tracks</button>
+          <button type="button" class="track-btn" data-track="Portfolio PR">Portfolio PR ({{ $portfolioCount }})</button>
+          <button type="button" class="track-btn" data-track="0→1 Contract">0→1 Contract ({{ $contractCount }})</button>
+          <button type="button" class="track-btn" data-track="Docs Rescue">Docs Rescue ({{ $rescueCount }})</button>
+          <button type="button" class="track-btn" data-track="Full-Time Pitch">Full-Time Pitch ({{ $fullTimeCount }})</button>
+        </div>
 
-    <div class="filter-inputs">
-      <select id="platformFilter" aria-label="Filter by documentation platform">
-        <option value="ALL">All Platforms</option>
-      </select>
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Search project, repo, domain, detail..."
-        aria-label="Search leads"
-      />
+        <div class="filter-buttons" role="group" aria-label="Signal filters">
+          <span class="filter-group-label">Signal Source:</span>
+          <button type="button" class="filter-btn active" data-filter="ALL">All ({{ len $leads }})</button>
+          <button type="button" class="filter-btn" data-filter="NEW">New</button>
+          <button type="button" class="filter-btn" data-filter="GREENFIELD">Greenfield</button>
+          <button type="button" class="filter-btn" data-filter="DOC_ISSUE_OPEN">Open Issues</button>
+          <button type="button" class="filter-btn" data-filter="DOCS_CONFIG_ADDED">Scaffold Commits</button>
+          <button type="button" class="filter-btn" data-filter="SHOW_HN_DEVTOOL">Show HN</button>
+          <button type="button" class="filter-btn" data-filter="YC_BATCH">YC Batch</button>
+        </div>
+      </div>
+
+      <div class="filter-inputs">
+        <select id="platformFilter" aria-label="Filter by documentation platform">
+          <option value="ALL">All Platforms</option>
+        </select>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search project, repo, domain, detail..."
+          aria-label="Search leads"
+        />
+      </div>
     </div>
-  </div>
 
   <div class="results-status">
     Showing <strong id="visibleCount">{{ len $leads }}</strong> of <strong>{{ len $leads }}</strong> leads
@@ -172,13 +196,21 @@
         {{ $scoreClass := "score-mid" }}
         {{ if ge .score 80 }}{{ $scoreClass = "score-high" }}{{ else if lt .score 60 }}{{ $scoreClass = "score-low" }}{{ end }}
 
+        {{ $track := .opportunity_track | default "0→1 Contract" }}
+        {{ $trackHint := .opportunity_hint | default "" }}
+        {{ $trackSlug := "contract" }}
+        {{ if eq $track "Portfolio PR" }}{{ $trackSlug = "portfolio" }}
+        {{ else if eq $track "Docs Rescue" }}{{ $trackSlug = "rescue" }}
+        {{ else if eq $track "Full-Time Pitch" }}{{ $trackSlug = "fulltime" }}{{ end }}
+
         <tr
           class="lead-row"
+          data-track="{{ $track }}"
           data-signal="{{ $sigType }}"
           data-platform="{{ $platform }}"
           data-new="{{ if .is_new }}true{{ else }}false{{ end }}"
           data-greenfield="{{ if $isGreenfield }}true{{ else }}false{{ end }}"
-          data-search="{{ lower (printf "%s %s %s %s %s %s %s" (.name | default "") (.repo | default "") (.domain | default "") $sigSummary (.description | default "") $platform (.language | default "")) }}"
+          data-search="{{ lower (printf "%s %s %s %s %s %s %s %s" (.name | default "") (.repo | default "") (.domain | default "") $sigSummary (.description | default "") $platform (.language | default "") $track) }}"
         >
           <td class="col-score">
             <span class="score-badge {{ $scoreClass }}" title="{{ $tip }}">{{ .score }}</span>
@@ -210,7 +242,10 @@
           </td>
 
           <td class="col-signal">
-            <span class="signal-tag sig-{{ lower $sigType }}">{{ $sigLabel }}</span>
+            <div class="signal-badges">
+              <span class="track-badge track-{{ $trackSlug }}" title="{{ $trackHint }}">{{ $track }}</span>
+              <span class="signal-tag sig-{{ lower $sigType }}">{{ $sigLabel }}</span>
+            </div>
             {{ if $sigSummary }}
               <div class="signal-summary">{{ $sigSummary }}</div>
             {{ end }}
@@ -546,11 +581,76 @@
     font-size: 0.82rem;
     color: #4b5563;
   }
+  .filter-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .filter-group-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6b7280;
+      align-self: center;
+      min-width: 5.5rem;
+    }
+    .track-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: #374151;
+      transition: all 0.12s ease;
+    }
+    .track-btn:hover {
+      background: #f3f4f6;
+    }
+    .track-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+    .signal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.3rem;
+    }
+    .track-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      cursor: help;
+    }
+    .track-portfolio {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .track-contract {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .track-rescue {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .track-fulltime {
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+    }
 </style>
 
 <script>
   (function () {
     const rows = Array.from(document.querySelectorAll(".lead-row"));
+    const trackBtns = Array.from(document.querySelectorAll(".track-btn"));
     const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
     const platformSelect = document.getElementById("platformFilter");
     const searchInput = document.getElementById("searchInput");
@@ -571,8 +671,17 @@
         platformSelect.appendChild(opt);
       });
 
-    // Restore initial state from URL query parameters (?signal=...&platform=...&q=...)
+    // Restore initial state from URL query parameters (?track=...&signal=...&platform=...&q=...)
     const params = new URLSearchParams(window.location.search);
+
+    let activeTrack = params.get("track") || "ALL";
+    if (!trackBtns.some((b) => b.dataset.track === activeTrack)) {
+      activeTrack = "ALL";
+    }
+    trackBtns.forEach((b) => {
+      b.classList.toggle("active", b.dataset.track === activeTrack);
+    });
+
     let activeFilter = params.get("signal") || "ALL";
     if (!filterBtns.some((b) => b.dataset.filter === activeFilter)) {
       activeFilter = "ALL";
@@ -593,6 +702,7 @@
 
     function syncUrlState() {
       const next = new URLSearchParams();
+      if (activeTrack !== "ALL") next.set("track", activeTrack);
       if (activeFilter !== "ALL") next.set("signal", activeFilter);
       if (platformSelect.value !== "ALL") next.set("platform", platformSelect.value);
       const q = searchInput.value.trim();
@@ -611,6 +721,9 @@
       let shown = 0;
 
       rows.forEach((row) => {
+        const matchesTrack =
+          activeTrack === "ALL" || row.dataset.track === activeTrack;
+
         const matchesSignal =
           activeFilter === "ALL" ||
           (activeFilter === "NEW" && row.dataset.new === "true") ||
@@ -623,7 +736,7 @@
         const matchesSearch =
           !query || (row.dataset.search || "").includes(query);
 
-        const visible = matchesSignal && matchesPlatform && matchesSearch;
+        const visible = matchesTrack && matchesSignal && matchesPlatform && matchesSearch;
         row.style.display = visible ? "" : "none";
         if (visible) shown++;
       });
@@ -631,6 +744,15 @@
       visibleCountEl.textContent = shown;
       syncUrlState();
     }
+
+    trackBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        trackBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTrack = btn.dataset.track;
+        applyFilters();
+      });
+    });
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
