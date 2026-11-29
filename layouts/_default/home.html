@@ -27,6 +27,7 @@
     th { background: #f8f9fa; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: #4b5563; }
     .badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; background: #eef2ff; color: #3730a3; margin-bottom: 0.25rem; }
     .badge-new { background: #dcfce7; color: #166534; }
+    .badge-early { background: #ede9fe; color: #5b21b6; }
     .badge-delta { background: #fef3c7; color: #92400e; }
     .badge-platform { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .badge-greenfield { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
@@ -50,12 +51,12 @@
     <details class="scoring-guide">
       <summary>How scores are calculated</summary>
       <div class="scoring-grid">
-        <div class="scoring-item"><strong>80–115 · High-Traction Show HN:</strong> Developer-tool launch on HN (45 base + up to 35 HN traction + 20 greenfield / 15 active docs).</div>
-        <div class="scoring-item"><strong>65–85 · YC Batch Company:</strong> Recent YC startup (W24–S26) in dev/infra/AI (50 base + 20 greenfield or 15 active docs).</div>
-        <div class="scoring-item"><strong>50–100 · Core Docs Config:</strong> Repo (≥25★ or org) added Mintlify, Starlight, Docusaurus, Fumadocs, VitePress, MkDocs, Hugo, or Antora (50 base + up to 25★ traction + 15 domain).</div>
+        <div class="scoring-item"><strong>80–115 · High-Traction Show HN:</strong> Developer-tool launch on HN (45 base + up to 35 HN traction + 20 greenfield / 15 active / 10 unverified docs).</div>
+        <div class="scoring-item"><strong>60–85 · YC Batch Company:</strong> YC startup from the last 6 batches in dev-facing categories (50 base + 20 greenfield / 15 active / 10 unverified docs + 10 early-stage: newest 4 batches, team ≤15 + 5 dev-facing tags).</div>
+        <div class="scoring-item"><strong>50–110 · Docs Setup / Migration:</strong> Repo (≥25★ or org, under 3 years old) with a recent commit adding or migrating to Mintlify, Starlight, Docusaurus, Fumadocs, VitePress, MkDocs, or Antora (50 base + up to 25★ traction + 15 domain + 10 migration language).</div>
         <div class="scoring-item"><strong>40–95 · Open Docs / Drift Issue:</strong> Repo (≥15★ or org) with an open docs/drift issue (40 base + up to 30★ traction + 15 help wanted + 10 live docs).</div>
-        <div class="scoring-item"><strong>35–70 · AI / Linter Config:</strong> Repo added <code>llms.txt</code> or <code>.vale.ini</code> (35 base + up to 20★ traction + 15 domain).</div>
-        <div class="scoring-item"><strong>Modifiers:</strong> <code>+10</code> multi-signal match, <code>+5/+10</code> recurring across runs (3×/5× seen) or rising stars, <code>-10</code> stale (10× seen, 0★ gained).</div>
+        <div class="scoring-item"><strong>35–70 · AI / Linter Setup:</strong> Repo with a recent commit adding <code>llms.txt</code> or Vale (35 base + up to 20★ traction + 15 domain).</div>
+        <div class="scoring-item"><strong>Modifiers:</strong> <code>+10</code> multi-signal match, <code>+5/+10</code> recurring across weekly runs (3×/5× seen) or rising stars, <code>-10</code> stale (10× seen, 0★ gained).</div>
       </div>
     </details>
   </header>
@@ -66,11 +67,11 @@
       <div class="filter-group" id="filter-buttons">
         <button class="filter-btn active" data-filter="ALL">All Signals</button>
         <button class="filter-btn" data-filter="NEW">New This Run</button>
-        <button class="filter-btn" data-filter="DOCS_CONFIG_ADDED">Docs Configs</button>
+        <button class="filter-btn" data-filter="DOCS_CONFIG_ADDED">Docs Setup / Migration</button>
         <button class="filter-btn" data-filter="DOC_ISSUE_OPEN">Open Issues</button>
         <button class="filter-btn" data-filter="YC_BATCH">YC Batch</button>
         <button class="filter-btn" data-filter="SHOW_HN_DEVTOOL">Show HN</button>
-        <button class="filter-btn" data-filter="REDDIT_MENTION">Reddit</button>
+        <button class="filter-btn" data-filter="EARLY">YC Early-Stage</button>
       </div>
       <div class="right-controls">
         <select id="platform-filter" class="platform-select" aria-label="Filter by docs platform">
@@ -99,6 +100,7 @@
             data-type="{{ .signal_type }}"
             data-platform="{{ $plat }}"
             data-new="{{ if .is_new }}true{{ else }}false{{ end }}"
+            data-early="{{ if .early_stage }}true{{ else }}false{{ end }}"
             data-search="{{ lower .name }} {{ lower .domain }} {{ lower $plat }} {{ lower .detail }} {{ lower .signal_type }}">
           <td>
             <span class="score" title="{{ $tip }}">{{ .score }}</span>
@@ -126,6 +128,7 @@
           </td>
           <td>
             {{ if .is_new }}<span class="badge badge-new">NEW</span><br>{{ end }}
+            {{ if .early_stage }}<span class="badge badge-early">EARLY-STAGE</span><br>{{ end }}
             <span class="badge">{{ .signal_type }}</span>
           </td>
           <td>{{ .detail }}</td>
@@ -178,6 +181,7 @@
           const matchesFilter =
             activeFilter === 'ALL' ||
             (activeFilter === 'NEW' && isNew) ||
+            (activeFilter === 'EARLY' && row.dataset.early === 'true') ||
             type.includes(activeFilter);
 
           const matchesPlatform =

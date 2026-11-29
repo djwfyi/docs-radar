@@ -14,6 +14,7 @@ import re
 import socket
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
@@ -32,7 +33,7 @@ except ImportError:
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 HEADERS = {
-    "User-Agent": "DocsOpportunityScout/3.1",
+    "User-Agent": "DocsOpportunityScout/3.2",
     "Accept": "application/vnd.github+json",
 }
 if GITHUB_TOKEN:
@@ -123,6 +124,108 @@ CI_ISSUE_NOISE = re.compile(
 # Domain, DNS & Platform Detection Helpers
 # ---------------------------------------------------------------------------
 
+HOSTED_SUFFIXES = (
+    "github.io", "vercel.app", "netlify.app", "pages.dev", "fly.dev",
+    "onrender.com", "railway.app", "herokuapp.com", "web.app",
+    "firebaseapp.com", "webflow.io", "framer.website", "framer.app",
+    "notion.site", "streamlit.app", "hf.space",
+)
+
+# These are signals, not docs platforms, so they must never be reported as "Docs Platform".
+AUX_PLATFORMS = {"AI / llms.txt", "Vale Linter"}
+
+PARKED_HTML = re.compile(
+    r"(domain (is )?(for sale|parked)|buy this domain|this domain may be for sale|"
+    r"parked (free|domain)|sedo\.com|hugedomains)",
+    re.IGNORECASE,
+)
+
+# Commit-message filters for the docs setup / migration search
+SETUP_VERBS = re.compile(
+    r"\b(add(?:s|ed|ing)?|set\s?up|setup|init(?:ial\w*)?|creat(?:e|es|ed|ing)|"
+    r"introduc(?:e|es|ed|ing)|migrat\w*|switch\w*|mov(?:e|es|ed|ing)|replac\w*|"
+    r"convert\w*|port(?:s|ed|ing)?|launch\w*|scaffold\w*)\b",
+    re.IGNORECASE,
+)
+MIGRATION_LANG = re.compile(
+    r"\b(migrat\w*|switch\w*\s+(?:from|to)|mov\w+\s+(?:the\s+)?(?:docs?|documentation)\s+(?:to|from)|"
+    r"replac\w+|convert\w*|port\w*\s+to)\b",
+    re.IGNORECASE,
+)
+DEP_NOISE = re.compile(
+    r"(^(chore|build|fix|ci)\(deps|^bump\b|^update dependency|^deps?:|dependabot|renovate)",
+    re.IGNORECASE,
+)
+
+# Word-boundary matching (the old substring match let "ai" hit "email", "retail", "maintenance"...)
+YC_DEV_TERMS = re.compile(
+    r"\b(developers?|dev[- ]?tools?|apis?|sdks?|cli|infrastructure|infra|open[- ]source|"
+    r"devops|observability|databases?|inference|llms?|mcp|agents?|sandbox(?:es)?|cloud)\b",
+    re.IGNORECASE,
+)
+YC_EARLY_STAGE_BATCHES = 4   # newest N batches (~12 months)
+YC_EARLY_STAGE_MAX_TEAM = 15
+
+
+def hosted_subdomain_host(raw_url: str) -> Optional[str]:
+    """Return the host if the URL lives on a free/hosted subdomain (github.io, vercel.app, ...)."""
+    if not raw_url:
+        return None
+    if not raw_url.startswith(("http://", "https://")):
+        raw_url = "https://" + raw_url
+    try:
+        host = urlparse(raw_url).netloc.lower().split(":")[0]
+    except Exception:
+        return None
+    for suffix in HOSTED_SUFFIXES:
+        if host == suffix or host.endswith("." + suffix):
+            return host
+    return None
+
+
+def _fetch(url: str, timeout: int = 3) -> Optional[requests.Response]:
+    try:
+        return requests.get(
+            url, timeout=timeout, allow_redirects=True,
+            headers={"User-Agent": HEADERS["User-Agent"]},
+        )
+    except Exception:
+        return None
+
+
+def _looks_parked(text: str) -> bool:
+    return bool(PARKED_HTML.search((text or "")[:4000]))
+
+
+def gh_get(url: str, params: Optional[dict] = None, timeout: int = 10, label: str = "") -> Optional[requests.Response]:
+    """GitHub GET that logs failures (the old code swallowed them) and waits out rate limits once."""
+    tag = label or url
+    for attempt in range(2):
+        try:
+            r = requests.get(url, headers=HEADERS, params=params, timeout=timeout)
+        except Exception as exc:
+            print(f"[!] {tag}: request error: {exc}", file=sys.stderr)
+            return None
+        if r.status_code in (403, 429) and attempt == 0:
+            wait = 30
+            retry_after = r.headers.get("Retry-After", "")
+            reset = r.headers.get("X-RateLimit-Reset", "")
+            if retry_after.isdigit():
+                wait = int(retry_after)
+            elif reset.isdigit():
+                wait = max(1, int(reset) - int(time.time()))
+            wait = min(wait + 1, 90)
+            print(f"[!] {tag}: HTTP {r.status_code}, sleeping {wait}s then retrying", file=sys.stderr)
+            time.sleep(wait)
+            continue
+        if r.status_code != 200:
+            if r.status_code != 404:
+                print(f"[!] {tag}: HTTP {r.status_code} {r.text[:160]!r}", file=sys.stderr)
+            return None
+        return r
+    return None
+
+
 def infer_platform_from_text(text: str) -> Optional[str]:
     """Detect canonical docs platform from issue titles, descriptions, or HTML."""
     if not text:
@@ -153,7 +256,7 @@ def extract_root_domain(raw_url: str) -> Optional[str]:
         "youtube.com", "ycombinator.com", "discord.gg", "discord.com",
         "vercel.app", "netlify.app", "github.io", "pages.dev",
     )
-    if any(host == d or host.endswith("." + d) for d in ignored_roots):
+    if hosted_subdomain_host(host) or any(host == d or host.endswith("." + d) for d in ignored_roots):
         return None
 
     prefixes = ("www.", "docs.", "doc.", "developer.", "developers.", "api.", "app.", "help.")
@@ -207,18 +310,35 @@ def resolve_cname(hostname: str) -> Optional[str]:
 
 
 def detect_platform_from_html(snippet: str) -> str:
-    """Infer doc generator from lightweight HTML markers."""
+    """Infer doc generator from lightweight HTML markers (aux signals are not platforms)."""
     inferred = infer_platform_from_text(snippet)
-    return inferred if inferred else "Custom / Other"
+    if inferred and inferred not in AUX_PLATFORMS:
+        return inferred
+    return "Custom / Other"
 
 
-def probe_docs_infrastructure(root_domain: Optional[str]) -> Tuple[str, str, bool]:
+def probe_docs_infrastructure(
+    root_domain: Optional[str],
+    site_url: Optional[str] = None,
+) -> Tuple[str, str, Optional[bool]]:
     """
     Check docs-specific subdomains and /docs path on root_domain.
     Returns: (detected_platform, evidence_note, has_active_docs)
+    has_active_docs is True (docs found), False (checked, none found) or
+    None (could not verify: hosted subdomain, or an SPA that serves one shell for every route).
     """
     if not root_domain:
+        host = hosted_subdomain_host(site_url or "")
+        if host:
+            return (
+                "Unknown (hosted subdomain)",
+                f"Hosted on {host}; no custom domain, docs not probed",
+                None,
+            )
         return ("Greenfield / None", "No custom domain listed", False)
+
+    root_resp = _fetch(f"https://{root_domain}")
+    root_snip = root_resp.text[:5000] if root_resp is not None and root_resp.status_code == 200 else ""
 
     subdomains = [
         f"docs.{root_domain}",
@@ -230,56 +350,46 @@ def probe_docs_infrastructure(root_domain: Optional[str]) -> Tuple[str, str, boo
     for sub in subdomains:
         cname = resolve_cname(sub)
         if not cname:
+            # Docs hosted behind A records (no CNAME) were previously invisible.
+            resp = _fetch(f"https://{sub}")
+            if (
+                resp is not None
+                and resp.status_code == 200
+                and not _looks_parked(resp.text)
+                and resp.text[:5000] != root_snip  # wildcard DNS serving the marketing site
+            ):
+                plat = detect_platform_from_html(resp.text[:8000])
+                return (plat, f"Live {sub} (A-record hosting)", True)
             continue
 
         if any(park in cname for park in PARKING_CNAME_FRAGMENTS):
             return (
                 "Greenfield / None",
-                f"{sub} points to registrar parking ({cname}) — no docs site yet",
+                f"{sub} points to registrar parking ({cname}); no docs site yet",
                 False,
             )
 
         for sig, plat in CNAME_PLATFORM_MAP.items():
             if sig in cname:
-                return (
-                    plat,
-                    f"Active {sub} CNAME -> {cname}",
-                    True,
-                )
-
-        try:
-            get_resp = requests.get(f"https://{sub}", timeout=3, headers={"User-Agent": HEADERS["User-Agent"]})
-            if get_resp.status_code == 200:
-                plat = detect_platform_from_html(get_resp.text[:5000])
                 return (plat, f"Active {sub} CNAME -> {cname}", True)
-        except Exception:
-            pass
 
-        return (
-            "Custom / Other",
-            f"Active {sub} CNAME -> {cname}",
-            True,
-        )
+        get_resp = _fetch(f"https://{sub}")
+        if get_resp is not None and get_resp.status_code == 200:
+            plat = detect_platform_from_html(get_resp.text[:8000])
+            return (plat, f"Active {sub} CNAME -> {cname}", True)
 
-    try:
-        resp = requests.head(
-            f"https://{root_domain}/docs",
-            timeout=3,
-            allow_redirects=True,
-            headers={"User-Agent": HEADERS["User-Agent"]},
-        )
-        if resp.status_code == 200 and "/docs" in resp.url:
-            body_snippet = ""
-            try:
-                get_resp = requests.get(resp.url, timeout=3, headers={"User-Agent": HEADERS["User-Agent"]})
-                body_snippet = get_resp.text[:5000]
-            except Exception:
-                pass
+        return ("Custom / Other", f"Active {sub} CNAME -> {cname}", True)
 
-            platform = detect_platform_from_html(body_snippet)
-            return (platform, f"Live /docs endpoint at {resp.url}", True)
-    except Exception:
-        pass
+    docs_resp = _fetch(f"https://{root_domain}/docs")
+    if docs_resp is not None and docs_resp.status_code == 200 and "/docs" in docs_resp.url:
+        body = docs_resp.text[:5000]
+        if root_snip and body == root_snip:
+            return (
+                "Custom / Other",
+                f"/docs on {root_domain} returns the homepage shell (SPA or soft 404); docs unverified",
+                None,
+            )
+        return (detect_platform_from_html(body), f"Live /docs endpoint at {docs_resp.url}", True)
 
     return ("Greenfield / None", f"No docs subdomain or /docs route detected on {root_domain}", False)
 
@@ -298,13 +408,8 @@ def probe_github_repo_platform(full_name: str) -> Optional[str]:
 
 def fetch_github_repo_meta(full_name: str) -> Optional[dict]:
     """Fetch repository metadata dict from GitHub API."""
-    try:
-        r = requests.get(f"https://api.github.com/repos/{full_name}", headers=HEADERS, timeout=6)
-        if r.status_code == 200:
-            return r.json()
-    except Exception:
-        pass
-    return None
+    r = gh_get(f"https://api.github.com/repos/{full_name}", timeout=6, label=f"repo meta {full_name}")
+    return r.json() if r is not None else None
 
 
 # ---------------------------------------------------------------------------
@@ -329,7 +434,7 @@ def is_early_stage_repo(repo_data: dict) -> bool:
         try:
             created_dt = datetime.datetime.fromisoformat(created_str.replace("Z", "+00:00"))
             age_days = (datetime.datetime.now(datetime.timezone.utc) - created_dt).days
-            if age_days > 365 * 7:
+            if age_days > 365 * 3:
                 return False
         except Exception:
             pass
@@ -377,41 +482,73 @@ def check_org_size_ok(owner_login: str, cache: dict) -> bool:
 # Collectors (Rebalanced Scoring: Base + Traction + Docs Opportunity)
 # ---------------------------------------------------------------------------
 
+def platform_from_commit_message(first_line: str) -> Optional[str]:
+    """For 'Migrate docs from X to Y' the target platform (Y) is the signal, so look after 'to/with/using' first."""
+    m = re.search(r"\b(?:to|with|using)\s+(.+)$", first_line, re.IGNORECASE)
+    if m:
+        plat = infer_platform_from_text(m.group(1))
+        if plat:
+            return plat
+    return infer_platform_from_text(first_line)
+
+
 def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
-    """Search GitHub code for newly added documentation framework configs."""
+    """
+    Find repos whose recent commits add or migrate docs tooling.
+
+    GitHub code search has no date qualifiers, so the old `pushed:>date` queries
+    could not work. Commit search does support dates, and messages like
+    "Add Mintlify docs" or "Migrate docs to Docusaurus" are a direct setup /
+    migration signal.
+    """
     leads: List[dict] = []
     seen_repos = set()
     org_cache: Dict[str, bool] = {}
     since_date = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days_back)).strftime("%Y-%m-%d")
 
     queries = [
-        ("mint.json", "Mintlify", "core"),
-        ("docs.json mintlify", "Mintlify", "core"),
-        ("redocly.yaml", "Redocly", "core"),
-        ("docusaurus.config", "Docusaurus", "core"),
-        ("mkdocs.yml", "MkDocs", "core"),
+        ("mintlify", "Mintlify", "core"),
+        ("docusaurus", "Docusaurus", "core"),
+        ("mkdocs", "MkDocs", "core"),
         ("vitepress", "VitePress", "core"),
-        ("@astrojs/starlight", "Astro / Starlight", "core"),
+        ("starlight docs", "Astro / Starlight", "core"),
         ("fumadocs", "Fumadocs", "core"),
-        ("antora-playbook.yml", "Antora", "core"),
-        ("hugo.toml", "Hugo", "core"),
-        ("filename:llms.txt", "AI / llms.txt", "aux"),
-        ("filename:.vale.ini", "Vale Linter", "aux"),
+        ("antora", "Antora", "core"),
+        ("llms.txt", "AI / llms.txt", "aux"),
+        ("vale linter", "Vale Linter", "aux"),
+        ("migrate docs", "", "core"),
+        ("migrate documentation", "", "core"),
+        ("move docs to", "", "core"),
+        ("switch docs to", "", "core"),
     ]
 
     for q_term, default_platform, tier in queries:
-        url = "https://api.github.com/search/code"
-        params = {"q": f"{q_term} pushed:>{since_date}", "per_page": 25}
-        try:
-            resp = requests.get(url, headers=HEADERS, params=params, timeout=10)
-            if resp.status_code != 200:
-                continue
-            items = resp.json().get("items", [])
-        except Exception:
+        resp = gh_get(
+            "https://api.github.com/search/commits",
+            params={
+                "q": f"{q_term} committer-date:>{since_date}",
+                "sort": "committer-date",
+                "order": "desc",
+                "per_page": 30,
+            },
+            label=f"commit search '{q_term}'",
+        )
+        time.sleep(2)  # commit search allows roughly 30 requests/minute
+        if resp is None:
             continue
 
-        for item in items:
-            repo = item.get("repository", {})
+        for item in resp.json().get("items", []):
+            commit = item.get("commit") or {}
+            message = (commit.get("message") or "").strip()
+            first_line = message.splitlines()[0] if message else ""
+            author = item.get("author") or {}
+            commit_author_name = (commit.get("author") or {}).get("name", "") or ""
+            if author.get("type") == "Bot" or "[bot]" in commit_author_name.lower():
+                continue
+            if DEP_NOISE.search(first_line) or not SETUP_VERBS.search(first_line):
+                continue
+
+            repo = item.get("repository") or {}
             full_name = repo.get("full_name")
             if not full_name or full_name in seen_repos:
                 continue
@@ -428,14 +565,20 @@ def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
                 continue
 
             stars = meta.get("stargazers_count", 0)
-            file_path = item.get("path", "")
             homepage = meta.get("homepage") or ""
             root_domain = extract_root_domain(homepage)
+
+            platform = (
+                platform_from_commit_message(first_line)
+                or default_platform
+                or probe_github_repo_platform(full_name)
+                or "Custom / Other"
+            )
 
             parts = []
             if tier == "core":
                 score = 50
-                parts.append(f"50 base ({default_platform} config)")
+                parts.append(f"50 base ({platform} setup/migration commit)")
                 if stars >= 1000:
                     score += 25
                     parts.append(f"+25 high traction ({stars}★)")
@@ -450,7 +593,7 @@ def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
                     parts.append("+15 custom domain")
             else:
                 score = 35
-                parts.append(f"35 base ({default_platform} config)")
+                parts.append(f"35 base ({platform} commit)")
                 if stars >= 250:
                     score += 20
                     parts.append(f"+20 traction ({stars}★)")
@@ -461,8 +604,12 @@ def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
                     score += 15
                     parts.append("+15 custom domain")
 
+            if MIGRATION_LANG.search(first_line):
+                score += 10
+                parts.append("+10 migration language in commit")
+
             desc = (meta.get("description") or "").strip()
-            detail = f"Detected `{file_path}` ({stars}★)."
+            detail = f'Commit: "{first_line[:110]}" ({stars}★).'
             if desc:
                 detail += f" {desc}"
 
@@ -471,10 +618,10 @@ def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
                 "domain": root_domain or "",
                 "repo": full_name.lower(),
                 "stars": stars,
-                "url": meta.get("html_url", f"https://github.com/{full_name}"),
+                "url": item.get("html_url") or meta.get("html_url", f"https://github.com/{full_name}"),
                 "signal_type": "DOCS_CONFIG_ADDED",
                 "category": "tooling_trend",
-                "platform": default_platform,
+                "platform": platform,
                 "score": min(score, 115),
                 "score_breakdown": " · ".join(parts),
                 "detail": detail[:260],
@@ -502,18 +649,14 @@ def collect_github_doc_issues(days_back: int = 14) -> List[dict]:
     ]
 
     for q in search_queries:
-        try:
-            resp = requests.get(
-                "https://api.github.com/search/issues",
-                headers=HEADERS,
-                params={"q": q, "sort": "created", "order": "desc", "per_page": 40},
-                timeout=10,
-            )
-            if resp.status_code != 200:
-                continue
-            items = resp.json().get("items", [])
-        except Exception:
+        resp = gh_get(
+            "https://api.github.com/search/issues",
+            params={"q": q, "sort": "created", "order": "desc", "per_page": 40},
+            label="issue search",
+        )
+        if resp is None:
             continue
+        items = resp.json().get("items", [])
 
         for issue in items:
             title = issue.get("title", "")
@@ -631,16 +774,20 @@ def collect_show_hn_devtools(days_back: int = 14) -> List[dict]:
 
         repo_slug = extract_github_repo_from_url(story_url)
         root_domain = extract_root_domain(story_url)
+        site_url = "" if repo_slug else story_url
         stars = 0
 
         if repo_slug:
             meta = fetch_github_repo_meta(repo_slug)
             if meta:
                 stars = meta.get("stargazers_count", 0)
+                homepage = meta.get("homepage") or ""
+                if homepage:
+                    site_url = homepage
                 if not root_domain:
-                    root_domain = extract_root_domain(meta.get("homepage") or "")
+                    root_domain = extract_root_domain(homepage)
 
-        platform, evidence, has_docs = probe_docs_infrastructure(root_domain)
+        platform, evidence, has_docs = probe_docs_infrastructure(root_domain, site_url=site_url)
 
         # Rebalanced Show HN Scoring: 45 base + HN traction + docs opportunity
         score = 45
@@ -657,12 +804,15 @@ def collect_show_hn_devtools(days_back: int = 14) -> List[dict]:
             score += 15
             parts.append(f"+15 HN traction ({points} pts)")
 
-        if not has_docs:
+        if has_docs is True:
+            score += 15
+            parts.append(f"+15 active {platform} docs")
+        elif has_docs is False:
             score += 20
             parts.append("+20 greenfield docs opportunity")
         else:
-            score += 15
-            parts.append(f"+15 active {platform} docs")
+            score += 10
+            parts.append("+10 docs unverified (hosted subdomain / SPA)")
 
         clean_name = title.replace("Show HN:", "").strip()
         leads.append({
@@ -682,27 +832,36 @@ def collect_show_hn_devtools(days_back: int = 14) -> List[dict]:
     return leads
 
 
-def collect_yc_companies(limit: int = 150) -> List[dict]:
-    """Fetch recent Y Combinator companies from per-batch yc-oss API endpoints."""
-    leads: List[dict] = []
+def recent_yc_batches(n: int = 6, today: Optional[datetime.date] = None) -> List[Tuple[str, str]]:
+    """Newest-first list of (label, url) for the last n YC batches, derived from today's date."""
+    today = today or datetime.date.today()
+    seasons = ["winter", "spring", "summer", "fall"]
+    month = today.month
+    idx = 0 if month <= 3 else 1 if month <= 5 else 2 if month <= 8 else 3
+    year = today.year
+    batches: List[Tuple[str, str]] = []
+    for _ in range(n):
+        batches.append((
+            f"{seasons[idx].title()} {year}",
+            f"https://yc-oss.github.io/api/batches/{seasons[idx]}-{year}.json",
+        ))
+        idx -= 1
+        if idx < 0:
+            idx, year = 3, year - 1
+    return batches
 
-    # Query the most recent YC batches directly instead of downloading all ~5,700 companies
-    batch_endpoints = [
-        ("Fall 2026", "https://yc-oss.github.io/api/batches/fall-2026.json"),
-        ("Summer 2026", "https://yc-oss.github.io/api/batches/summer-2026.json"),
-        ("Spring 2026", "https://yc-oss.github.io/api/batches/spring-2026.json"),
-        ("Winter 2026", "https://yc-oss.github.io/api/batches/winter-2026.json"),
-        ("Fall 2025", "https://yc-oss.github.io/api/batches/fall-2025.json"),
-        ("Summer 2025", "https://yc-oss.github.io/api/batches/summer-2025.json"),
-    ]
 
-    target_keywords = (
-        "developer", "b2b", "infrastructure", "ai", "api",
-        "cloud", "security", "data", "open source", "devtools",
-    )
+def _as_int(value) -> Optional[int]:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
 
+
+def collect_yc_companies(limit: int = 400) -> List[dict]:
+    """Fetch recent YC companies from per-batch yc-oss endpoints and probe their docs setup."""
     companies: List[dict] = []
-    for batch_label, url in batch_endpoints:
+    for rank, (batch_label, url) in enumerate(recent_yc_batches()):
         try:
             resp = requests.get(url, timeout=12, headers={"User-Agent": HEADERS["User-Agent"]})
             if resp.status_code != 200:
@@ -712,67 +871,114 @@ def collect_yc_companies(limit: int = 150) -> List[dict]:
             if isinstance(batch_items, list):
                 for item in batch_items:
                     item.setdefault("_batch_label", batch_label)
+                    item["_batch_rank"] = rank
                 companies.extend(batch_items)
         except Exception as exc:
             print(f"[!] YC batch fetch error ({batch_label}): {exc}", file=sys.stderr)
 
-    filtered = []
+    filtered: List[dict] = []
     for c in companies:
         if c.get("status") not in (None, "", "Active"):
             continue
-        industry = str(c.get("industry") or "")
-        subindustry = str(c.get("subindustry") or "")
-        tags = " ".join(str(t) for t in (c.get("tags") or []))
+        structured = " ".join([
+            str(c.get("industry") or ""),
+            str(c.get("subindustry") or ""),
+            " ".join(str(t) for t in (c.get("tags") or [])),
+        ])
         one_liner = str(c.get("one_liner") or "")
-        searchable = f"{industry} {subindustry} {tags} {one_liner}".lower()
+        strong = bool(YC_DEV_TERMS.search(structured))
+        if not (strong or YC_DEV_TERMS.search(one_liner)):
+            continue
+        c["_dev_strong"] = strong
+        filtered.append(c)
 
-        if any(kw in searchable for kw in target_keywords):
-            filtered.append(c)
+    # Newest batches first, dev-facing tags first, smallest teams first.
+    filtered.sort(key=lambda c: (
+        c.get("_batch_rank", 99),
+        not c.get("_dev_strong"),
+        _as_int(c.get("team_size")) if _as_int(c.get("team_size")) is not None else 999,
+    ))
+    selected = filtered[:limit]
+    print(f"    -> Matched {len(filtered)} relevant YC companies (probing {len(selected)})")
 
-    print(f"    -> Matched {len(filtered)} relevant YC companies (probing top {min(len(filtered), limit)})")
+    def build(comp: dict) -> Optional[dict]:
+        try:
+            name = comp.get("name", "Unknown")
+            website = comp.get("website") or ""
+            batch = comp.get("batch") or comp.get("_batch_label") or ""
+            one_liner = (comp.get("one_liner") or "").strip()
+            team_size = _as_int(comp.get("team_size"))
+            root_domain = extract_root_domain(website)
 
-    for comp in filtered[:limit]:
-        name = comp.get("name", "Unknown")
-        website = comp.get("website") or ""
-        batch = comp.get("batch") or comp.get("_batch_label") or ""
-        one_liner = (comp.get("one_liner") or "").strip()
-        root_domain = extract_root_domain(website)
+            platform, evidence, has_docs = probe_docs_infrastructure(root_domain, site_url=website)
 
-        platform, evidence, has_docs = probe_docs_infrastructure(root_domain)
+            score = 50
+            parts = [f"50 base (YC {batch})"]
 
-        score = 50
-        parts = [f"50 base (YC {batch})"]
+            if has_docs is True:
+                score += 15
+                parts.append(f"+15 active {platform} docs")
+            elif has_docs is False and root_domain:
+                score += 20
+                parts.append("+20 greenfield docs opportunity")
+            elif has_docs is None:
+                score += 10
+                parts.append("+10 docs unverified (hosted subdomain / SPA)")
 
-        if not has_docs and root_domain:
-            score += 20
-            parts.append("+20 greenfield docs opportunity")
-        elif has_docs:
-            score += 15
-            parts.append(f"+15 active {platform} docs")
+            early = comp.get("_batch_rank", 99) < YC_EARLY_STAGE_BATCHES and (
+                team_size is None or team_size <= YC_EARLY_STAGE_MAX_TEAM
+            )
+            if early:
+                score += 10
+                parts.append(f"+10 early-stage (recent batch, team ≤{YC_EARLY_STAGE_MAX_TEAM})")
+            if comp.get("_dev_strong"):
+                score += 5
+                parts.append("+5 dev-facing category")
 
-        detail = f"YC {batch}: {one_liner}" if one_liner else f"YC {batch}"
-        detail += f" ({evidence})"
+            detail = f"YC {batch}: {one_liner}" if one_liner else f"YC {batch}"
+            if team_size:
+                detail += f" · team of {team_size}"
+            detail += f" ({evidence})"
 
-        leads.append({
-            "name": f"{name} ({batch})",
-            "domain": root_domain or "",
-            "repo": "",
-            "stars": 0,
-            "url": website or f"https://www.ycombinator.com/companies/{comp.get('slug', '')}",
-            "signal_type": "YC_BATCH",
-            "category": "outreach_lead",
-            "platform": platform,
-            "score": min(score, 115),
-            "score_breakdown": " · ".join(parts),
-            "detail": detail,
-        })
+            return {
+                "name": f"{name} ({batch})",
+                "domain": root_domain or "",
+                "repo": "",
+                "stars": 0,
+                "url": website or f"https://www.ycombinator.com/companies/{comp.get('slug', '')}",
+                "signal_type": "YC_BATCH",
+                "category": "outreach_lead",
+                "platform": platform,
+                "batch": batch,
+                "team_size": team_size or "",
+                "early_stage": bool(early),
+                "score": min(score, 115),
+                "score_breakdown": " · ".join(parts),
+                "detail": detail,
+            }
+        except Exception as exc:
+            print(f"[!] YC probe failed for {comp.get('name')}: {exc}", file=sys.stderr)
+            return None
 
-    return leads
+    # Probes are I/O bound (DNS + HTTP), so run them concurrently.
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        results = list(pool.map(build, selected))
+    return [r for r in results if r]
 
 
 # ---------------------------------------------------------------------------
 # State Persistence, seen.json Tracking & Persistence Scoring
 # ---------------------------------------------------------------------------
+
+MIN_DAYS_BETWEEN_ENCOUNTERS = 5  # push-triggered and manual runs should not inflate seen_count
+
+
+def _days_since(date_str: Optional[str]) -> int:
+    try:
+        return (datetime.date.today() - datetime.date.fromisoformat(date_str or "")).days
+    except Exception:
+        return 999
+
 
 def canonical_lead_key(lead: dict) -> str:
     """Group multiple signals for the same startup/project by domain, repo, or URL."""
@@ -871,6 +1077,11 @@ def merge_with_existing_state(
                 primary["stars"] = secondary["stars"]
             if not primary.get("repo") and secondary.get("repo"):
                 primary["repo"] = secondary["repo"]
+            for extra in ("batch", "team_size"):
+                if not primary.get(extra) and secondary.get(extra):
+                    primary[extra] = secondary[extra]
+            if secondary.get("early_stage"):
+                primary["early_stage"] = True
 
             deduped[k] = primary
 
@@ -899,7 +1110,9 @@ def merge_with_existing_state(
             lead["is_new"] = True
             new_count += 1
         else:
-            seen_count = int(prev.get("seen_count") or 1) + 1
+            seen_count = int(prev.get("seen_count") or 1)
+            if _days_since(prev.get("last_seen")) >= MIN_DAYS_BETWEEN_ENCOUNTERS:
+                seen_count += 1
             first_seen = prev.get("first_seen") or today_str
             baseline_stars = int(prev.get("first_seen_stars") or prev.get("last_stars") or current_stars)
             star_delta = max(0, current_stars - baseline_stars) if current_stars > 0 else 0
@@ -980,32 +1193,44 @@ def merge_with_existing_state(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch documentation opportunity signals for Hugo.")
     parser.add_argument("--days", type=int, default=14, help="Lookback window in days (default: 14)")
-    parser.add_argument("--yc-limit", type=int, default=150, help="Max recent YC companies to probe (default: 150)")
+    parser.add_argument("--yc-limit", type=int, default=400, help="Max recent YC companies to probe (default: 400)")
     parser.add_argument("--out", default="data/signals.json", help="Output JSON path (default: data/signals.json)")
     parser.add_argument("--seen", default="data/seen.json", help="Persistent seen state JSON path (default: data/seen.json)")
     args = parser.parse_args()
 
     if not GITHUB_TOKEN:
-        print("[!] Warning: GITHUB_TOKEN not set. GitHub code search may return limited results.", file=sys.stderr)
+        print("[!] Warning: GITHUB_TOKEN not set. GitHub commit, issue and repo lookups may be rate-limited.", file=sys.stderr)
 
     collected: List[dict] = []
-
-    print("[1/4] Scanning GitHub for newly added docs configs...")
-    collected.extend(collect_github_docs_configs(days_back=args.days))
-
-    print("[2/4] Scanning GitHub for open documentation & drift issues...")
-    collected.extend(collect_github_doc_issues(days_back=args.days))
-
-    print("[3/4] Scanning Show HN devtool launches...")
-    collected.extend(collect_show_hn_devtools(days_back=args.days))
-
-    print("[4/4] Probing recent YC companies for docs infrastructure...")
-    collected.extend(collect_yc_companies(limit=args.yc_limit))
+    counts: Dict[str, int] = {}
+    steps = [
+        ("DOCS_CONFIG_ADDED", "Scanning GitHub commits for docs setup / migration...",
+         lambda: collect_github_docs_configs(days_back=args.days)),
+        ("DOC_ISSUE_OPEN", "Scanning GitHub for open documentation & drift issues...",
+         lambda: collect_github_doc_issues(days_back=args.days)),
+        ("SHOW_HN_DEVTOOL", "Scanning Show HN devtool launches...",
+         lambda: collect_show_hn_devtools(days_back=args.days)),
+        ("YC_BATCH", "Probing recent YC companies for docs infrastructure...",
+         lambda: collect_yc_companies(limit=args.yc_limit)),
+    ]
+    for i, (label, message, collector) in enumerate(steps, 1):
+        print(f"[{i}/{len(steps)}] {message}")
+        try:
+            got = collector()
+        except Exception as exc:
+            print(f"::warning::{label} collector crashed: {exc}")
+            got = []
+        counts[label] = len(got)
+        if not got:
+            print(f"::warning::{label} collector returned 0 leads; check the logs above")
+        collected.extend(got)
+    print(f"    collector counts: {counts}")
 
     out_path = Path(args.out)
     seen_path = Path(args.seen)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = merge_with_existing_state(collected, out_path, seen_path)
+    payload["collector_counts"] = counts
 
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"[✓] Saved {len(payload['leads'])} leads ({payload['new_count']} new; {payload['total_seen_history']} total seen) to {out_path}")
