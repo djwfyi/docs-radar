@@ -8367,6 +8367,23 @@
       ],
       "url": "https://github.com/bayleaf-ucsc/bayleaf/issues/182"
     },
+    "repo:beastry/mijiabar": {
+      "domain": "beastry.app",
+      "first_seen": "2026-11-29",
+      "first_seen_stars": 14,
+      "last_score": 65,
+      "last_seen": "2026-11-29",
+      "last_stars": 14,
+      "name": "Beastry/MijiaBar",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "beastry/mijiabar",
+      "seen_count": 1,
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "url": "https://github.com/Beastry/MijiaBar/issues/141"
+    },
     "repo:besidka/besidka": {
       "domain": "besidka.com",
       "first_seen": "2026-11-29",
@@ -8440,7 +8457,7 @@
       "first_seen_stars": 14996,
       "last_score": 82,
       "last_seen": "2026-11-29",
-      "last_stars": 14998,
+      "last_stars": 15000,
       "name": "Cactus Compute (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "GitHub Pages",
@@ -8617,6 +8634,23 @@
       ],
       "url": "https://github.com/diggerhq/opencomputer"
     },
+    "repo:doctoolchain/bausteinsicht": {
+      "domain": "doctoolchain.org",
+      "first_seen": "2026-11-29",
+      "first_seen_stars": 24,
+      "last_score": 58,
+      "last_seen": "2026-11-29",
+      "last_stars": 24,
+      "name": "docToolchain/Bausteinsicht",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "doctoolchain/bausteinsicht",
+      "seen_count": 1,
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "url": "https://github.com/docToolchain/Bausteinsicht/issues/841"
+    },
     "repo:dreamscale-labs/dreamscale-hud": {
       "domain": "dreamscalelabs.com",
       "first_seen": "2026-11-29",
@@ -8671,9 +8705,9 @@
       "domain": "experientiallabs.ai",
       "first_seen": "2026-11-29",
       "first_seen_stars": 19959,
-      "last_score": 82,
+      "last_score": 87,
       "last_seen": "2026-11-29",
-      "last_stars": 19968,
+      "last_stars": 19969,
       "name": "Experiential Labs (Summer 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
@@ -8842,7 +8876,7 @@
       "first_seen_stars": 154926,
       "last_score": 83,
       "last_seen": "2026-11-29",
-      "last_stars": 154955,
+      "last_stars": 154962,
       "name": "Graphify Labs (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -9364,7 +9398,7 @@
       "first_seen_stars": 6427,
       "last_score": 76,
       "last_seen": "2026-11-29",
-      "last_stars": 6434,
+      "last_stars": 6436,
       "name": "Phone Harness (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -9398,7 +9432,7 @@
       "first_seen_stars": 1843,
       "last_score": 76,
       "last_seen": "2026-11-29",
-      "last_stars": 1844,
+      "last_stars": 1845,
       "name": "Pomerado (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -9594,6 +9628,23 @@
         "YC_BATCH"
       ],
       "url": "https://smolmachines.com/"
+    },
+    "repo:stokaro/ptah": {
+      "domain": "ptah.run",
+      "first_seen": "2026-11-29",
+      "first_seen_stars": 21,
+      "last_score": 58,
+      "last_seen": "2026-11-29",
+      "last_stars": 21,
+      "name": "stokaro/ptah",
+      "opportunity_track": "Portfolio PR",
+      "platform": "GitHub Pages",
+      "repo": "stokaro/ptah",
+      "seen_count": 1,
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "url": "https://github.com/stokaro/ptah/issues/6951"
     },
     "repo:superserve-ai/superserve": {
       "domain": "superserve.ai",
@@ -9906,7 +9957,7 @@
       "first_seen_stars": 1773,
       "last_score": 63,
       "last_seen": "2026-11-29",
-      "last_stars": 1780,
+      "last_stars": 1782,
       "name": "WebBrain \u2013 Open-source browser agent for local LLMs (Ollama, llama.cpp)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Custom / Other",
@@ -9923,7 +9974,7 @@
       "first_seen_stars": 118,
       "last_score": 66,
       "last_seen": "2026-11-29",
-      "last_stars": 124,
+      "last_stars": 125,
       "name": "Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Astro / Starlight",
@@ -10020,6 +10071,6 @@
       "url": "https://www.ycombinator.com/companies/rubric-ai"
     }
   },
-  "total_tracked": 878,
-  "updated_at": "2026-11-29 21:37 UTC"
+  "total_tracked": 881,
+  "updated_at": "2026-11-29 22:13 UTC"
 }
