@@ -95,20 +95,20 @@ CNAME_PLATFORM_MAP = {
 }
 
 TEXT_PLATFORM_PATTERNS: List[Tuple[re.Pattern, str]] = [
-    (re.compile(r"\bmintlify\b|mint\.json", re.I), "Mintlify"),
-    (re.compile(r"\bredocly\b|\bredoc\b|redocly\.ya?ml", re.I), "Redocly"),
-    (re.compile(r"\bdocusaurus\b", re.I), "Docusaurus"),
+    (re.compile(r"\bmintlify\b|mint\.json|__mintlify|_mintlify", re.I), "Mintlify"),
+    (re.compile(r"\bredocly\b|\bredoc\b|redocly\.ya?ml|redoc-wrap", re.I), "Redocly"),
+    (re.compile(r"\bdocusaurus\b|__docusaurus", re.I), "Docusaurus"),
     (re.compile(r"\bstarlight\b|@astrojs/starlight", re.I), "Astro / Starlight"),
-    (re.compile(r"\bvitepress\b", re.I), "VitePress"),
-    (re.compile(r"\bfumadocs\b", re.I), "Fumadocs"),
-    (re.compile(r"\bmkdocs\b", re.I), "MkDocs"),
-    (re.compile(r"\bgitbook\b", re.I), "GitBook"),
-    (re.compile(r"\breadme\.io\b|\breadme\.com\b", re.I), "ReadMe"),
+    (re.compile(r"\bvitepress\b|VPNav|VPDoc", re.I), "VitePress"),
+    (re.compile(r"\bfumadocs\b|nd-docs-layout", re.I), "Fumadocs"),
+    (re.compile(r"\bmkdocs\b|mkdocs-material", re.I), "MkDocs"),
+    (re.compile(r"\bgitbook\b|__GITBOOK", re.I), "GitBook"),
+    (re.compile(r"\breadme\.io\b|\breadme\.com\b|hub-reference", re.I), "ReadMe"),
     (re.compile(r"\bstoplight\b", re.I), "Stoplight"),
-    (re.compile(r"\bbuildwithfern\b|\bfern\s+docs\b", re.I), "Fern"),
-    (re.compile(r"\bhugo\b|hugo\.toml", re.I), "Hugo"),
+    (re.compile(r"\bbuildwithfern\b|\bfern\s+docs\b|fern-docs", re.I), "Fern"),
+    (re.compile(r"\bhugo\b|hugo\.toml|gohugo\.io", re.I), "Hugo"),
     (re.compile(r"\bantora\b", re.I), "Antora"),
-    (re.compile(r"\bsphinx\b|readthedocs", re.I), "Read the Docs"),
+    (re.compile(r"\bsphinx\b|readthedocs|sphinxsidebar", re.I), "Read the Docs"),
     (re.compile(r"\bllms\.txt\b", re.I), "AI / llms.txt"),
     (re.compile(r"\b\.vale\.ini\b|\bvale\s+linter\b", re.I), "Vale Linter"),
 ]
@@ -309,11 +309,22 @@ def resolve_cname(hostname: str) -> Optional[str]:
     return None
 
 
-def detect_platform_from_html(snippet: str) -> str:
-    """Infer doc generator from lightweight HTML markers (aux signals are not platforms)."""
+def detect_platform_from_html(snippet: str, headers: Optional[dict] = None) -> str:
+    """Infer doc generator from HTTP headers and HTML markers (aux signals are not platforms)."""
+    if headers:
+        hdrs = {str(k).lower(): str(v).lower() for k, v in headers.items()}
+        if any(k.startswith("x-mintlify") for k in hdrs):
+            return "Mintlify"
+        if "x-gitbook-cache" in hdrs or "gitbook" in hdrs.get("server", ""):
+            return "GitBook"
+        if "readme" in hdrs.get("x-powered-by", "") or "readme" in hdrs.get("server", ""):
+            return "ReadMe"
+
     inferred = infer_platform_from_text(snippet)
     if inferred and inferred not in AUX_PLATFORMS:
         return inferred
+    if snippet and "/_next/static/" in snippet:
+        return "Next.js Custom"
     return "Custom / Other"
 
 
@@ -358,7 +369,7 @@ def probe_docs_infrastructure(
                 and not _looks_parked(resp.text)
                 and resp.text[:5000] != root_snip  # wildcard DNS serving the marketing site
             ):
-                plat = detect_platform_from_html(resp.text[:8000])
+                plat = detect_platform_from_html(resp.text[:40000], dict(resp.headers))
                 return (plat, f"Live {sub} (A-record hosting)", True)
             continue
 
@@ -375,7 +386,7 @@ def probe_docs_infrastructure(
 
         get_resp = _fetch(f"https://{sub}")
         if get_resp is not None and get_resp.status_code == 200:
-            plat = detect_platform_from_html(get_resp.text[:8000])
+            plat = detect_platform_from_html(get_resp.text[:40000], dict(get_resp.headers))
             return (plat, f"Active {sub} CNAME -> {cname}", True)
 
         return ("Custom / Other", f"Active {sub} CNAME -> {cname}", True)
@@ -389,7 +400,11 @@ def probe_docs_infrastructure(
                 f"/docs on {root_domain} returns the homepage shell (SPA or soft 404); docs unverified",
                 None,
             )
-        return (detect_platform_from_html(body), f"Live /docs endpoint at {docs_resp.url}", True)
+        return (
+            detect_platform_from_html(docs_resp.text[:40000], dict(docs_resp.headers)),
+            f"Live /docs endpoint at {docs_resp.url}",
+            True,
+        )
 
     return ("Greenfield / None", f"No docs subdomain or /docs route detected on {root_domain}", False)
 
@@ -441,17 +456,33 @@ def is_early_stage_repo(repo_data: dict) -> bool:
 
     return True
 
+PERSONAL_PAGES_REPO = re.compile(r"^[^/]+/[^/]+\.github\.io$", re.IGNORECASE)
+
+def is_personal_pages_repo(repo_data: dict) -> bool:
+    """Detect user-owned <username>.github.io personal sites/experiments."""
+    full_name = repo_data.get("full_name", "")
+    owner_type = (repo_data.get("owner") or {}).get("type", "User")
+    homepage = (repo_data.get("homepage") or "").lower()
+    if owner_type != "Organization" and PERSONAL_PAGES_REPO.match(full_name):
+        return True
+    if owner_type != "Organization" and ".github.io" in homepage and not extract_root_domain(homepage):
+        return True
+    return False
+
 
 def passes_traction_gate(repo_data: dict, min_user_stars: int = 15, min_org_stars: int = 5) -> bool:
     """
     Post-fetch traction gate to eliminate 0-star personal scratchpads:
     - Personal user repos require >= min_user_stars (default 15).
+    - Personal *.github.io repos require >= 100 stars.
     - Organization repos require >= min_org_stars (default 5).
     """
     stars = repo_data.get("stargazers_count", 0)
     owner_type = repo_data.get("owner", {}).get("type", "User")
     if owner_type == "Organization":
         return stars >= min_org_stars
+    if is_personal_pages_repo(repo_data):
+        return stars >= 100
     return stars >= min_user_stars
 
 
@@ -604,9 +635,13 @@ def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
                     score += 15
                     parts.append("+15 custom domain")
 
-            if MIGRATION_LANG.search(first_line):
+            if MIGRATION_LANG.search(first_line) and re.search(
+                r"\b(docs?|documentation|mintlify|docusaurus|mkdocs|vitepress|starlight|fumadocs|antora|sphinx|gitbook|readme)\b",
+                first_line,
+                re.I,
+            ):
                 score += 10
-                parts.append("+10 migration language in commit")
+                parts.append("+10 docs migration language in commit")
 
             desc = (meta.get("description") or "").strip()
             detail = f'Commit: "{first_line[:110]}" ({stars}★).'
@@ -704,15 +739,18 @@ def collect_github_doc_issues(days_back: int = 14) -> List[dict]:
             score = 40
             parts = ["40 base (open docs/drift issue)"]
 
-            if stars >= 1000:
-                score += 30
-                parts.append(f"+30 high traction ({stars}★)")
+            if stars >= 5000:
+                score += 35
+                parts.append(f"+35 major repo traction ({stars}★)")
+            elif stars >= 1000:
+                score += 28
+                parts.append(f"+28 high traction ({stars}★)")
             elif stars >= 100:
-                score += 20
-                parts.append(f"+20 traction ({stars}★)")
+                score += 18
+                parts.append(f"+18 traction ({stars}★)")
             elif stars >= 15:
-                score += 10
-                parts.append(f"+10 early traction ({stars}★)")
+                score += 8
+                parts.append(f"+8 early traction ({stars}★)")
 
             label_names = {lbl.get("name", "").lower() for lbl in issue.get("labels", []) if isinstance(lbl, dict)}
             if label_names & {"help wanted", "good first issue", "contributions welcome"}:
@@ -789,30 +827,40 @@ def collect_show_hn_devtools(days_back: int = 14) -> List[dict]:
 
         platform, evidence, has_docs = probe_docs_infrastructure(root_domain, site_url=site_url)
 
-        # Rebalanced Show HN Scoring: 45 base + HN traction + docs opportunity
-        score = 45
-        parts = ["45 base (Show HN devtool)"]
+# Rebalanced Show HN Scoring: 35 base + HN traction + repo/docs verification
+        score = 35
+        parts = ["35 base (Show HN devtool)"]
 
         points = hit.get("points", 0)
         if points >= 200:
-            score += 35
-            parts.append(f"+35 viral HN traction ({points} pts)")
-        elif points >= 75:
             score += 25
-            parts.append(f"+25 strong HN traction ({points} pts)")
+            parts.append(f"+25 viral HN traction ({points} pts)")
+        elif points >= 75:
+            score += 18
+            parts.append(f"+18 strong HN traction ({points} pts)")
         elif points >= 25:
-            score += 15
-            parts.append(f"+15 HN traction ({points} pts)")
-
-        if has_docs is True:
-            score += 15
-            parts.append(f"+15 active {platform} docs")
-        elif has_docs is False:
-            score += 20
-            parts.append("+20 greenfield docs opportunity")
-        else:
             score += 10
-            parts.append("+10 docs unverified (hosted subdomain / SPA)")
+            parts.append(f"+10 HN traction ({points} pts)")
+
+        if stars >= 500:
+            score += 10
+            parts.append(f"+10 repo traction ({stars}★)")
+        elif stars >= 100:
+            score += 5
+            parts.append(f"+5 repo traction ({stars}★)")
+
+        hosted_host = hosted_subdomain_host(site_url)
+        if has_docs is True:
+            score += 8
+            parts.append(f"+8 active {platform} docs")
+        elif has_docs is False and root_domain:
+            score += 12
+            parts.append("+12 greenfield custom domain")
+        elif hosted_host and hosted_host.endswith(".github.io") and stars < 100:
+            score -= 10
+            parts.append("-10 personal github.io page (<100★)")
+        else:
+            parts.append("+0 docs unverified (hosted subdomain / SPA)")
 
         clean_name = title.replace("Show HN:", "").strip()
         leads.append({
@@ -856,6 +904,73 @@ def _as_int(value) -> Optional[int]:
         return int(value)
     except (TypeError, ValueError):
         return None
+
+
+def _domain_matches_github_profile(root_domain: Optional[str], profile: dict) -> bool:
+    """Verify a GitHub org/user actually belongs to the YC company via blog URL or email domain."""
+    if not root_domain:
+        return False
+    blog_domain = extract_root_domain(profile.get("blog") or "")
+    if blog_domain and blog_domain == root_domain:
+        return True
+    email = (profile.get("email") or "").lower()
+    if "@" in email and email.split("@", 1)[1].endswith(root_domain):
+        return True
+    return False
+
+
+def discover_yc_github_repo(
+    company_name: str,
+    slug: str,
+    root_domain: Optional[str],
+) -> Tuple[Optional[str], int]:
+    """
+    Probe candidate GitHub org handles via core REST API (5,000/hr quota, not search quota).
+    Returns (top_repo_full_name, top_repo_stars) if verified against root_domain.
+    """
+    if not root_domain or not GITHUB_TOKEN:
+        return None, 0
+
+    domain_stem = root_domain.split(".")[0].lower()
+    slug_clean = re.sub(r"[^a-z0-9-]", "", (slug or "").lower())
+    name_clean = re.sub(r"[^a-z0-9-]", "", company_name.lower().replace(" ", "-"))
+
+    candidates = []
+    for cand in (domain_stem, slug_clean, name_clean, f"{domain_stem}-ai", f"{domain_stem}hq", f"try{domain_stem}"):
+        if cand and len(cand) >= 2 and cand not in candidates:
+            candidates.append(cand)
+
+    for login in candidates[:4]:
+        r = gh_get(f"https://api.github.com/users/{login}", timeout=5, label=f"yc gh user {login}")
+        if r is None:
+            continue
+        profile = r.json()
+        if profile.get("type") != "Organization":
+            continue
+        if not _domain_matches_github_profile(root_domain, profile):
+            continue
+
+        repos_resp = gh_get(
+            f"https://api.github.com/orgs/{login}/repos",
+            params={"type": "public", "sort": "pushed", "per_page": 10},
+            timeout=6,
+            label=f"yc gh repos {login}",
+        )
+        if repos_resp is None:
+            return None, 0
+
+        best_repo: Optional[str] = None
+        best_stars = -1
+        for repo in repos_resp.json():
+            if not isinstance(repo, dict) or repo.get("fork") or repo.get("archived"):
+                continue
+            stars = int(repo.get("stargazers_count") or 0)
+            if stars > best_stars:
+                best_stars = stars
+                best_repo = (repo.get("full_name") or "").lower()
+        return best_repo, max(0, best_stars)
+
+    return None, 0
 
 
 def collect_yc_companies(limit: int = 400) -> List[dict]:
@@ -912,28 +1027,74 @@ def collect_yc_companies(limit: int = 400) -> List[dict]:
 
             platform, evidence, has_docs = probe_docs_infrastructure(root_domain, site_url=website)
 
-            score = 50
-            parts = [f"50 base (YC {batch})"]
+# Rebalanced YC Scoring (38–76 range) to differentiate doc maturity, team scale & batch age
+            score = 38
+            parts = [f"38 base (YC {batch})"]
 
-            if has_docs is True:
-                score += 15
-                parts.append(f"+15 active {platform} docs")
-            elif has_docs is False and root_domain:
-                score += 20
-                parts.append("+20 greenfield docs opportunity")
-            elif has_docs is None:
-                score += 10
-                parts.append("+10 docs unverified (hosted subdomain / SPA)")
+            # 1. Documentation Opportunity (Greenfield > Unverified > Active Docs)
+            if has_docs is False and root_domain:
+                score += 16
+                parts.append("+16 greenfield docs opportunity")
+            elif has_docs is True:
+                if platform in ("Custom / Other", "Next.js Custom", "GitHub Pages"):
+                    score += 10
+                    parts.append(f"+10 custom/early docs ({platform})")
+                else:
+                    score += 6
+                    parts.append(f"+6 established {platform} docs")
+            else:
+                score += 4
+                parts.append("+4 docs unverified (hosted subdomain / SPA)")
 
-            early = comp.get("_batch_rank", 99) < YC_EARLY_STAGE_BATCHES and (
+            # 2. Team Size & Hiring Readiness (4–25 is the sweet spot for solo doc contracts)
+            if team_size is not None:
+                if 4 <= team_size <= 25:
+                    score += 10
+                    parts.append(f"+10 scaling team ({team_size} people)")
+                elif 2 <= team_size <= 3:
+                    score += 5
+                    parts.append(f"+5 lean founding team ({team_size} people)")
+                elif team_size > 25:
+                    score += 4
+                    parts.append(f"+4 larger org ({team_size} people)")
+            else:
+                score += 4
+                parts.append("+4 team size unlisted")
+
+            # 3. Batch Recency Gradient (newest batch = +8, tapering down)
+            batch_rank = comp.get("_batch_rank", 99)
+            if batch_rank == 0:
+                score += 8
+                parts.append("+8 current batch")
+            elif batch_rank in (1, 2):
+                score += 5
+                parts.append("+5 recent batch")
+            elif batch_rank <= 4:
+                score += 2
+                parts.append("+2 older batch")
+
+            # 4. Technical Product Alignment
+            if comp.get("_dev_strong"):
+                score += 4
+                parts.append("+4 dev-facing category")
+
+            repo_slug, repo_stars = discover_yc_github_repo(
+                name, comp.get("slug") or "", root_domain
+            )
+            if repo_slug:
+                if repo_stars >= 500:
+                    score += 12
+                    parts.append(f"+12 active GitHub repo ({repo_slug}, {repo_stars}★)")
+                elif repo_stars >= 25:
+                    score += 7
+                    parts.append(f"+7 public GitHub repo ({repo_slug}, {repo_stars}★)")
+                else:
+                    score += 3
+                    parts.append(f"+3 verified GitHub org ({repo_slug})")
+
+            early = batch_rank < YC_EARLY_STAGE_BATCHES and (
                 team_size is None or team_size <= YC_EARLY_STAGE_MAX_TEAM
             )
-            if early:
-                score += 10
-                parts.append(f"+10 early-stage (recent batch, team ≤{YC_EARLY_STAGE_MAX_TEAM})")
-            if comp.get("_dev_strong"):
-                score += 5
-                parts.append("+5 dev-facing category")
 
             detail = f"YC {batch}: {one_liner}" if one_liner else f"YC {batch}"
             if team_size:
@@ -943,8 +1104,8 @@ def collect_yc_companies(limit: int = 400) -> List[dict]:
             return {
                 "name": f"{name} ({batch})",
                 "domain": root_domain or "",
-                "repo": "",
-                "stars": 0,
+                "repo": repo_slug or "",
+                "stars": repo_stars or 0,
                 "url": website or f"https://www.ycombinator.com/companies/{comp.get('slug', '')}",
                 "signal_type": "YC_BATCH",
                 "category": "outreach_lead",
@@ -961,7 +1122,7 @@ def collect_yc_companies(limit: int = 400) -> List[dict]:
             return None
 
     # Probes are I/O bound (DNS + HTTP), so run them concurrently.
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(build, selected))
     return [r for r in results if r]
 
@@ -981,13 +1142,17 @@ def _days_since(date_str: Optional[str]) -> int:
 
 
 def canonical_lead_key(lead: dict) -> str:
-    """Group multiple signals for the same startup/project by domain, repo, or URL."""
-    domain = (lead.get("domain") or "").strip().lower()
-    if domain:
-        return f"domain:{domain}"
+    """
+    Prefer repo:<owner/repo> when a repository is known so two projects sharing
+    a parent domain don't collide; domain-only leads (e.g. YC companies) key by
+    domain and still merge via secondary lookup in merge_with_existing_state.
+    """
     repo = (lead.get("repo") or "").strip().lower()
     if repo:
         return f"repo:{repo}"
+    domain = (lead.get("domain") or "").strip().lower()
+    if domain:
+        return f"domain:{domain}"
     url = (lead.get("url") or lead.get("name") or "").rstrip("/").lower()
     return f"url:{url}"
 
@@ -1017,6 +1182,8 @@ def load_seen_state(seen_path: Path, fallback_data_path: Path) -> Dict[str, dict
                     bootstrapped[k] = {
                         "name": item.get("name", ""),
                         "url": item.get("url", ""),
+                        "domain": (item.get("domain") or "").strip().lower(),
+                        "repo": (item.get("repo") or "").strip().lower(),
                         "first_seen": item.get("first_seen") or datetime.date.today().isoformat(),
                         "last_seen": item.get("first_seen") or datetime.date.today().isoformat(),
                         "seen_count": int(item.get("seen_count") or 1),
@@ -1052,6 +1219,22 @@ def merge_with_existing_state(
 
     seen_items = load_seen_state(seen_path, fallback_data_path=data_path)
 
+    # Secondary indexes so a repo lead and a domain lead for the same company/project
+    # resolve to the same historical state entry without losing first_seen/seen_count.
+    domain_to_seen_key: Dict[str, str] = {}
+    repo_to_seen_key: Dict[str, str] = {}
+    for skey, srec in seen_items.items():
+        srepo = (srec.get("repo") or "").strip().lower()
+        sdom = (srec.get("domain") or "").strip().lower()
+        if not sdom and skey.startswith("domain:"):
+            sdom = skey.split(":", 1)[1]
+        if not srepo and skey.startswith("repo:"):
+            srepo = skey.split(":", 1)[1]
+        if srepo:
+            repo_to_seen_key[srepo] = skey
+        if sdom:
+            domain_to_seen_key[sdom] = skey
+
     deduped: Dict[str, dict] = {}
     signal_types_by_key: Dict[str, set] = {}
 
@@ -1060,12 +1243,30 @@ def merge_with_existing_state(
         if not k or k == "url:":
             continue
 
-        signal_types_by_key.setdefault(k, set()).add(lead.get("signal_type", ""))
+        lead_dom = (lead.get("domain") or "").strip().lower()
+        lead_repo = (lead.get("repo") or "").strip().lower()
 
-        if k not in deduped:
-            deduped[k] = lead
+        # Match existing in-run entry by canonical key, repo, or shared domain
+        matched_k = None
+        if k in deduped:
+            matched_k = k
+        elif lead_repo and f"repo:{lead_repo}" in deduped:
+            matched_k = f"repo:{lead_repo}"
+        elif lead_dom and f"domain:{lead_dom}" in deduped:
+            matched_k = f"domain:{lead_dom}"
+        elif lead_dom:
+            for existing_k, existing_v in deduped.items():
+                if (existing_v.get("domain") or "").strip().lower() == lead_dom:
+                    matched_k = existing_k
+                    break
+
+        target_k = matched_k or k
+        signal_types_by_key.setdefault(target_k, set()).add(lead.get("signal_type", ""))
+
+        if not matched_k:
+            deduped[target_k] = lead
         else:
-            existing_lead = deduped[k]
+            existing_lead = deduped[matched_k]
             if lead["score"] > existing_lead["score"]:
                 primary, secondary = lead, existing_lead
             else:
@@ -1077,13 +1278,22 @@ def merge_with_existing_state(
                 primary["stars"] = secondary["stars"]
             if not primary.get("repo") and secondary.get("repo"):
                 primary["repo"] = secondary["repo"]
+            if not primary.get("domain") and secondary.get("domain"):
+                primary["domain"] = secondary["domain"]
             for extra in ("batch", "team_size"):
                 if not primary.get(extra) and secondary.get(extra):
                     primary[extra] = secondary[extra]
             if secondary.get("early_stage"):
                 primary["early_stage"] = True
 
-            deduped[k] = primary
+            # Upgrade key to repo:<owner/repo> if a domain-only YC lead merged with a GitHub repo
+            new_canonical = canonical_lead_key(primary)
+            if new_canonical != matched_k:
+                del deduped[matched_k]
+                deduped[new_canonical] = primary
+                signal_types_by_key[new_canonical] = signal_types_by_key.pop(matched_k, set())
+            else:
+                deduped[matched_k] = primary
 
     merged_leads: List[dict] = []
     new_count = 0
@@ -1099,7 +1309,16 @@ def merge_with_existing_state(
             if inferred:
                 lead["platform"] = inferred
 
-        prev = seen_items.get(k)
+        lead_repo = (lead.get("repo") or "").strip().lower()
+        lead_dom = (lead.get("domain") or "").strip().lower()
+        matched_seen_key = (
+            k
+            if k in seen_items
+            else repo_to_seen_key.get(lead_repo)
+            or domain_to_seen_key.get(lead_dom)
+            or k
+        )
+        prev = seen_items.get(matched_seen_key)
         current_stars = int(lead.get("stars") or 0)
 
         if prev is None:
@@ -1155,6 +1374,10 @@ def merge_with_existing_state(
         lead["first_seen_stars"] = baseline_stars
         lead["star_delta"] = star_delta
 
+        # Migrate legacy key to canonical key if needed
+        if matched_seen_key != k and matched_seen_key in seen_items:
+            del seen_items[matched_seen_key]
+
         # Update cumulative seen.json record
         all_recorded_signals = sorted(
             distinct_signals | set((prev or {}).get("signal_types") or [])
@@ -1162,6 +1385,8 @@ def merge_with_existing_state(
         seen_items[k] = {
             "name": lead.get("name", ""),
             "url": lead.get("url", ""),
+            "domain": lead_dom,
+            "repo": lead_repo,
             "first_seen": first_seen,
             "last_seen": today_str,
             "seen_count": seen_count,
@@ -1176,7 +1401,15 @@ def merge_with_existing_state(
 
     save_seen_state(seen_items, seen_path, now_str)
 
-    merged_leads.sort(key=lambda x: (x["score"], x.get("star_delta", 0), x["is_new"]), reverse=True)
+    # Deterministic tie-breaking: highest score, star velocity, newness, then alphabetical name
+    merged_leads.sort(
+        key=lambda x: (
+            -x["score"],
+            -x.get("star_delta", 0),
+            -int(bool(x["is_new"])),
+            (x.get("name") or "").lower(),
+        )
+    )
 
     return {
         "updated_at": now_str,
