@@ -8090,7 +8090,7 @@
       "first_seen_stars": 14996,
       "last_score": 74,
       "last_seen": "2026-11-29",
-      "last_stars": 14996,
+      "last_stars": 14997,
       "name": "Cactus Compute (Summer 2025)",
       "platform": "GitHub Pages",
       "repo": "cactus-compute/cactus",
@@ -8163,6 +8163,22 @@
         "YC_BATCH"
       ],
       "url": "https://chronicle-labs.com"
+    },
+    "repo:community-access/quill": {
+      "domain": "",
+      "first_seen": "2026-11-29",
+      "first_seen_stars": 48,
+      "last_score": 48,
+      "last_seen": "2026-11-29",
+      "last_stars": 48,
+      "name": "Community-Access/quill",
+      "platform": "Greenfield / None",
+      "repo": "community-access/quill",
+      "seen_count": 1,
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "url": "https://github.com/Community-Access/quill/issues/2262"
     },
     "repo:decawork/.github": {
       "domain": "decawork.ai",
@@ -8298,7 +8314,7 @@
       "first_seen_stars": 19959,
       "last_score": 74,
       "last_seen": "2026-11-29",
-      "last_stars": 19959,
+      "last_stars": 19962,
       "name": "Experiential Labs (Summer 2026)",
       "platform": "Next.js Custom",
       "repo": "experientiallabs/experiential",
@@ -8442,7 +8458,7 @@
       "first_seen_stars": 154926,
       "last_score": 65,
       "last_seen": "2026-11-29",
-      "last_stars": 154926,
+      "last_stars": 154933,
       "name": "Graphify Labs (Summer 2026)",
       "platform": "Mintlify",
       "repo": "graphify-labs/graphify",
@@ -8692,6 +8708,22 @@
       ],
       "url": "https://github.com/kirodotdev/KiroCrew/issues/44618"
     },
+    "repo:life-framework/life-framework": {
+      "domain": "",
+      "first_seen": "2026-11-29",
+      "first_seen_stars": 5,
+      "last_score": 40,
+      "last_seen": "2026-11-29",
+      "last_stars": 5,
+      "name": "Life-Framework/Life-Framework",
+      "platform": "Greenfield / None",
+      "repo": "life-framework/life-framework",
+      "seen_count": 1,
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "url": "https://github.com/Life-Framework/Life-Framework/issues/5378"
+    },
     "repo:luminal-ai/luminal": {
       "domain": "luminal.com",
       "first_seen": "2026-11-29",
@@ -8906,7 +8938,7 @@
       "first_seen_stars": 6427,
       "last_score": 68,
       "last_seen": "2026-11-29",
-      "last_stars": 6427,
+      "last_stars": 6430,
       "name": "Phone Harness (Fall 2026)",
       "platform": "Mintlify",
       "repo": "phone-harness/phone-harness",
@@ -8954,7 +8986,7 @@
       "first_seen_stars": 28808,
       "last_score": 85,
       "last_seen": "2026-11-29",
-      "last_stars": 28808,
+      "last_stars": 28809,
       "name": "PrefectHQ/fastmcp",
       "platform": "Mintlify",
       "repo": "prefecthq/fastmcp",
@@ -9509,6 +9541,6 @@
       "url": "https://www.ycombinator.com/companies/rubric-ai"
     }
   },
-  "total_tracked": 872,
-  "updated_at": "2026-11-29 19:45 UTC"
+  "total_tracked": 874,
+  "updated_at": "2026-11-29 20:23 UTC"
 }
