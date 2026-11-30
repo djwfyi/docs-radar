@@ -2,9 +2,9 @@
 
 docs-radar helps technical writers find companies and projects that may need docs help. Once a week it checks public sources, scores what it finds, and publishes the results:
 
-**https://djwfyi.github.io/docs-radar/**
+**https://radar.djw.fyi/**
 
-Most leads are not job posts. A lead means the collector found a sign that someone may need a writer. The site's [Guide](https://djwfyi.github.io/docs-radar/guide/) explains the labels, scores, and known limits.
+Most leads are not job posts. A lead means the collector found a sign that someone may need a writer. The site's [Guide](https://radar.djw.fyi/guide/) explains the labels, scores, and known limits.
 
 ## Sources
 
@@ -29,7 +29,7 @@ You need Python 3.12 or later and Hugo 0.156 or later. The published site is bui
    .venv/bin/pip install requests dnspython
    ```
 
-2. View the site with the data already in the repo, at http://localhost:1313/docs-radar/.
+2. View the site with the data already in the repo, at http://localhost:1313/.
 
    ```bash
    hugo server
@@ -72,6 +72,7 @@ Edit [`data/curation.yaml`](data/curation.yaml) to feature a lead, hide it, or a
 | `snapshots/` | One copy of the leads per week, created by the first full run |
 | `content/guide.md` | Label definitions and scoring rules |
 | `layouts/`, `assets/` | Site templates, styles, and filters |
+| `static/` | Site icons and the social sharing image |
 | `tests/` | Offline tests |
 | `.github/workflows/` | Weekly collection and site deployment |
 

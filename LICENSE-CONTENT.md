@@ -16,6 +16,7 @@ The [Apache License 2.0](LICENSE) covers the software in this repository:
 The Apache License does not cover the following. To the extent they can be protected by copyright or similar rights, all rights are reserved:
 
 - `content/`, including the Guide
+- `static/`: the site icons and social image
 - `data/curation.yaml`: the picks and notes
 - the selection, scoring, and arrangement of leads in `data/` and `snapshots/`
 - the published site's text and lead lists, and any newsletter or edition made from them

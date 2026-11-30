@@ -3,7 +3,7 @@
 ## Purpose
 Find orgs and small startups that might hire or contract technical writers, to help a large software tech-writing community that is struggling to find paid work because of generative AI. "Someone is setting up or migrating docs" is only one signal toward that goal. Hiring evidence and a commercial product matter more than "has no docs."
 
-Results are published at https://djwfyi.github.io/docs-radar/. The repo (github.com/djwfyi/docs-radar) and the results are public today, and the owner plans to make both private once the project proves worth keeping. Private GitHub Pages needs GitHub Enterprise Cloud, so plan another host before going private. Do not copy personal contact details (emails) into the data.
+Results are published at https://radar.djw.fyi/. The repo (github.com/djwfyi/docs-radar) and the results are public today, and the owner plans to make both private once the project proves worth keeping. Private GitHub Pages needs GitHub Enterprise Cloud, so plan another host before going private. Do not copy personal contact details (emails) into the data.
 
 ## Layout (confirm paths against the repo)
 - `scripts/fetch_signals.py`: the collector. It writes `data/signals.json`, `data/seen.json` and a weekly file in `snapshots/`.
@@ -17,6 +17,7 @@ Results are published at https://djwfyi.github.io/docs-radar/. The repo (github.
 - `README.md`: public setup and usage. Update it when sources, commands or paths change.
 - `tests/test_signals.py`: offline tests.
 - `assets/css/main.css`, `assets/js/leads.js`: styles, and filters plus the per-browser Hide list. All leads must stay readable without JavaScript.
+- `static/`: site icons and `social-card.png`, the image social posts show. Its source is `social-card.svg`, which repeats the `favicon.svg` drawing. Social sites ignore SVG, so export the PNG again (1200x630) after an edit. The tags are in `baseof.html` and use `baseURL` for full links.
 - Track names in the data (`Full-Time Pitch` and so on) are stable keys used in filter links. Change their display wording in `track.html` and `guide.md`, not in the data.
 - `.github/workflows/weekly-radar.yml`: runs Mondays 06:00 UTC, on manual dispatch, and on pushes that touch `scripts/fetch_signals.py`. It tests, collects, commits the data and snapshots, then calls `deploy-site.yml`. A final job turns the run red if a collector failed. `deploy-site.yml` also runs on other pushes, and always builds the newest `main` so a late deploy cannot publish old data.
 
