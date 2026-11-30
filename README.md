@@ -79,4 +79,6 @@ The weekly workflow runs on Mondays at 06:00 UTC. It uses a `SEARCH_PAT` reposit
 
 ## License
 
-[Apache License 2.0](LICENSE)
+Copyright 2026 Daryl White.
+
+The code is under the [Apache License 2.0](LICENSE). The written content, curation, and lead data are not: all rights are reserved, and third-party text belongs to its owners. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).

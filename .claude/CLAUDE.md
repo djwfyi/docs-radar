@@ -13,6 +13,7 @@ Results are published at https://djwfyi.github.io/docs-radar/. The repo (github.
 - `data/curation.yaml`: the owner's picks, hides and public notes, keyed by domain or owner/repo. `layouts/partials/curated.html` applies it when the site builds, so pages must get leads from that partial, not from `hugo.Data.signals` directly. The collector never reads or writes it.
 - `snapshots/YYYY-Www.json`: one compact copy of the leads per ISO week, written by `save_snapshot` on normal runs and committed by the workflow. It is outside `data/` so Hugo does not load it. Runs with a changed `--out` write none unless `--snapshots` is given.
 - `content/guide.md`: label definitions, scoring rules and known limits.
+- `LICENSE` (Apache 2.0) covers code only. `LICENSE-CONTENT.md` reserves content, curation and lead data. It is separate because an Apache `NOTICE` file cannot change the license. Update it when folders move.
 - `README.md`: public setup and usage. Update it when sources, commands or paths change.
 - `tests/test_signals.py`: offline tests.
 - `assets/css/main.css`, `assets/js/leads.js`: styles, and filters plus the per-browser Hide list. All leads must stay readable without JavaScript.

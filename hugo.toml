@@ -5,6 +5,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
   description = "Companies and projects that may need a technical writer, updated weekly."
+  copyright = "Daryl White"
   repo = "https://github.com/djwfyi/docs-radar"
 
 [caches]

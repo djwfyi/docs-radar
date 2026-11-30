@@ -33,6 +33,7 @@
     <div class="wrap">
       <p>Data collected {{ hugo.Data.signals.updated_at | default "at an unknown time" }}. Updated weekly, on Mondays.</p>
       <p>Leads are found automatically and can be wrong or out of date. <a href="{{ (site.GetPage "guide").RelPermalink }}#known-limits">Known limits</a> · <a href="{{ site.Params.repo }}">Source on GitHub</a></p>
+      <p>© 2026 {{ site.Params.copyright }}. Content and data: all rights reserved. Third-party text belongs to its owners. <a href="{{ site.Params.repo }}/blob/main/LICENSE-CONTENT.md">License details</a></p>
     </div>
   </footer>
 </body>
