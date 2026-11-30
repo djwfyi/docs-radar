@@ -870,17 +870,23 @@
       "domain": "autoresearch.inc",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
-      "last_score": 68,
-      "last_seen": "2026-11-29",
+      "last_score": 78,
+      "last_seen": "2026-11-30",
       "last_stars": 0,
       "name": "Autoresearch, Inc. (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
       "seen_count": 1,
+      "signal_dates": {
+        "YC_BATCH": "2026-11-30"
+      },
       "signal_types": [
         "YC_BATCH"
       ],
+      "star_base": 0,
+      "star_base_date": "2026-11-29",
+      "star_prev": 0,
       "url": "https://autoresearch.inc"
     },
     "domain:autumn.ai": {
@@ -1830,7 +1836,7 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 74,
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "last_stars": 0,
       "name": "Deepgram (Winter 2016)",
       "opportunity_track": "Full-Time Pitch",
@@ -1838,13 +1844,13 @@
       "repo": "",
       "seen_count": 1,
       "signal_dates": {
-        "YC_HIRING": "2026-11-29"
+        "YC_HIRING": "2026-11-30"
       },
       "signal_types": [
         "YC_HIRING"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://www.deepgram.com"
     },
@@ -3314,7 +3320,7 @@
       "domain": "horizontal-tech.com",
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
-      "last_score": 72,
+      "last_score": 77,
       "last_seen": "2026-11-30",
       "last_stars": 0,
       "name": "horizontal. (Fall 2026)",
@@ -3924,6 +3930,29 @@
       "star_prev": 0,
       "url": "https://www.kradle.ai?1"
     },
+    "domain:lab0.ai": {
+      "domain": "lab0.ai",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 0,
+      "last_score": 59,
+      "last_seen": "2026-11-30",
+      "last_stars": 0,
+      "name": "Lab0 (Spring 2026)",
+      "opportunity_track": "Full-Time Pitch",
+      "platform": "VitePress",
+      "repo": "",
+      "seen_count": 1,
+      "signal_dates": {
+        "YC_BATCH": "2026-11-30"
+      },
+      "signal_types": [
+        "YC_BATCH"
+      ],
+      "star_base": 0,
+      "star_base_date": "",
+      "star_prev": 0,
+      "url": "https://lab0.ai"
+    },
     "domain:lamb-labs.com": {
       "domain": "lamb-labs.com",
       "first_seen": "2026-11-23",
@@ -4244,6 +4273,29 @@
         "YC_BATCH"
       ],
       "url": "https://llm-stats.com"
+    },
+    "domain:localbakery.co": {
+      "domain": "localbakery.co",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 0,
+      "last_score": 52,
+      "last_seen": "2026-11-30",
+      "last_stars": 0,
+      "name": "Local Bakery: Local AI video generator for open and cloud AI models",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Greenfield / None",
+      "repo": "",
+      "seen_count": 1,
+      "signal_dates": {
+        "SHOW_HN_DEVTOOL": "2026-11-30"
+      },
+      "signal_types": [
+        "SHOW_HN_DEVTOOL"
+      ],
+      "star_base": 0,
+      "star_base_date": "",
+      "star_prev": 0,
+      "url": "https://localbakery.co"
     },
     "domain:locke.inc": {
       "domain": "locke.inc",
@@ -6969,7 +7021,7 @@
       "domain": "ryhla.ai",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
-      "last_score": 71,
+      "last_score": 57,
       "last_seen": "2026-11-30",
       "last_stars": 0,
       "name": "Ryhla (Fall 2026)",
@@ -9202,7 +9254,7 @@
       "star_base": 0,
       "star_base_date": "2026-11-29",
       "star_prev": 0,
-      "url": "https://withhopper.com/code"
+      "url": "https://withhopper.com/"
     },
     "domain:withkiwi.ai": {
       "domain": "withkiwi.ai",
@@ -9425,7 +9477,7 @@
       "first_seen_stars": 2674,
       "last_score": 67,
       "last_seen": "2026-11-30",
-      "last_stars": 2674,
+      "last_stars": 2673,
       "name": "Agent-Field/agentfield",
       "opportunity_track": "Portfolio PR",
       "platform": "Custom / Other",
@@ -9998,18 +10050,24 @@
       "domain": "",
       "first_seen": "2026-11-29",
       "first_seen_stars": 10,
-      "last_score": 40,
-      "last_seen": "2026-11-29",
+      "last_score": 20,
+      "last_seen": "2026-11-30",
       "last_stars": 10,
       "name": "bestagentkits/agentkit-docs",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "bestagentkits/agentkit-docs",
       "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-11-30"
+      },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "url": "https://github.com/bestagentkits/agentkit-docs/issues/576"
+      "star_base": 10,
+      "star_base_date": "2026-11-29",
+      "star_prev": 0,
+      "url": "https://github.com/bestagentkits/agentkit-docs/issues/585"
     },
     "repo:biomate-ai/biomate-bioconductor-kb": {
       "domain": "",
@@ -10114,7 +10172,7 @@
       "first_seen_stars": 213,
       "last_score": 78,
       "last_seen": "2026-11-30",
-      "last_stars": 213,
+      "last_stars": 220,
       "name": "brekkylab/ailoy",
       "opportunity_track": "Portfolio PR",
       "platform": "Astro / Starlight",
@@ -10211,7 +10269,7 @@
       "first_seen_stars": 3582,
       "last_score": 67,
       "last_seen": "2026-11-30",
-      "last_stars": 3583,
+      "last_stars": 3613,
       "name": "BytePioneer-AI/codex-host",
       "opportunity_track": "Full-Time Pitch",
       "platform": "VitePress",
@@ -10257,7 +10315,7 @@
       "first_seen_stars": 14996,
       "last_score": 74,
       "last_seen": "2026-11-30",
-      "last_stars": 15010,
+      "last_stars": 15016,
       "name": "Cactus Compute (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "GitHub Pages",
@@ -10294,7 +10352,7 @@
       "first_seen_stars": 960,
       "last_score": 76,
       "last_seen": "2026-11-30",
-      "last_stars": 961,
+      "last_stars": 960,
       "name": "Caveman (Fall 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
@@ -10423,6 +10481,52 @@
       "signal_types": [],
       "url": "https://github.com/clickvisual/clickvisual"
     },
+    "repo:clipy-recorder/clipy": {
+      "domain": "clipy.online",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 1700,
+      "last_score": 82,
+      "last_seen": "2026-11-30",
+      "last_stars": 1700,
+      "name": "clipy-recorder/clipy",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Next.js Custom",
+      "repo": "clipy-recorder/clipy",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-11-30"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 1700,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/clipy-recorder/clipy/issues/233"
+    },
+    "repo:cloverworks-hq/rumpty-cli": {
+      "domain": "",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 10,
+      "last_score": 45,
+      "last_seen": "2026-11-30",
+      "last_stars": 10,
+      "name": "cloverworks-hq/rumpty-cli",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Docusaurus",
+      "repo": "cloverworks-hq/rumpty-cli",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-11-30"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 10,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/cloverworks-hq/rumpty-cli/issues/55"
+    },
     "repo:codergamester/mcp-unity": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -10533,7 +10637,7 @@
       "first_seen_stars": 979,
       "last_score": 49,
       "last_seen": "2026-11-30",
-      "last_stars": 979,
+      "last_stars": 983,
       "name": "Cygnux-Labs/Tracekit",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -10549,6 +10653,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://github.com/Cygnux-Labs/Tracekit/issues/1208"
+    },
+    "repo:daanvangeloven/nuxt-realtime": {
+      "domain": "nuxtrealtime.com",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 32,
+      "last_score": 35,
+      "last_seen": "2026-11-30",
+      "last_stars": 32,
+      "name": "daanvangeloven/nuxt-realtime",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "AI / llms.txt",
+      "repo": "daanvangeloven/nuxt-realtime",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-11-30"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 32,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/daanvangeloven/nuxt-realtime/commit/b499cf8f5b424e962c237b019e00dac1ce5aacd3"
     },
     "repo:daemoncores/debian-bootc": {
       "domain": "",
@@ -11061,7 +11188,7 @@
       "first_seen_stars": 49,
       "last_score": 32,
       "last_seen": "2026-11-30",
-      "last_stars": 49,
+      "last_stars": 51,
       "name": "flop-labs/network",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -11084,7 +11211,7 @@
       "first_seen_stars": 504,
       "last_score": 34,
       "last_seen": "2026-11-30",
-      "last_stars": 504,
+      "last_stars": 509,
       "name": "GabrieleLozupone/kokon",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -11198,6 +11325,29 @@
       "signal_types": [],
       "url": "https://github.com/go-kratos/go-kratos.dev"
     },
+    "repo:gobpfgo/gobpfgo": {
+      "domain": "",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 3,
+      "last_score": 30,
+      "last_seen": "2026-11-30",
+      "last_stars": 3,
+      "name": "gobpfgo/gobpfgo",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Astro / Starlight",
+      "repo": "gobpfgo/gobpfgo",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-11-30"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 3,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/gobpfgo/gobpfgo/commit/54de7969395fc469a805a7a994586ba71dac19ac"
+    },
     "repo:gogpu/ui": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -11281,7 +11431,7 @@
       "first_seen_stars": 253,
       "last_score": 45,
       "last_seen": "2026-11-30",
-      "last_stars": 253,
+      "last_stars": 254,
       "name": "I built a game where you are an LLM's subagent",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
@@ -11349,7 +11499,7 @@
       "first_seen_stars": 145,
       "last_score": 50,
       "last_seen": "2026-11-30",
-      "last_stars": 145,
+      "last_stars": 146,
       "name": "henrique-coder/perplexity-webui-scraper",
       "opportunity_track": "Docs Rescue",
       "platform": "MkDocs",
@@ -11419,7 +11569,7 @@
       "first_seen_stars": 929,
       "last_score": 24,
       "last_seen": "2026-11-30",
-      "last_stars": 931,
+      "last_stars": 947,
       "name": "HuskerMinion/techo5",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -11601,7 +11751,7 @@
       "first_seen_stars": 140,
       "last_score": 24,
       "last_seen": "2026-11-30",
-      "last_stars": 140,
+      "last_stars": 154,
       "name": "InferMatrixLab/InferRSI",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -11664,7 +11814,7 @@
       "first_seen_stars": 9,
       "last_score": 71,
       "last_seen": "2026-11-30",
-      "last_stars": 9,
+      "last_stars": 10,
       "name": "Invertix (Fall 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
@@ -11812,7 +11962,7 @@
       "first_seen_stars": 1169,
       "last_score": 100,
       "last_seen": "2026-11-30",
-      "last_stars": 1168,
+      "last_stars": 1170,
       "name": "KERNEL (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
@@ -12039,7 +12189,7 @@
       "first_seen_stars": 14409,
       "last_score": 27,
       "last_seen": "2026-11-30",
-      "last_stars": 14411,
+      "last_stars": 14570,
       "name": "Marvisak/VIctory",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -12070,13 +12220,36 @@
       "signal_types": [],
       "url": "https://github.com/mbailey/bash-my-aws"
     },
+    "repo:melgarafael/deskcommcrm": {
+      "domain": "deskcomm.com.br",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 5619,
+      "last_score": 52,
+      "last_seen": "2026-11-30",
+      "last_stars": 5619,
+      "name": "melgarafael/DeskcommCRM",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "melgarafael/deskcommcrm",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-11-30"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 5619,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/melgarafael/DeskcommCRM/issues/5461"
+    },
     "repo:metorial/metorial": {
       "domain": "metorial.com",
       "first_seen": "2026-11-29",
       "first_seen_stars": 3381,
       "last_score": 78,
       "last_seen": "2026-11-30",
-      "last_stars": 3381,
+      "last_stars": 3380,
       "name": "Metorial (Fall 2025)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
@@ -12144,7 +12317,7 @@
       "first_seen_stars": 1174,
       "last_score": 82,
       "last_seen": "2026-11-30",
-      "last_stars": 1174,
+      "last_stars": 1177,
       "name": "mosaico-labs/mosaico",
       "opportunity_track": "Portfolio PR",
       "platform": "Docusaurus",
@@ -12223,7 +12396,7 @@
       "first_seen_stars": 220,
       "last_score": 50,
       "last_seen": "2026-11-30",
-      "last_stars": 220,
+      "last_stars": 219,
       "name": "MrOz59/Hermes",
       "opportunity_track": "Docs Rescue",
       "platform": "Docusaurus",
@@ -12260,7 +12433,7 @@
       "first_seen_stars": 486,
       "last_score": 39,
       "last_seen": "2026-11-30",
-      "last_stars": 486,
+      "last_stars": 487,
       "name": "Mudcrab-Team/mudcrab",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -12422,6 +12595,29 @@
       "signal_types": [],
       "url": "https://github.com/nolebase/nolebase"
     },
+    "repo:noobexon1/xposedfakelocation": {
+      "domain": "",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 795,
+      "last_score": 50,
+      "last_seen": "2026-11-30",
+      "last_stars": 795,
+      "name": "noobexon1/XposedFakeLocation",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Astro / Starlight",
+      "repo": "noobexon1/xposedfakelocation",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-11-30"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 795,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/noobexon1/XposedFakeLocation/commit/f37e2e1a5ae50166fbb951e4c19e96eb45598302"
+    },
     "repo:npmstudy/indie-dev-with-ai": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -12502,7 +12698,7 @@
       "first_seen_stars": 3458,
       "last_score": 67,
       "last_seen": "2026-11-30",
-      "last_stars": 3458,
+      "last_stars": 3463,
       "name": "Omnara (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -12579,7 +12775,7 @@
       "first_seen_stars": 520,
       "last_score": 100,
       "last_seen": "2026-11-30",
-      "last_stars": 520,
+      "last_stars": 519,
       "name": "opencoredev/email-sdk",
       "opportunity_track": "Docs Rescue",
       "platform": "Fumadocs",
@@ -12595,6 +12791,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://github.com/opencoredev/email-sdk/commit/559f8e357ead31b0076ba74a4cbb86e9ce498642"
+    },
+    "repo:opencrq-platform/opencrq": {
+      "domain": "filigran.io",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 33,
+      "last_score": 59,
+      "last_seen": "2026-11-30",
+      "last_stars": 33,
+      "name": "OpenCRQ-Platform/opencrq",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Custom / Other",
+      "repo": "opencrq-platform/opencrq",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-11-30"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 33,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/OpenCRQ-Platform/opencrq/issues/261"
     },
     "repo:openfoodfacts/openfoodfacts-server": {
       "domain": "",
@@ -12766,7 +12985,7 @@
       "first_seen_stars": 2840,
       "last_score": 41,
       "last_seen": "2026-11-30",
-      "last_stars": 2844,
+      "last_stars": 2929,
       "name": "pierridotite/mobile-agent-testers",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -12840,7 +13059,7 @@
       "first_seen_stars": 1843,
       "last_score": 70,
       "last_seen": "2026-11-30",
-      "last_stars": 1846,
+      "last_stars": 1847,
       "name": "Pomerado (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -13001,7 +13220,7 @@
       "first_seen_stars": 1834,
       "last_score": 70,
       "last_seen": "2026-11-30",
-      "last_stars": 1838,
+      "last_stars": 1841,
       "name": "Reason Machines (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -13038,7 +13257,7 @@
       "first_seen_stars": 8367,
       "last_score": 85,
       "last_seen": "2026-11-30",
-      "last_stars": 8367,
+      "last_stars": 8388,
       "name": "repowise-dev/repowise",
       "opportunity_track": "Portfolio PR",
       "platform": "Next.js Custom",
@@ -13059,7 +13278,7 @@
       "domain": "riften.ai",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
-      "last_score": 80,
+      "last_score": 75,
       "last_seen": "2026-11-30",
       "last_stars": 0,
       "name": "Riften (Summer 2026)",
@@ -13254,7 +13473,7 @@
       "first_seen_stars": 170,
       "last_score": 71,
       "last_seen": "2026-11-30",
-      "last_stars": 170,
+      "last_stars": 172,
       "name": "Sazabi (Spring 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
@@ -13277,7 +13496,7 @@
       "first_seen_stars": 22602,
       "last_score": 65,
       "last_seen": "2026-11-30",
-      "last_stars": 22604,
+      "last_stars": 22609,
       "name": "screenpipe (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -13439,6 +13658,29 @@
       "signal_types": [],
       "url": "https://github.com/spiffe/spiffe.io"
     },
+    "repo:stefanwebb/named-pipes": {
+      "domain": "",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 15,
+      "last_score": 30,
+      "last_seen": "2026-11-30",
+      "last_stars": 15,
+      "name": "stefanwebb/named-pipes",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Mintlify",
+      "repo": "stefanwebb/named-pipes",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-11-30"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 15,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/stefanwebb/named-pipes/commit/32d89a41da16dd5b6cfe22398118166d5ee28fd6"
+    },
     "repo:stokaro/ptah": {
       "domain": "ptah.run",
       "first_seen": "2026-11-29",
@@ -13513,7 +13755,7 @@
       "first_seen_stars": 524,
       "last_score": 69,
       "last_seen": "2026-11-30",
-      "last_stars": 524,
+      "last_stars": 525,
       "name": "Superserve (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -13786,7 +14028,7 @@
       "first_seen_stars": 1499,
       "last_score": 67,
       "last_seen": "2026-11-30",
-      "last_stars": 1501,
+      "last_stars": 1507,
       "name": "traceroot (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
@@ -13874,7 +14116,7 @@
       "first_seen_stars": 2097,
       "last_score": 67,
       "last_seen": "2026-11-30",
-      "last_stars": 2096,
+      "last_stars": 2097,
       "name": "UniClipboard/UniClipboard",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Fumadocs",
@@ -14054,7 +14296,7 @@
       "first_seen_stars": 182,
       "last_score": 39,
       "last_seen": "2026-11-30",
-      "last_stars": 182,
+      "last_stars": 185,
       "name": "VeryGoodOpenSource/vgv-ai-flutter-plugin",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -14077,7 +14319,7 @@
       "first_seen_stars": 1936,
       "last_score": 26,
       "last_seen": "2026-11-30",
-      "last_stars": 1937,
+      "last_stars": 1969,
       "name": "ViceVerse-cz/Serein",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
@@ -14170,7 +14412,7 @@
       "first_seen_stars": 1773,
       "last_score": 43,
       "last_seen": "2026-11-30",
-      "last_stars": 1787,
+      "last_stars": 1800,
       "name": "WebBrain \u2013 Open-source browser agent for local LLMs (Ollama, llama.cpp)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Custom / Other",
@@ -14200,6 +14442,29 @@
       "seen_count": 1,
       "signal_types": [],
       "url": "https://github.com/webdevcody/wdc-saas-starter-kit"
+    },
+    "repo:wheelgap/wheelgap": {
+      "domain": "",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 13,
+      "last_score": 45,
+      "last_seen": "2026-11-30",
+      "last_stars": 13,
+      "name": "wheelgap/wheelgap",
+      "opportunity_track": "Portfolio PR",
+      "platform": "MkDocs",
+      "repo": "wheelgap/wheelgap",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-11-30"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 13,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/wheelgap/wheelgap/issues/778"
     },
     "repo:wx-chevalier/awesome-books-notes": {
       "domain": "",
@@ -14257,6 +14522,29 @@
       "signal_types": [],
       "url": "https://github.com/yc-oss/api"
     },
+    "repo:ydflow/trail": {
+      "domain": "",
+      "first_seen": "2026-11-30",
+      "first_seen_stars": 159,
+      "last_score": 39,
+      "last_seen": "2026-11-30",
+      "last_stars": 159,
+      "name": "ydflow/Trail",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "ydflow/trail",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-11-30"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 159,
+      "star_base_date": "2026-11-30",
+      "star_prev": 0,
+      "url": "https://github.com/ydflow/Trail/issues/90"
+    },
     "repo:yytypescript/book": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -14277,7 +14565,7 @@
       "first_seen_stars": 118,
       "last_score": 46,
       "last_seen": "2026-11-30",
-      "last_stars": 130,
+      "last_stars": 146,
       "name": "Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Astro / Starlight",
@@ -14412,6 +14700,6 @@
       "url": "https://www.ycombinator.com/companies/rubric-ai"
     }
   },
-  "total_tracked": 796,
-  "updated_at": "2026-11-30 02:50 UTC"
+  "total_tracked": 808,
+  "updated_at": "2026-11-30 18:40 UTC"
 }
