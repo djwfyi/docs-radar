@@ -39,7 +39,9 @@ jobs:
         run: pip install requests dnspython
 
       - name: Run offline tests
-        run: python -m unittest discover tests
+        # -b hides output from passing tests. They simulate failures, and GitHub would show
+        # their "::error::" and "::warning::" lines as if this run had failed.
+        run: python -m unittest discover tests -b
 
       - name: Run Signal Collector
         id: collect

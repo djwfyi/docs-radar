@@ -52,6 +52,8 @@ Scores are capped at 115. Being seen in more runs must not change a score. Star 
 - Hosted subdomains (`github.io`, `vercel.app` and similar) are not company domains. They get "Unknown (hosted subdomain)", not the greenfield bonus.
 - SPAs that return the homepage for any route and wildcard DNS can fake "live docs". The probe compares against the homepage and reports unverified.
 - A failed core collector (zero, or under a quarter of its earlier leads) keeps its earlier leads for `CARRY_OVER_DAYS`, marked `carried_over` and without hiring claims. If every core collector fails, nothing is written and the run fails.
+- `deploy-pages` can fail with "No artifacts named github-pages" when it runs in the same second as the upload (seen 2026-11-30). `deploy-site.yml` waits and retries once.
+- Tests run with `-b` in CI, because output from simulated failures (`::error::`) otherwise shows up as real annotations.
 - Never swallow non-200 responses silently. `gh_get` logs failures and waits out rate limits once.
 - `is_new` means "not in an earlier run", so a manual rerun clears it. Pages use `first_seen` within seven days of the latest run.
 - `docs_status` is `found`, `none_found` or `unverified`. Never show an unverified probe as active docs.
