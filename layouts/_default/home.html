@@ -41,7 +41,9 @@
   <ul class="choices">
     {{ range slice "Full-Time Pitch" "0→1 Contract" "Docs Rescue" "Portfolio PR" }}
       {{ $info := partial "track.html" . }}
-      <li><a href="{{ $all }}?{{ querify "track" . }}">
+      {{/* Build the whole URL first: Hugo escapes a value placed after "?" a second time. */}}
+      {{ $href := printf "%s?%s" $all (querify "track" .) }}
+      <li><a href="{{ $href }}">
         <span class="choice-name">{{ $info.label }}</span>
         <span class="choice-text">{{ $info.text }}</span>
         <span class="choice-count">{{ len (where $leads "opportunity_track" .) }} leads</span>

@@ -1,3 +1,14 @@
+{{ define "head" }}
+{{/* Keep the full list out of sight until the filters are applied, so the page does not flash.
+     The timer shows it anyway if leads.js cannot load. */}}
+<script>
+(function (c) {
+  c.add("js", "pending");
+  setTimeout(function () { c.remove("pending"); }, 3000);
+})(document.documentElement.classList);
+</script>
+{{ end }}
+
 {{ define "main" }}
 {{ $leads := (partialCached "curated.html" .).leads }}
 {{ $platforms := slice }}

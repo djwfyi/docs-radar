@@ -12,6 +12,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html.pending #leads { display: none; }
+html.pending main { min-height: 100vh; }
 html:not(.js) .js-only { display: none; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }

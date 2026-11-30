@@ -117,4 +117,5 @@
     }
   }
   apply();
+  document.documentElement.classList.remove("pending");
 })();
