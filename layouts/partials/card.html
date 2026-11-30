@@ -1,0 +1,42 @@
+{{/* One lead. Context: dict "lead" <data row> "heading" <2-6>. Shared by every page. */}}
+{{ $l := .lead }}
+{{ $v := partial "lead.html" $l }}
+{{ $roles := delimit ($l.hiring_roles | default slice) " " }}
+{{ $possible := delimit ($l.possible_roles | default slice) ", " }}
+<li class="card" data-key="{{ $v.key }}" data-track="{{ $v.track }}" data-source="{{ delimit $v.types " " }}" data-docs="{{ $v.status }}" data-platform="{{ $v.platform }}"{{ if $v.isNew }} data-new{{ end }}{{ if $l.hiring_now }} data-hiring{{ end }}{{ if $l.pick }} data-pick{{ end }} data-search="{{ lower (printf "%s %s %s %s %s %s %s %s %s" $v.name ($l.repo | default "") ($l.domain | default "") $v.about $v.why $v.platform $roles $possible ($l.note | default "")) }}">
+  <article>
+    <div class="card-top">
+      <span class="tag tag-{{ $v.kindClass }}">{{ $v.kind }}</span>
+      {{ if $v.isNew }}<span class="tag tag-new">New</span>{{ end }}
+      {{ if $l.pick }}<span class="tag tag-pick">Pick</span>{{ end }}
+      <span class="score">Score {{ $l.score }}</span>
+    </div>
+    {{ printf "<h%d class=card-name>%s</h%d>" .heading (htmlEscape $v.name) .heading | safeHTML }}
+    {{ with $v.about }}<p class="about">{{ . }}</p>{{ end }}
+    {{ with $l.note }}<p class="note"><strong>Editor’s note:</strong> {{ . }}</p>{{ end }}
+    <p class="why"><strong>Why it’s here:</strong> {{ $v.why }}</p>
+    {{ if and $possible (not $l.hiring_roles) }}<p class="why"><strong>Possible role, unconfirmed:</strong> {{ $possible }}</p>{{ end }}
+    <p class="next"><strong>{{ $v.trackInfo.label }}.</strong> {{ $v.hint }}</p>
+    <ul class="facts">
+      <li>{{ $v.statusText }}</li>
+      {{ if $l.carried_over }}<li>Not rechecked since {{ $l.last_seen }}</li>{{ end }}
+      {{ with $l.team_size }}<li>Team of {{ . }}</li>{{ end }}
+      {{ if gt ($l.stars | default 0) 0 }}<li>{{ lang.FormatNumber 0 $l.stars }} GitHub stars</li>{{ end }}
+      {{ if gt ($l.hn_points | default 0) 0 }}<li>{{ $l.hn_points }} HN points</li>{{ end }}
+    </ul>
+    <div class="actions">
+      <a class="button" href="{{ $v.link }}" rel="noopener noreferrer">{{ $v.linkText }}<span class="vh"> for {{ $v.name }}</span></a>
+      {{ range $v.others }}<a class="more-link" href="{{ .url }}" rel="noopener noreferrer">{{ .text }}<span class="vh"> for {{ $v.name }}</span></a>{{ end }}
+      <button type="button" class="hide-btn js-only">Hide<span class="vh"> {{ $v.name }}</span></button>
+    </div>
+    <details class="details">
+      <summary>Details<span class="vh"> for {{ $v.name }}</span></summary>
+      <dl>
+        <dt>Source</dt><dd>{{ $v.source }}</dd>
+        {{ with $v.evidence }}<dt>Docs check</dt><dd>{{ . }}</dd>{{ end }}
+        <dt>First found</dt><dd>{{ $l.first_seen | default "Unknown" }}{{ if gt ($l.seen_count | default 1) 1 }}, in {{ $l.seen_count }} weekly runs{{ end }}</dd>
+        {{ with $l.score_breakdown }}<dt>Score</dt><dd>{{ if reflect.IsSlice . }}{{ delimit . "; " }}{{ else }}{{ replace . " · " "; " }}{{ end }}</dd>{{ end }}
+      </dl>
+    </details>
+  </article>
+</li>

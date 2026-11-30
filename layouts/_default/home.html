@@ -1,772 +1,95 @@
-{{ $data := site.Data.signals }}
-{{ $leads := $data.leads | default slice }}
-
-{{ $signalLabels := dict
-  "DOC_ISSUE_OPEN"    "Open Docs Issue"
-  "DOCS_CONFIG_ADDED" "Docs Config Added"
-  "DOC_CONFIG_COMMIT" "Scaffold Commit"
-  "SHOW_HN_DEVTOOL"   "Show HN Devtool"
-  "SHOW_HN_LAUNCH"    "Show HN Launch"
-  "YC_BATCH"          "YC Batch"
-}}
-
-{{ $newCount := 0 }}
-{{ $highScoreCount := 0 }}
-{{ $greenfieldCount := 0 }}
-{{ $portfolioCount := 0 }}
-{{ $contractCount := 0 }}
-{{ $rescueCount := 0 }}
-{{ $fullTimeCount := 0 }}
-
-{{ range $leads }}
-  {{ $plat := .platform | default "Greenfield / None" }}
-  {{ $isGreenfield := or (eq .doc_status "missing") (eq $plat "Greenfield / None") }}
-  {{ $track := .opportunity_track | default "0→1 Contract" }}
-
-  {{ if .is_new }}{{ $newCount = add $newCount 1 }}{{ end }}
-  {{ if ge .score 80 }}{{ $highScoreCount = add $highScoreCount 1 }}{{ end }}
-  {{ if $isGreenfield }}{{ $greenfieldCount = add $greenfieldCount 1 }}{{ end }}
-
-  {{ if eq $track "Portfolio PR" }}{{ $portfolioCount = add $portfolioCount 1 }}{{ end }}
-  {{ if eq $track "0→1 Contract" }}{{ $contractCount = add $contractCount 1 }}{{ end }}
-  {{ if eq $track "Docs Rescue" }}{{ $rescueCount = add $rescueCount 1 }}{{ end }}
-  {{ if eq $track "Full-Time Pitch" }}{{ $fullTimeCount = add $fullTimeCount 1 }}{{ end }}
+{{ define "head" }}
+{{/* Filtered links used to point at the home page. */}}
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), s = q.get("signal");
+  if (!["track", "signal", "platform", "q"].some(function (k) { return q.has(k); })) return;
+  q.delete("signal");
+  if (s === "NEW") q.set("new", "1");
+  else if (s === "HIRING") q.set("hiring", "1");
+  else if (s === "GREENFIELD") q.set("docs", "none_found");
+  else if (s && s !== "ALL") q.set("source", s);
+  location.replace({{ (site.GetPage "leads").RelPermalink }} + "?" + q.toString());
+})();
+</script>
 {{ end }}
 
-<section class="radar-wrap">
-  <header class="radar-header">
-    <div>
-      <h1>docs-radar</h1>
-      <p class="radar-subtitle">
-        Automated documentation opportunity radar across GitHub commits, open issues, Show HN launches, and recent YC batches.
-      </p>
-    </div>
-    <div class="radar-meta">
-      <span class="meta-pill">Last updated: <strong>{{ $data.updated_at | default "N/A" }}</strong></span>
-    </div>
-  </header>
+{{ define "main" }}
+{{ $curated := partialCached "curated.html" . }}
+{{ $leads := $curated.leads }}
+{{ $picks := $curated.picks }}
+{{ $all := (site.GetPage "leads").RelPermalink }}
+{{/* A lead appears once: picks first, then hiring, strongest, new. */}}
+{{ $unpicked := where $leads "pick" "ne" true }}
+{{ $hiring := where $unpicked "hiring_now" true }}
+{{ $rest := where $unpicked "hiring_now" "ne" true }}
+{{ $hiringPicks := where $picks "hiring_now" true }}
+{{/* Likely to pay first: signs of a business, and not an unpaid issue. Older data has no "commercial" field. */}}
+{{ $rest = where $rest "opportunity_track" "ne" "Portfolio PR" }}
+{{ $paying := where $rest "commercial" true }}
+{{ $top := first 12 (cond (gt (len $paying) 0) $paying $rest) }}
+{{ $new := slice }}
+{{ range $leads }}{{ if (partial "lead.html" .).isNew }}{{ $new = $new | append . }}{{ end }}{{ end }}
+{{ $topKeys := slice }}
+{{ range $top }}{{ $topKeys = $topKeys | append (partial "lead.html" .).key }}{{ end }}
 
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <span class="kpi-label">Total Tracked Leads</span>
-      <span class="kpi-value">{{ len $leads }}</span>
-    </div>
-    <div class="kpi-card">
-      <span class="kpi-label">New (Last 3 Days)</span>
-      <span class="kpi-value kpi-accent">{{ $newCount }}</span>
-    </div>
-    <div class="kpi-card">
-      <span class="kpi-label">High Priority (80+)</span>
-      <span class="kpi-value">{{ $highScoreCount }}</span>
-    </div>
-    <div class="kpi-card">
-      <span class="kpi-label">Greenfield (No Docs Yet)</span>
-      <span class="kpi-value">{{ $greenfieldCount }}</span>
-    </div>
-  </div>
+<h1>Find companies that may need a technical writer</h1>
+<p class="lede">Most of these companies haven’t posted a job. A lead means we found a sign they may need help with docs, so check it before you reach out. <a href="{{ (site.GetPage "guide").RelPermalink }}">How to use a lead</a></p>
 
-  <details class="rubric-box">
-    <summary>How leads are scored (0–115 scale)</summary>
-    <div class="rubric-content">
-      <p>
-        Each lead starts with a <strong>signal base score</strong>, adds points for
-        <strong>traction</strong>, <strong>documentation opportunity</strong>, and
-        <strong>historical persistence</strong>, and is capped at <strong>115</strong>.
-        Hover over any score badge to inspect its exact point breakdown.
-      </p>
-
-      <ul>
-          <li>
-              <strong>Docs Setup / Migration Commit (<code>DOCS_CONFIG_ADDED</code>):</strong>
-              <strong>50</strong> base for core docs platforms (Mintlify, Docusaurus, MkDocs, VitePress, Starlight, Fumadocs, Antora) or <strong>35</strong> for auxiliary signals (<code>llms.txt</code>, Vale);
-              <strong>+10</strong> (25★+), <strong>+20</strong> (100★+), or <strong>+25</strong> (1,000★+) repo traction;
-              <strong>+15</strong> custom domain;
-              <strong>+10</strong> docs migration language in commit.
-            </li>
-            <li>
-              <strong>Open Documentation / Drift Issue (<code>DOC_ISSUE_OPEN</code>):</strong>
-              <strong>40</strong> base;
-              <strong>+8</strong> (15★+), <strong>+18</strong> (100★+), <strong>+28</strong> (1,000★+), or <strong>+35</strong> (5,000★+) repo traction;
-              <strong>+15</strong> <code>help wanted</code> / <code>good first issue</code> label;
-              <strong>+10</strong> live site or detected docs platform.
-            </li>
-            <li>
-              <strong>Show HN Devtool Launch (<code>SHOW_HN_DEVTOOL</code>):</strong>
-              <strong>35</strong> base;
-              <strong>+10</strong> (25+ pts), <strong>+18</strong> (75+ pts), or <strong>+25</strong> (200+ pts) HN traction;
-              <strong>+5</strong> (100★+) or <strong>+10</strong> (500★+) linked GitHub repo traction;
-              <strong>+12</strong> greenfield custom domain, <strong>+8</strong> active docs, <strong>+0</strong> unverified hosted subdomain/SPA, or <strong>&minus;10</strong> personal <code>*.github.io</code> page (&lt;100★).
-            </li>
-            <li>
-              <strong>YC Batch Company (<code>YC_BATCH</code>):</strong>
-              <strong>38</strong> base;
-              <strong>+16</strong> greenfield custom domain, <strong>+10</strong> custom/early docs, <strong>+6</strong> established docs platform, or <strong>+4</strong> unverified subdomain/SPA;
-              <strong>+10</strong> scaling team (4–25), <strong>+5</strong> lean team (2–3), or <strong>+4</strong> larger/unlisted team;
-              <strong>+8</strong> current batch, <strong>+5</strong> recent batch, or <strong>+2</strong> older batch;
-              <strong>+4</strong> dev-facing category;
-              <strong>+3</strong> verified GitHub org, <strong>+7</strong> public repo (25★+), or <strong>+12</strong> active repo (500★+).
-            </li>
-            <li>
-              <strong>Cross-Run &amp; Persistence Modifiers (<code>seen.json</code>):</strong>
-              <strong>+10</strong> multi-signal match (same project across multiple collectors);
-              <strong>+5</strong> recurring (3–4&times; seen) or <strong>+10</strong> persistent (5+&times; seen);
-              <strong>+5</strong> rising stars (+10★) or <strong>+10</strong> fast growth (+25★);
-              <strong>&minus;10</strong> stale penalty (10+&times; seen with 0★ gained, floor 20).
-            </li>
-      </ul>
-    </div>
-  </details>
-
-  <div class="controls-bar">
-      <div class="filter-stack">
-        <div class="filter-buttons" role="group" aria-label="Opportunity track filters">
-          <span class="filter-group-label">Action Track:</span>
-          <button type="button" class="track-btn active" data-track="ALL">All Tracks</button>
-          <button type="button" class="track-btn" data-track="Portfolio PR">Portfolio PR ({{ $portfolioCount }})</button>
-          <button type="button" class="track-btn" data-track="0→1 Contract">0→1 Contract ({{ $contractCount }})</button>
-          <button type="button" class="track-btn" data-track="Docs Rescue">Docs Rescue ({{ $rescueCount }})</button>
-          <button type="button" class="track-btn" data-track="Full-Time Pitch">Full-Time Pitch ({{ $fullTimeCount }})</button>
-        </div>
-
-        <div class="filter-buttons" role="group" aria-label="Signal filters">
-          <span class="filter-group-label">Signal Source:</span>
-          <button type="button" class="filter-btn active" data-filter="ALL">All ({{ len $leads }})</button>
-          <button type="button" class="filter-btn" data-filter="NEW">New</button>
-          <button type="button" class="filter-btn" data-filter="GREENFIELD">Greenfield</button>
-          <button type="button" class="filter-btn" data-filter="DOC_ISSUE_OPEN">Open Issues</button>
-          <button type="button" class="filter-btn" data-filter="DOCS_CONFIG_ADDED">Scaffold Commits</button>
-          <button type="button" class="filter-btn" data-filter="SHOW_HN_DEVTOOL">Show HN</button>
-          <button type="button" class="filter-btn" data-filter="YC_BATCH">YC Batch</button>
-        </div>
-      </div>
-
-      <div class="filter-inputs">
-        <select id="platformFilter" aria-label="Filter by documentation platform">
-          <option value="ALL">All Platforms</option>
-        </select>
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Search project, repo, domain, detail..."
-          aria-label="Search leads"
-        />
-      </div>
-    </div>
-
-  <div class="results-status">
-    Showing <strong id="visibleCount">{{ len $leads }}</strong> of <strong>{{ len $leads }}</strong> leads
-  </div>
-
-  <div class="table-wrap">
-    <table class="radar-table" id="radarTable">
-      <thead>
-        <tr>
-          <th class="col-score">Score</th>
-          <th class="col-project">Project / Company</th>
-          <th class="col-signal">Signal</th>
-          <th class="col-docs">Docs &amp; Platform</th>
-          <th class="col-traction">Traction</th>
-          <th class="col-seen">Tracking</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{ range $leads }}
-        {{ $tip := "" }}
-        {{ if reflect.IsSlice .score_breakdown }}
-          {{ $tip = delimit .score_breakdown " · " }}
-        {{ else }}
-          {{ $tip = printf "%s" (.score_breakdown | default "") }}
-        {{ end }}
-
-        {{ $sigType := .signal_type | default "" }}
-        {{ $sigLabel := .signal_label | default (index $signalLabels $sigType) | default ($sigType | humanize | title) }}
-        {{ $sigSummary := .detail | default .summary | default "" }}
-
-        {{ $platform := .platform | default "Greenfield / None" }}
-        {{ $isGreenfield := or (eq .doc_status "missing") (eq $platform "Greenfield / None") }}
-
-        {{ $primaryUrl := .website | default "" }}
-        {{ if and (not $primaryUrl) .domain }}
-          {{ $primaryUrl = printf "https://%s" .domain }}
-        {{ end }}
-        {{ if not $primaryUrl }}
-          {{ $primaryUrl = .url }}
-        {{ end }}
-
-        {{ $scoreClass := "score-mid" }}
-        {{ if ge .score 80 }}{{ $scoreClass = "score-high" }}{{ else if lt .score 60 }}{{ $scoreClass = "score-low" }}{{ end }}
-
-        {{ $track := .opportunity_track | default "0→1 Contract" }}
-        {{ $trackHint := .opportunity_hint | default "" }}
-        {{ $trackSlug := "contract" }}
-        {{ if eq $track "Portfolio PR" }}{{ $trackSlug = "portfolio" }}
-        {{ else if eq $track "Docs Rescue" }}{{ $trackSlug = "rescue" }}
-        {{ else if eq $track "Full-Time Pitch" }}{{ $trackSlug = "fulltime" }}{{ end }}
-
-        <tr
-          class="lead-row"
-          data-track="{{ $track }}"
-          data-signal="{{ $sigType }}"
-          data-platform="{{ $platform }}"
-          data-new="{{ if .is_new }}true{{ else }}false{{ end }}"
-          data-greenfield="{{ if $isGreenfield }}true{{ else }}false{{ end }}"
-          data-search="{{ lower (printf "%s %s %s %s %s %s %s %s" (.name | default "") (.repo | default "") (.domain | default "") $sigSummary (.description | default "") $platform (.language | default "") $track) }}"
-        >
-          <td class="col-score">
-            <span class="score-badge {{ $scoreClass }}" title="{{ $tip }}">{{ .score }}</span>
-          </td>
-
-          <td class="col-project">
-            <div class="project-title">
-              <a href="{{ $primaryUrl }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
-              {{ if .is_new }}<span class="badge badge-new">NEW</span>{{ end }}
-              {{ if .yc_batch }}<span class="badge badge-yc">{{ .yc_batch }}</span>{{ end }}
-            </div>
-            {{ if .description }}
-              <div class="project-desc">{{ .description }}</div>
-            {{ end }}
-            <div class="project-links">
-              {{ if .repo }}
-                <a href="https://github.com/{{ .repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-              {{ end }}
-              {{ if .domain }}
-                <a href="https://{{ .domain }}" target="_blank" rel="noopener noreferrer">{{ .domain }}</a>
-              {{ end }}
-              {{ if and .url (not .repo) }}
-                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Signal Source</a>
-              {{ end }}
-              {{ if .docs_url }}
-                <a href="{{ .docs_url }}" target="_blank" rel="noopener noreferrer">Docs</a>
-              {{ end }}
-            </div>
-          </td>
-
-          <td class="col-signal">
-            <div class="signal-badges">
-              <span class="track-badge track-{{ $trackSlug }}" title="{{ $trackHint }}">{{ $track }}</span>
-              <span class="signal-tag sig-{{ lower $sigType }}">{{ $sigLabel }}</span>
-            </div>
-            {{ if $sigSummary }}
-              <div class="signal-summary">{{ $sigSummary }}</div>
-            {{ end }}
-          </td>
-
-          <td class="col-docs">
-            <span class="platform-pill">{{ $platform }}</span>
-            <div class="doc-status-sub">
-              {{ if $isGreenfield }}No public docs yet{{ else if eq .doc_status "scaffold" }}Early scaffold{{ else }}Active docs{{ end }}
-            </div>
-          </td>
-
-          <td class="col-traction">
-            {{ if gt (.stars | default 0) 0 }}
-              <div><strong>{{ .stars }}</strong> &#9733; {{ if gt (.star_delta | default 0) 0 }}<span class="delta-pos">(+{{ .star_delta }})</span>{{ end }}</div>
-            {{ end }}
-            {{ if gt (.hn_points | default 0) 0 }}
-              <div><strong>{{ .hn_points }}</strong> HN pts</div>
-            {{ end }}
-            {{ if .team_size }}
-              <div>Team: <strong>{{ .team_size }}</strong></div>
-            {{ end }}
-            {{ if .language }}
-              <div class="lang-tag">{{ .language }}</div>
-            {{ end }}
-          </td>
-
-          <td class="col-seen">
-            <div>First: {{ .first_seen }}</div>
-            <div class="seen-sub">Seen {{ .seen_count | default 1 }}x</div>
-          </td>
-        </tr>
-        {{ end }}
-      </tbody>
-    </table>
-  </div>
+<section aria-labelledby="choose">
+  <h2 id="choose">What do you want to do?</h2>
+  <ul class="choices">
+    {{ range slice "Full-Time Pitch" "0→1 Contract" "Docs Rescue" "Portfolio PR" }}
+      {{ $info := partial "track.html" . }}
+      <li><a href="{{ $all }}?{{ querify "track" . }}">
+        <span class="choice-name">{{ $info.label }}</span>
+        <span class="choice-text">{{ $info.text }}</span>
+        <span class="choice-count">{{ len (where $leads "opportunity_track" .) }} leads</span>
+      </a></li>
+    {{ end }}
+  </ul>
 </section>
 
-<style>
-  .radar-wrap {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #1f2937;
-  }
-  .radar-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-  .radar-header h1 {
-    margin: 0 0 0.25rem;
-    font-size: 1.85rem;
-    letter-spacing: -0.02em;
-  }
-  .radar-subtitle {
-    margin: 0;
-    color: #4b5563;
-    font-size: 0.95rem;
-  }
-  .meta-pill {
-    display: inline-block;
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    border-radius: 999px;
-    padding: 0.35rem 0.8rem;
-    font-size: 0.82rem;
-    color: #374151;
-  }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-  .kpi-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-  }
-  .kpi-label {
-    display: block;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #6b7280;
-    margin-bottom: 0.25rem;
-  }
-  .kpi-value {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #111827;
-  }
-  .kpi-accent {
-    color: #059669;
-  }
-  .rubric-box {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 0.65rem 1rem;
-    margin-bottom: 1.25rem;
-    font-size: 0.88rem;
-  }
-  .rubric-box summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: #374151;
-  }
-  .rubric-content ul {
-    margin: 0.6rem 0 0.4rem 1.25rem;
-    padding: 0;
-  }
-  .rubric-content li {
-    margin-bottom: 0.25rem;
-  }
-  .rubric-hint {
-    margin: 0.4rem 0 0;
-    color: #6b7280;
-    font-size: 0.82rem;
-  }
-  .controls-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-  }
-  .filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .filter-btn {
-    background: #ffffff;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.84rem;
-    cursor: pointer;
-    color: #374151;
-    transition: all 0.12s ease;
-  }
-  .filter-btn:hover {
-    background: #f3f4f6;
-  }
-  .filter-btn.active {
-    background: #111827;
-    color: #ffffff;
-    border-color: #111827;
-  }
-  .filter-inputs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .filter-inputs select,
-  .filter-inputs input {
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    padding: 0.4rem 0.65rem;
-    font-size: 0.85rem;
-    background: #ffffff;
-  }
-  .filter-inputs input {
-    min-width: 240px;
-  }
-  .results-status {
-    font-size: 0.84rem;
-    color: #6b7280;
-    margin-bottom: 0.5rem;
-  }
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    background: #ffffff;
-  }
-  .radar-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-    text-align: left;
-  }
-  .radar-table th {
-    background: #f9fafb;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 0.7rem 0.75rem;
-    font-weight: 600;
-    color: #374151;
-    white-space: nowrap;
-  }
-  .radar-table td {
-    padding: 0.75rem;
-    border-bottom: 1px solid #f3f4f6;
-    vertical-align: top;
-  }
-  .radar-table tr:hover {
-    background: #f9fafb;
-  }
-  .score-badge {
-    display: inline-block;
-    min-width: 2.2rem;
-    text-align: center;
-    font-weight: 700;
-    padding: 0.25rem 0.45rem;
-    border-radius: 6px;
-    cursor: help;
-  }
-  .score-high {
-    background: #dcfce7;
-    color: #166534;
-  }
-  .score-mid {
-    background: #fef3c7;
-    color: #92400e;
-  }
-  .score-low {
-    background: #f3f4f6;
-    color: #4b5563;
-  }
-  .project-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-  .project-title a {
-    color: #111827;
-    text-decoration: none;
-  }
-  .project-title a:hover {
-    text-decoration: underline;
-    color: #2563eb;
-  }
-  .badge {
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.12rem 0.4rem;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
-  .badge-new {
-    background: #d1fae5;
-    color: #065f46;
-  }
-  .badge-yc {
-    background: #ffedd5;
-    color: #9a3412;
-  }
-  .project-desc {
-    color: #4b5563;
-    font-size: 0.83rem;
-    margin-top: 0.25rem;
-    max-width: 380px;
-  }
-  .project-links {
-    margin-top: 0.35rem;
-    display: flex;
-    gap: 0.65rem;
-    font-size: 0.78rem;
-  }
-  .project-links a {
-    color: #2563eb;
-    text-decoration: none;
-  }
-  .project-links a:hover {
-    text-decoration: underline;
-  }
-  .signal-tag {
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 600;
-    padding: 0.15rem 0.45rem;
-    border-radius: 4px;
-    background: #e0e7ff;
-    color: #3730a3;
-    margin-bottom: 0.25rem;
-  }
-  .sig-doc_issue_open {
-    background: #fee2e2;
-    color: #991b1b;
-  }
-  .sig-docs_config_added,
-  .sig-doc_config_commit {
-    background: #dbeafe;
-    color: #1e40af;
-  }
-  .sig-show_hn_devtool,
-  .sig-show_hn_launch {
-    background: #fef3c7;
-    color: #92400e;
-  }
-  .sig-yc_batch {
-    background: #ffedd5;
-    color: #9a3412;
-  }
-  .signal-summary {
-    color: #374151;
-    font-size: 0.83rem;
-    max-width: 320px;
-  }
-  .platform-pill {
-    display: inline-block;
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    border-radius: 4px;
-    padding: 0.15rem 0.45rem;
-    font-size: 0.78rem;
-    font-weight: 500;
-  }
-  .doc-status-sub,
-  .seen-sub,
-  .lang-tag {
-    font-size: 0.78rem;
-    color: #6b7280;
-    margin-top: 0.2rem;
-  }
-  .delta-pos {
-    color: #059669;
-    font-weight: 600;
-    font-size: 0.8rem;
-  }
-  .col-seen {
-    white-space: nowrap;
-    font-size: 0.82rem;
-    color: #4b5563;
-  }
-  .filter-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .filter-group-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #6b7280;
-      align-self: center;
-      min-width: 5.5rem;
-    }
-    .track-btn {
-      background: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 0.4rem 0.75rem;
-      font-size: 0.84rem;
-      cursor: pointer;
-      color: #374151;
-      transition: all 0.12s ease;
-    }
-    .track-btn:hover {
-      background: #f3f4f6;
-    }
-    .track-btn.active {
-      background: #1e3a8a;
-      color: #ffffff;
-      border-color: #1e3a8a;
-    }
-    .signal-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 0.3rem;
-    }
-    .track-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      cursor: help;
-    }
-    .track-portfolio {
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-    .track-contract {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-    }
-    .track-rescue {
-      background: #fffbeb;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-    .track-fulltime {
-      background: #f5f3ff;
-      color: #5b21b6;
-      border: 1px solid #ddd6fe;
-    }
-</style>
+{{ if $picks }}
+<section aria-labelledby="picks">
+  <h2 id="picks">Editor’s picks</h2>
+  <ul class="cards">{{ range $picks }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+</section>
+{{ end }}
 
-<script>
-  (function () {
-    const rows = Array.from(document.querySelectorAll(".lead-row"));
-    const trackBtns = Array.from(document.querySelectorAll(".track-btn"));
-    const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
-    const platformSelect = document.getElementById("platformFilter");
-    const searchInput = document.getElementById("searchInput");
-    const visibleCountEl = document.getElementById("visibleCount");
+<section aria-labelledby="hiring">
+  <h2 id="hiring">Hiring now</h2>
+  {{ if $hiring }}
+    <ul class="cards">{{ range $hiring }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+  {{ else if $hiringPicks }}
+    <p>Every confirmed docs role this week is in the editor’s picks above.</p>
+  {{ else }}
+    <p>We found no confirmed docs roles in the latest run. The leads below are cold: no one has posted a docs job.</p>
+  {{ end }}
+</section>
 
-    // Populate platform dropdown dynamically from rendered rows
-    const platforms = new Set();
-    rows.forEach((row) => {
-      const p = row.dataset.platform;
-      if (p) platforms.add(p);
-    });
-    Array.from(platforms)
-      .sort((a, b) => a.localeCompare(b))
-      .forEach((p) => {
-        const opt = document.createElement("option");
-        opt.value = p;
-        opt.textContent = p;
-        platformSelect.appendChild(opt);
-      });
+<section aria-labelledby="top">
+  <h2 id="top">Strongest cold leads</h2>
+  <p>Companies with signs of a business, such as pricing or a careers page. Higher scores mean more or stronger signs. They don’t predict your chance of getting hired.</p>
+  <ul class="cards">{{ range $top }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+</section>
 
-    // Restore initial state from URL query parameters (?track=...&signal=...&platform=...&q=...)
-    const params = new URLSearchParams(window.location.search);
+<section aria-labelledby="new">
+  <h2 id="new">New this week</h2>
+  {{ if gt (mul 2 (len $new)) (len $leads) }}
+    <p>Tracking history is still short, so {{ len $new }} of {{ len $leads }} leads count as new. This section will fill in as more weeks are collected.</p>
+  {{ else if $new }}
+    {{ $shown := slice }}
+    {{ range $new }}{{ if and (not .hiring_now) (not .pick) (not (in $topKeys (partial "lead.html" .).key)) }}{{ $shown = $shown | append . }}{{ end }}{{ end }}
+    {{ with first 10 $shown }}
+      <ul class="cards">{{ range . }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+    {{ end }}
+    <p><a href="{{ $all }}?new=1">See all {{ len $new }} new leads</a></p>
+  {{ else }}
+    <p>No new leads were found in the last seven days.</p>
+  {{ end }}
+</section>
 
-    let activeTrack = params.get("track") || "ALL";
-    if (!trackBtns.some((b) => b.dataset.track === activeTrack)) {
-      activeTrack = "ALL";
-    }
-    trackBtns.forEach((b) => {
-      b.classList.toggle("active", b.dataset.track === activeTrack);
-    });
-
-    let activeFilter = params.get("signal") || "ALL";
-    if (!filterBtns.some((b) => b.dataset.filter === activeFilter)) {
-      activeFilter = "ALL";
-    }
-    filterBtns.forEach((b) => {
-      b.classList.toggle("active", b.dataset.filter === activeFilter);
-    });
-
-    const initialPlatform = params.get("platform");
-    if (initialPlatform && platforms.has(initialPlatform)) {
-      platformSelect.value = initialPlatform;
-    }
-
-    const initialQuery = params.get("q");
-    if (initialQuery) {
-      searchInput.value = initialQuery;
-    }
-
-    function syncUrlState() {
-      const next = new URLSearchParams();
-      if (activeTrack !== "ALL") next.set("track", activeTrack);
-      if (activeFilter !== "ALL") next.set("signal", activeFilter);
-      if (platformSelect.value !== "ALL") next.set("platform", platformSelect.value);
-      const q = searchInput.value.trim();
-      if (q) next.set("q", q);
-
-      const queryString = next.toString();
-      const newUrl = queryString
-        ? `${window.location.pathname}?${queryString}`
-        : window.location.pathname;
-      window.history.replaceState(null, "", newUrl);
-    }
-
-    function applyFilters() {
-      const selectedPlatform = platformSelect.value;
-      const query = searchInput.value.trim().toLowerCase();
-      let shown = 0;
-
-      rows.forEach((row) => {
-        const matchesTrack =
-          activeTrack === "ALL" || row.dataset.track === activeTrack;
-
-        const matchesSignal =
-          activeFilter === "ALL" ||
-          (activeFilter === "NEW" && row.dataset.new === "true") ||
-          (activeFilter === "GREENFIELD" && row.dataset.greenfield === "true") ||
-          row.dataset.signal === activeFilter;
-
-        const matchesPlatform =
-          selectedPlatform === "ALL" || row.dataset.platform === selectedPlatform;
-
-        const matchesSearch =
-          !query || (row.dataset.search || "").includes(query);
-
-        const visible = matchesTrack && matchesSignal && matchesPlatform && matchesSearch;
-        row.style.display = visible ? "" : "none";
-        if (visible) shown++;
-      });
-
-      visibleCountEl.textContent = shown;
-      syncUrlState();
-    }
-
-    trackBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        trackBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTrack = btn.dataset.track;
-        applyFilters();
-      });
-    });
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        applyFilters();
-      });
-    });
-
-    platformSelect.addEventListener("change", applyFilters);
-    searchInput.addEventListener("input", applyFilters);
-
-    // Run once on load in case URL params pre-filtered the view
-    applyFilters();
-  })();
-</script>
+<p><a class="button" href="{{ $all }}">Browse all {{ len $leads }} leads</a></p>
+{{ with resources.Get "js/leads.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{ end }}

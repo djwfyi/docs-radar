@@ -1,0 +1,8 @@
+{{/* Plain-language wording for the collector's track names. Returns a dict. */}}
+{{ $tracks := dict
+  "Full-Time Pitch" (dict "label" "Apply or pitch a full-time role" "text" "They have an open docs role, or may be big enough to need a writer.")
+  "0→1 Contract"    (dict "label" "Pitch a first docs project" "text" "Small or early team that may not have anyone on docs.")
+  "Docs Rescue"     (dict "label" "Offer to fix or migrate docs" "text" "Their docs look improvised, or they are moving platforms.")
+  "Portfolio PR"    (dict "label" "Contribute a docs fix" "text" "A public docs issue. Usually unpaid, but it gives you a visible work sample.")
+}}
+{{ return (index $tracks . | default (index $tracks "0→1 Contract")) }}

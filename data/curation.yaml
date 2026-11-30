@@ -1,0 +1,17 @@
+# Your editorial choices. They change the site only, not the collected data.
+# This file is public in the repo: no private notes, names, or contact details.
+#
+# Each key is a company domain or GitHub owner/repo, exactly as the lead's links show it.
+#   pick: true     Feature it under "Editor's picks" on the home page
+#   hide: true     Remove it from every page
+#   note: "..."    Short public note shown on the card
+#
+# Example:
+#   leads:
+#     example.com:
+#       pick: true
+#       note: "Pricing page and three engineering openings, but thin API docs."
+#     owner/repo:
+#       hide: true
+
+leads: {}

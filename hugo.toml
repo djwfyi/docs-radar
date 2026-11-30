@@ -1,7 +1,16 @@
 baseURL = "https://djwfyi.github.io/docs-radar/"
 locale = "en-us"
-title = "Early-Stage Docs Radar"
+title = "docs-radar"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  description = "Companies and projects that may need a technical writer, updated weekly."
+  repo = "https://github.com/djwfyi/docs-radar"
 
 [caches]
   [caches.images]
     dir = ":cacheDir/images"
+
+# The guide wraps its full scoring rules in <details>.
+[markup.goldmark.renderer]
+  unsafe = true

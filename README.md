@@ -1,24 +1,82 @@
-Welcome to the repo for the Docs Signal Radar!
+# docs-radar
 
-This repo tracks docs signals from
-- GitHub
-- Reddit
-- Hacker News
+docs-radar helps technical writers find companies and projects that may need docs help. Once a week it checks public sources, scores what it finds, and publishes the results:
 
-It combines these signals to identify early-stage startups that are beginning to work on their docs journeys.
+**https://djwfyi.github.io/docs-radar/**
 
-The repo uses Python3 @3.12 and the static site generator Hugo @0.170.1.
-If those are installed, you can clone this repo and run:
+Most leads are not job posts. A lead means the collector found a sign that someone may need a writer. The site's [Guide](https://djwfyi.github.io/docs-radar/guide/) explains the labels, scores, and known limits.
 
-You'll need to have your own GitHub access token, and then load it as an environment variable in your terminal.
+## Sources
 
+- **GitHub:** commits that add or migrate docs, and open docs issues
+- **Hacker News:** Show HN launches, "Who is hiring?", and "Freelancer? Seeking freelancer?"
+- **Y Combinator:** recent batches, and larger companies that are hiring, from the [yc-oss API](https://github.com/yc-oss/api)
+- **Company sites:** docs, pricing, and careers pages
+- **Public job boards:** Greenhouse, Lever, Ashby, and Workable
+
+The collector does not save personal contact details.
+
+## Run it locally
+
+You need Python 3.12 or later and Hugo 0.156 or later. The published site is built with Python 3.12 and Hugo 0.170.1.
+
+1. Clone the repo and install the dependencies.
+
+   ```bash
+   git clone https://github.com/djwfyi/docs-radar.git
+   cd docs-radar
+   python3 -m venv .venv
+   .venv/bin/pip install requests dnspython
+   ```
+
+2. View the site with the data already in the repo, at http://localhost:1313/docs-radar/.
+
+   ```bash
+   hugo server
+   ```
+
+3. To collect new data, set a GitHub token. It needs only read access to public repositories. This prompt keeps the token out of your shell history:
+
+   ```bash
+   read -rs GITHUB_TOKEN && export GITHUB_TOKEN
+   ```
+
+4. Try a run without changing the repo's data. Expect it to take several minutes.
+
+   ```bash
+   .venv/bin/python scripts/fetch_signals.py --out /tmp/signals.json --seen /tmp/seen.json
+   ```
+
+   Without `--out` and `--seen`, a run updates `data/signals.json`, `data/seen.json`, and the current week's file in `snapshots/`.
+
+At the end of the log, check `collector counts` and any `[!]` or `::warning::` lines. Waiting out a GitHub rate limit is normal. "Search stopped" means the GitHub results are partial.
+
+## Run the tests
+
+The tests don't use the network.
+
+```bash
+.venv/bin/python -m unittest discover tests
 ```
-export GITHUB_TOKEN=<insert-your-pat>
-pip install requests
-python scripts/fetch_signals.py
-hugo server
-```
 
-to run the signals yourself.
+## Choose what the site features
 
-View the results locally by opening `http://localhost:1313` in your browser.
+Edit [`data/curation.yaml`](data/curation.yaml) to feature a lead, hide it, or add a public note. The instructions are in the file. Pushing the change to `main` rebuilds the site without collecting new data.
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `scripts/fetch_signals.py` | Collector, scoring, and settings |
+| `data/` | Current leads, history, and curation choices |
+| `snapshots/` | One copy of the leads per week, created by the first full run |
+| `content/guide.md` | Label definitions and scoring rules |
+| `layouts/`, `assets/` | Site templates, styles, and filters |
+| `tests/` | Offline tests |
+| `.github/workflows/` | Weekly collection and site deployment |
+
+The weekly workflow runs on Mondays at 06:00 UTC. It uses a `SEARCH_PAT` repository secret if there is one, or the default GitHub Actions token.
+
+## License
+
+[Apache License 2.0](LICENSE)

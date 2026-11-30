@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{ $leads := (partialCached "curated.html" .).leads }}
+{{ $platforms := slice }}
+{{ range $leads }}{{ $platforms = $platforms | append (.platform | default "Greenfield / None") }}{{ end }}
+<h1>{{ .Title }}</h1>
+<p class="lede">Companies and projects that may need docs help, strongest signs first. Most are cold leads, not job posts. <a href="{{ (site.GetPage "guide").RelPermalink }}">What the labels mean</a></p>
+
+<form id="filters" class="filters js-only" role="search" aria-label="Leads">
+  <div class="field search">
+    <label for="q">Search</label>
+    <input type="search" id="q" name="q" autocomplete="off">
+  </div>
+  <details id="filter-panel">
+    <summary>Filters <span id="filter-count"></span></summary>
+    <div class="filter-grid">
+      <div class="field"><label for="track">What you want to do</label>
+        <select id="track" name="track"><option value="">Anything</option>
+          {{ range slice "Full-Time Pitch" "0→1 Contract" "Docs Rescue" "Portfolio PR" }}<option value="{{ . }}">{{ (partial "track.html" .).label }}</option>{{ end }}
+        </select></div>
+      <div class="field"><label for="source">Where we found it</label>
+        <select id="source" name="source"><option value="">Any source</option>
+          <option value="HIRING_DOCS_ROLE">Open docs role</option>
+          <option value="HN_HIRING_DOCS">HN hiring post</option>
+          <option value="DOC_ISSUE_OPEN">Docs issue</option>
+          <option value="DOCS_CONFIG_ADDED">Docs commit</option>
+          <option value="SHOW_HN_DEVTOOL">Show HN</option>
+          <option value="YC_HIRING">Y Combinator (hiring)</option>
+          <option value="YC_BATCH">Y Combinator (recent)</option>
+        </select></div>
+      <div class="field"><label for="docs">Docs status</label>
+        <select id="docs" name="docs"><option value="">Any status</option>
+          <option value="none_found">No docs site found</option>
+          <option value="found">Docs found</option>
+          <option value="unverified">Not verified</option>
+        </select></div>
+      <div class="field"><label for="platform">Docs platform</label>
+        <select id="platform" name="platform"><option value="">Any platform</option>
+          {{ range sort (uniq $platforms) }}<option value="{{ . }}">{{ cond (eq . "Greenfield / None") "None found" . }}</option>{{ end }}
+        </select></div>
+      <div class="field checks">
+        <label><input type="checkbox" name="hiring" value="1"> Hiring now only</label>
+        <label><input type="checkbox" name="pick" value="1"> Editor’s picks only</label>
+        <label><input type="checkbox" name="new" value="1"> New this week only</label>
+        <label><input type="checkbox" name="hidden" value="1"> Show leads I hid</label>
+      </div>
+    </div>
+  </details>
+  <div class="status-row">
+    <p id="status" role="status"></p>
+    <button type="button" id="clear" class="plain" hidden>Clear filters</button>
+  </div>
+</form>
+<noscript><p>Search and filters need JavaScript. All {{ len $leads }} leads are listed below.</p></noscript>
+
+<h2 class="vh">Leads</h2>
+<ul class="cards" id="leads">{{ range $leads }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+<p id="empty" hidden>No leads match. Try clearing a filter.</p>
+<button type="button" id="show-more" class="button js-only" hidden>Show 25 more</button>
+{{ with resources.Get "js/leads.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{ end }}

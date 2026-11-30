@@ -1,0 +1,33 @@
+{{/* All leads with data/curation.yaml applied. Call with partialCached. Returns dict: leads, picks. */}}
+{{ $entries := dict }}
+{{ range $k, $v := (hugo.Data.curation | default dict).leads | default dict }}
+  {{ $id := printf "%v" $k | lower | strings.TrimPrefix "https://" | strings.TrimPrefix "http://" | strings.TrimPrefix "www." | strings.TrimPrefix "github.com/" | strings.TrimSuffix "/" }}
+  {{ if reflect.IsMap $v }}
+    {{ range $field, $_ := $v }}
+      {{ if not (in (slice "pick" "hide" "note") $field) }}{{ warnf "curation.yaml: %s has unknown field %q" $k $field }}{{ end }}
+    {{ end }}
+    {{ $entries = merge $entries (dict $id $v) }}
+  {{ else }}
+    {{ warnf "curation.yaml: %s needs pick, hide, or note under it" $k }}
+  {{ end }}
+{{ end }}
+
+{{ $leads := slice }}{{ $picks := slice }}{{ $matched := slice }}
+{{ range $lead := hugo.Data.signals.leads | default slice }}
+  {{ $c := dict }}
+  {{ range slice $lead.domain $lead.repo }}
+    {{ with . }}
+      {{ $id := lower . }}
+      {{ if isset $entries $id }}{{ $c = merge $c (index $entries $id) }}{{ $matched = $matched | append $id }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if not $c.hide }}
+    {{ $out := merge $lead (dict "pick" (eq $c.pick true) "note" ($c.note | default "")) }}
+    {{ $leads = $leads | append $out }}
+    {{ if $out.pick }}{{ $picks = $picks | append $out }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ range $id, $_ := $entries }}
+  {{ if not (in $matched $id) }}{{ warnf "curation.yaml: no current lead matches %s" $id }}{{ end }}
+{{ end }}
+{{ return (dict "leads" $leads "picks" $picks) }}

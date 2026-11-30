@@ -1,0 +1,103 @@
+{{/* Prepares one lead for display. Fields added to the data later have fallbacks for older files. Returns a dict. */}}
+{{ $l := . }}
+{{ $platform := $l.platform | default "Greenfield / None" }}
+{{ $detail := $l.detail | default "" }}
+{{ $type := $l.signal_type | default "" }}
+
+{{ $status := $l.docs_status | default "" }}
+{{ if not $status }}
+  {{ if eq $platform "Greenfield / None" }}{{ $status = "none_found" }}
+  {{ else if or (hasPrefix $platform "Unknown") (in $detail "unverified") }}{{ $status = "unverified" }}
+  {{ else }}{{ $status = "found" }}{{ end }}
+{{ end }}
+{{ $statusText := "Docs not verified" }}
+{{ if eq $status "none_found" }}{{ $statusText = "No docs site found" }}
+{{ else if eq $status "found" }}
+  {{ $statusText = "Docs found" }}
+  {{ if eq $platform "Next.js Custom" }}{{ $statusText = "Docs found (custom site)" }}
+  {{ else if not (in (slice "Custom / Other" "Greenfield / None") $platform) }}{{ $statusText = printf "Docs found (%s)" $platform }}{{ end }}
+{{ end }}
+
+{{/* Split the technical probe note from the readable description. */}}
+{{ $evidence := $l.docs_evidence | default "" }}
+{{ $summary := $detail }}
+{{ if $evidence }}
+  {{ $summary = strings.TrimSuffix (printf " (%s)" $evidence) $summary }}
+  {{ $summary = strings.TrimSuffix (printf " — %s" $evidence) $summary }}
+{{ else }}
+  {{ $note := `\s(?:\(|— )((?:Active|Live|No docs|No custom|Hosted on|/docs on|\S+ points to).*?)\)?$` }}
+  {{ with findRESubmatch $note $detail 1 }}
+    {{ $evidence = index (index . 0) 1 }}
+    {{ $summary = replaceRE $note "" $detail }}
+  {{ end }}
+{{ end }}
+
+{{ $why := "" }}{{ $source := "" }}{{ $about := $l.description | default "" }}
+{{ if eq $type "YC_BATCH" }}
+  {{ $source = "Y Combinator" }}
+  {{ $why = printf "Recent Y Combinator startup%s" (cond (ne ($l.batch | default "") "") (printf " (%s)" $l.batch) "") }}
+  {{ if not $about }}
+    {{ $about = $summary | replaceRE `^YC \w+ \d{4}(?:: )?` "" | replaceRE ` · team of \d+$` "" }}
+  {{ end }}
+{{ else if eq $type "YC_HIRING" }}
+  {{ $source = "Y Combinator (hiring)" }}
+  {{ $n := int ($l.hiring_engineers | default 0) }}
+  {{ $why = "Y Combinator lists this company as hiring" }}
+  {{ if gt $n 1 }}{{ $why = printf "%s, with %d open engineering roles" $why $n }}{{ else if eq $n 1 }}{{ $why = printf "%s, with 1 open engineering role" $why }}{{ end }}
+{{ else if eq $type "SHOW_HN_DEVTOOL" }}
+  {{ $source = "Show HN" }}{{ $why = "Launched on Hacker News (Show HN)" }}
+{{ else if eq $type "DOC_ISSUE_OPEN" }}
+  {{ $source = "Docs issue" }}{{ $why = $summary | replaceRE `^Open issue \([^)]*\): ` "Open docs issue: " }}
+{{ else if eq $type "DOCS_CONFIG_ADDED" }}
+  {{ $source = "Docs commit" }}{{ $why = replaceRE `^Commit: ` "Recent docs commit: " $summary }}
+{{ else if eq $type "HN_HIRING_DOCS" }}
+  {{ $source = "HN hiring post" }}{{ $why = $summary }}
+{{ else if eq $type "HIRING_DOCS_ROLE" }}
+  {{ $source = "Open docs role" }}{{ $why = $summary }}
+{{ else }}
+  {{ $source = $type | humanize }}{{ $why = $summary }}
+{{ end }}
+
+{{ $name := replaceRE ` \((?:Winter|Spring|Summer|Fall) \d{4}\)$` "" ($l.name | default "Unnamed") }}
+
+{{/* One link to the thing that made this a lead. */}}
+{{ $site := "" }}{{ with $l.domain }}{{ $site = printf "https://%s" . }}{{ end }}
+{{ $link := $l.url | default $site }}{{ $linkText := "View source" }}
+{{ if $l.hiring_roles }}
+  {{ $link = $l.role_url | default (cond (eq $type "HIRING_DOCS_ROLE") $l.url $l.careers_url) | default $link }}
+  {{ $linkText = cond (eq $link ($l.careers_url | default "")) "View careers page" "View job" }}
+{{ else if eq $type "DOC_ISSUE_OPEN" }}{{ $linkText = "View issue" }}
+{{ else if eq $type "DOCS_CONFIG_ADDED" }}{{ $linkText = "View commit" }}
+{{ else if and $l.hn_url (in (slice "HN_HIRING_DOCS" "SHOW_HN_DEVTOOL") $type) }}
+  {{ $link = $l.hn_url }}{{ $linkText = "View HN post" }}
+{{ else if $l.yc_url }}{{ $link = $l.yc_url }}{{ $linkText = "View YC page" }}
+{{ else }}{{ $linkText = "View website" }}{{ end }}
+
+{{ $others := slice }}
+{{ with $site }}{{ if ne . (strings.TrimSuffix "/" $link) }}{{ $others = $others | append (dict "text" "Website" "url" .) }}{{ end }}{{ end }}
+{{ with $l.repo }}{{ $u := printf "https://github.com/%s" . }}{{ if ne $u (lower $link) }}{{ $others = $others | append (dict "text" "GitHub" "url" $u) }}{{ end }}{{ end }}
+{{ with $l.careers_url }}{{ if ne . $link }}{{ $others = $others | append (dict "text" "Careers" "url" .) }}{{ end }}{{ end }}
+{{ with $l.hn_url }}{{ if ne . $link }}{{ $others = $others | append (dict "text" "HN post" "url" .) }}{{ end }}{{ end }}
+{{ with $l.yc_url }}{{ if ne . $link }}{{ $others = $others | append (dict "text" "YC page" "url" .) }}{{ end }}{{ end }}
+{{ if and $l.hiring_roles (in (slice "DOC_ISSUE_OPEN" "DOCS_CONFIG_ADDED") $type) $l.url (ne $l.url $link) }}
+  {{ $others = $others | append (dict "text" (cond (eq $type "DOC_ISSUE_OPEN") "Issue" "Commit") "url" $l.url) }}
+{{ end }}
+
+{{ $track := $l.opportunity_track | default "0→1 Contract" }}
+{{ $kind := "Cold lead" }}{{ $kindClass := "cold" }}
+{{ if $l.hiring_now }}{{ $kind = "Hiring now" }}{{ $kindClass = "hiring" }}
+{{ else if and (eq $type "DOC_ISSUE_OPEN") (eq $track "Portfolio PR") }}{{ $kind = "Open issue" }}{{ $kindClass = "issue" }}{{ end }}
+
+{{ $updated := time.AsTime (substr (hugo.Data.signals.updated_at | default "1970-01-01") 0 10) }}
+{{ $isNew := false }}
+{{ with $l.first_seen }}{{ $isNew = ge . (($updated.AddDate 0 0 -6).Format "2006-01-02") }}{{ end }}
+
+{{ $types := $l.signal_types | default (slice $type) }}
+{{ return (dict
+  "key" ($l.repo | default $l.domain | default $l.url)
+  "name" $name "about" $about "why" $why "source" $source "types" $types
+  "status" $status "statusText" $statusText "platform" $platform "evidence" $evidence
+  "link" $link "linkText" $linkText "others" $others
+  "track" $track "trackInfo" (partial "track.html" $track) "hint" ($l.opportunity_hint | default "")
+  "kind" $kind "kindClass" $kindClass "isNew" $isNew
+) }}

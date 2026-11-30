@@ -10,22 +10,25 @@ on:
       - "scripts/fetch_signals.py"
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  fetch-and-deploy:
+  collect:
     runs-on: ubuntu-latest
-    env:
-      HUGO_VERSION: 0.170.1
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    # Separate from the "pages" group, so a site deploy can neither wait on nor cancel a long collection.
+    concurrency:
+      group: collect
+      cancel-in-progress: false
+    outputs:
+      failed: ${{ steps.collect.outputs.failed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,7 +38,11 @@ jobs:
       - name: Install Python dependencies
         run: pip install requests dnspython
 
+      - name: Run offline tests
+        run: python -m unittest discover tests
+
       - name: Run Signal Collector
+        id: collect
         env:
           GITHUB_TOKEN: ${{ secrets.SEARCH_PAT || secrets.GITHUB_TOKEN }}
         run: python scripts/fetch_signals.py
@@ -46,32 +53,30 @@ jobs:
           git config --global user.email "bot@users.noreply.github.com"
           git add data/signals.json
           if [ -f data/seen.json ]; then git add data/seen.json; fi
-          git diff --staged --quiet || (git commit -m "chore: update weekly docs signals [skip ci]" && git push)
+          if [ -d snapshots ]; then git add snapshots; fi
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: update weekly docs signals [skip ci]"
+          # main may have moved during the collection (for example, a curation edit)
+          git pull --rebase
+          git push
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: ${{ env.HUGO_VERSION }}
-          extended: true
+  publish:
+    needs: collect
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-site.yml
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Build Hugo site
-        run: hugo --minify --cacheDir /tmp/hugo_cache
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  report:
+    # Data and site are already updated; this turns the run red so a failed collector is noticed.
+    needs: [collect, publish]
+    if: ${{ always() && needs.collect.outputs.failed != '' }}
     runs-on: ubuntu-latest
-    needs: fetch-and-deploy
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Report failed collectors
+        env:
+          FAILED: ${{ needs.collect.outputs.failed }}
+        run: |
+          echo "::error::These collectors failed, and their earlier leads were kept: $FAILED"
+          exit 1
