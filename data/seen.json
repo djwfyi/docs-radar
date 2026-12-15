@@ -5,15 +5,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "0.security (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Astro / Starlight",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -73,16 +73,16 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 100,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "AfterQuery (Winter 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "HIRING_DOCS_ROLE": "2026-12-07",
-        "YC_HIRING": "2026-12-07"
+        "HIRING_DOCS_ROLE": "2026-12-15",
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "HIRING_DOCS_ROLE",
@@ -132,15 +132,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Agentcard (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -155,16 +155,16 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "AgentMail (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Fern",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07",
-        "YC_HIRING": "2026-12-07"
+        "YC_BATCH": "2026-12-15",
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH",
@@ -197,15 +197,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Agent Relay (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -234,15 +234,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Agnost AI (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -257,15 +257,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Aikido Technologies (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -308,15 +308,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 54,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Aktoria Robotics (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "MkDocs",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -331,15 +331,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Alkera AI (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -436,15 +436,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 59,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Altur (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -459,21 +459,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Ambral (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://www.ambral.com/"
     },
@@ -499,15 +499,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Ample Computer (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -556,15 +556,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 75,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Apollo (Summer 2011)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -692,15 +692,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Armature (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -780,15 +780,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 74,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "AssemblyAI (Summer 2017)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -834,15 +834,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Atrisa (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -871,15 +871,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 84,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "authzed (Winter 2021)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -894,15 +894,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Autoresearch, Inc. (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -917,15 +917,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Autumn (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -940,15 +940,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Avent (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1008,15 +1008,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "BayMachines (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1143,15 +1143,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Boat (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1166,15 +1166,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Boxes.dev (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1189,15 +1189,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 75,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Brickanta (Fall 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1274,15 +1274,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Caution (Summer 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1356,15 +1356,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Clicks Health (Fall 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1410,15 +1410,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Comena (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1504,15 +1504,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Conifer (Summer 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1541,15 +1541,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Context.dev (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1612,15 +1612,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Corelayer (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1652,15 +1652,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 56,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Cova (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1777,15 +1777,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 57,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Darwin Robotics (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1799,17 +1799,23 @@
       "domain": "databuddy.cc",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
-      "last_score": 56,
-      "last_seen": "2026-11-29",
+      "last_score": 70,
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Databuddy (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
-      "platform": "Fumadocs",
+      "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
+      "signal_dates": {
+        "YC_BATCH": "2026-12-15"
+      },
       "signal_types": [
         "YC_BATCH"
       ],
+      "star_base": 0,
+      "star_base_date": "2026-11-29",
+      "star_prev": 0,
       "url": "https://www.databuddy.cc"
     },
     "domain:datoric.com": {
@@ -1882,15 +1888,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Deep Interactions (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1933,15 +1939,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Deeptrace (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -1984,15 +1990,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "/dev/fast (Winter 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2007,15 +2013,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Didit (Winter 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2095,15 +2101,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 56,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Duet Machines (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2118,15 +2124,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 75,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Duffel (Summer 2018)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -2172,15 +2178,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 59,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Edviro (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2195,15 +2201,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "EffiGov (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2232,15 +2238,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "elbic (formerly KugelAudio) (Spring 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2300,15 +2306,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Embedder (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2484,15 +2490,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "EveryApp (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Fumadocs",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2552,15 +2558,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Expanse (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2609,15 +2615,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Fenrock AI (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2643,6 +2649,29 @@
         "YC_BATCH"
       ],
       "url": "https://fern.bot"
+    },
+    "domain:firecrawl.dev": {
+      "domain": "firecrawl.dev",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 0,
+      "last_score": 73,
+      "last_seen": "2026-12-15",
+      "last_stars": 0,
+      "name": "Firecrawl (Summer 2022)",
+      "opportunity_track": "Full-Time Pitch",
+      "platform": "Mintlify",
+      "repo": "",
+      "seen_count": 1,
+      "signal_dates": {
+        "YC_HIRING": "2026-12-15"
+      },
+      "signal_types": [
+        "YC_HIRING"
+      ],
+      "star_base": 0,
+      "star_base_date": "",
+      "star_prev": 0,
+      "url": "https://www.firecrawl.dev"
     },
     "domain:flashdrive.ai": {
       "domain": "flashdrive.ai",
@@ -2672,21 +2701,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "FlashDrive (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://flashdrive.com"
     },
@@ -2881,15 +2910,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 58,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Lilac (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2904,15 +2933,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "OpenCrawl (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -2955,15 +2984,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 80,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Gigs (Winter 2021)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -2978,15 +3007,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "GitCafe (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3035,15 +3064,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Jinko (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3115,15 +3144,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "GrayPass (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3359,15 +3388,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Tenor (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3413,15 +3442,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Hoplite (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3436,15 +3465,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 77,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "horizontal. (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3459,15 +3488,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Hub Labs (Spring 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3482,15 +3511,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "HUD (Winter 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -3505,15 +3534,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Hue (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3528,15 +3557,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 52,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Human Archive (Winter 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3551,15 +3580,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Humwork (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3591,15 +3620,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "HyperProbe (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3642,15 +3671,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 58,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "IMPACT Drones (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3665,15 +3694,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Imprezia (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3702,15 +3731,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Infisical (Winter 2023)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -3725,15 +3754,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Inkeep (Winter 2023)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Fumadocs",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -3748,15 +3777,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "InstaBox (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3785,15 +3814,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Interfaze (Spring 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3808,15 +3837,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Interfere (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3941,15 +3970,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Klaimee (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -3987,15 +4016,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 74,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Kombo (Summer 2022)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -4050,15 +4079,15 @@
       "first_seen": "2026-11-30",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Lab0 (Spring 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "VitePress",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4104,15 +4133,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Lance (Winter 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4141,15 +4170,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Lapel (Spring 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -4205,16 +4234,16 @@
       "domain": "letter.dev",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
-      "last_score": 81,
-      "last_seen": "2026-12-07",
+      "last_score": 71,
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Letter (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
-      "platform": "Greenfield / None",
+      "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4260,15 +4289,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Limrun (Spring 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4283,15 +4312,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Limnion (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4340,15 +4369,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 83,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "LiteLLM (Winter 2023)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Docusaurus",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -4448,15 +4477,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Luca IQ (Summer 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4470,16 +4499,16 @@
       "domain": "luel.ai",
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
-      "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_score": 69,
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Luel (Winter 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4576,16 +4605,16 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 105,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Manicule (Spring 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "HIRING_DOCS_ROLE": "2026-12-07",
-        "YC_BATCH": "2026-12-07"
+        "HIRING_DOCS_ROLE": "2026-12-15",
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "HIRING_DOCS_ROLE",
@@ -4632,15 +4661,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Manufact (Summer 2025)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4655,15 +4684,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "HERA (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4692,15 +4721,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Maritime (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4715,15 +4744,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Markov (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4761,15 +4790,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 58,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Rindler (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4777,7 +4806,7 @@
       "star_base": 0,
       "star_base_date": "2026-11-29",
       "star_prev": 0,
-      "url": "https://maxxwell.dev"
+      "url": "https://maxxwell.dev/yc"
     },
     "domain:mcpfolio.com": {
       "domain": "mcpfolio.com",
@@ -4826,15 +4855,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Memory Store (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4877,15 +4906,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 84,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Meticulous (Summer 2021)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -4900,15 +4929,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Metriport (Summer 2022)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -4923,15 +4952,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Minicor (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4963,15 +4992,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Mirrors (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -4986,15 +5015,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Miso Labs (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5037,15 +5066,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Moda (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5091,15 +5120,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Moss (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5159,15 +5188,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "MSPilot (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5182,15 +5211,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Multiplier (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5322,16 +5351,16 @@
       "domain": "notte.cc",
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
-      "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_score": 67,
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Notte (Summer 2025)",
-      "opportunity_track": "0\u21921 Contract",
-      "platform": "Mintlify",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5408,15 +5437,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "OneTriangle (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5493,15 +5522,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 59,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "OpenLake Technologies (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5547,15 +5576,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "OpenVector (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5570,15 +5599,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "OpenWork (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5607,15 +5636,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Orchestra (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5709,15 +5738,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Orthogonal (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5864,15 +5893,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 62,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Pangolin (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5904,15 +5933,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Papaya (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5927,15 +5956,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Paradev (formerly Superset) (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Fumadocs",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5950,15 +5979,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Parasma (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5972,16 +6001,16 @@
       "domain": "parse.bot",
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
-      "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_score": 60,
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Parse (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -5996,15 +6025,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Payna (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6067,15 +6096,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Perceptual Labs (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6151,16 +6180,16 @@
       "domain": "ploid.com",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
-      "last_score": 76,
-      "last_seen": "2026-12-07",
+      "last_score": 66,
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Ploid (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
-      "platform": "Greenfield / None",
+      "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6174,16 +6203,16 @@
       "domain": "ploverlabs.ai",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
-      "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_score": 76,
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Plover Labs (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6212,15 +6241,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Polymath (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6229,6 +6258,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://polymathlabs.ai/"
+    },
+    "domain:postbirdapp.com": {
+      "domain": "postbirdapp.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 0,
+      "last_score": 45,
+      "last_seen": "2026-12-15",
+      "last_stars": 0,
+      "name": "Postbird \u2013 Lightweight Postgres GUI for Mac, Linux and Windows",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Greenfield / None",
+      "repo": "",
+      "seen_count": 1,
+      "signal_dates": {
+        "SHOW_HN_DEVTOOL": "2026-12-15"
+      },
+      "signal_types": [
+        "SHOW_HN_DEVTOOL"
+      ],
+      "star_base": 0,
+      "star_base_date": "",
+      "star_prev": 0,
+      "url": "https://postbirdapp.com/"
     },
     "domain:pothlabs.com": {
       "domain": "pothlabs.com",
@@ -6263,15 +6315,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "primitive (Spring 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6317,15 +6369,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Prized (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6354,15 +6406,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "ProjectX (Spring 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6377,15 +6429,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 62,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Proliferate (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6400,15 +6452,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 59,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "The Prompting Company (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6502,15 +6554,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 59,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Rainbrand (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6598,21 +6650,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Reason (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://reason.bot"
     },
@@ -6638,21 +6690,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Recall.ai (Winter 2020)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "ReadMe",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://www.recall.ai"
     },
@@ -6720,15 +6772,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 58,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Relling (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6760,15 +6812,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Replicas (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -6783,15 +6835,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 74,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Replit (Winter 2018)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -6851,21 +6903,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 69,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "RevenueCat (Summer 2018)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Docusaurus",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://www.revenuecat.com/"
     },
@@ -6922,15 +6974,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "RightNow (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7010,16 +7062,16 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 100,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Roboflow (Summer 2020)",
       "opportunity_track": "Full-Time Pitch",
-      "platform": "GitBook",
+      "platform": "Cloudflare Pages",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "HIRING_DOCS_ROLE": "2026-12-07",
-        "YC_HIRING": "2026-12-07"
+        "HIRING_DOCS_ROLE": "2026-12-15",
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "HIRING_DOCS_ROLE",
@@ -7097,15 +7149,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "RouterPlus (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7120,15 +7172,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "RunAnywhere (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7143,15 +7195,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Latent (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7183,21 +7235,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Pulse (Summer 2024)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://www.runpulse.com/"
     },
@@ -7206,15 +7258,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 62,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Runtime (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7229,15 +7281,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 57,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Ryhla (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7252,15 +7304,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Rystic (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7275,15 +7327,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "s2.dev (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7298,15 +7350,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 56,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Samora AI (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7315,6 +7367,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://samora.ai/"
+    },
+    "domain:sauna.ai": {
+      "domain": "sauna.ai",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 0,
+      "last_score": 88,
+      "last_seen": "2026-12-15",
+      "last_stars": 0,
+      "name": "Sauna (Summer 2024)",
+      "opportunity_track": "Full-Time Pitch",
+      "platform": "Greenfield / None",
+      "repo": "",
+      "seen_count": 1,
+      "signal_dates": {
+        "YC_HIRING": "2026-12-15"
+      },
+      "signal_types": [
+        "YC_HIRING"
+      ],
+      "star_base": 0,
+      "star_base_date": "",
+      "star_prev": 0,
+      "url": "https://www.sauna.ai/"
     },
     "domain:schedulingwiz.com": {
       "domain": "schedulingwiz.com",
@@ -7338,15 +7413,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Sciloop (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7369,6 +7444,29 @@
       "seen_count": 1,
       "signal_types": [],
       "url": "https://se3labs.ai"
+    },
+    "domain:sensor.dev": {
+      "domain": "sensor.dev",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 0,
+      "last_score": 67,
+      "last_seen": "2026-12-15",
+      "last_stars": 0,
+      "name": "Sensor.dev (Summer 2026)",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Custom / Other",
+      "repo": "",
+      "seen_count": 1,
+      "signal_dates": {
+        "YC_BATCH": "2026-12-15"
+      },
+      "signal_types": [
+        "YC_BATCH"
+      ],
+      "star_base": 0,
+      "star_base_date": "",
+      "star_prev": 0,
+      "url": "https://sensor.dev"
     },
     "domain:sentient-os.ai": {
       "domain": "sentient-os.ai",
@@ -7426,15 +7524,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Shielded (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7463,15 +7561,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Shofo (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7509,15 +7607,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 83,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Sieve (Winter 2022)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -7532,15 +7630,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 84,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "SigNoz (Winter 2021)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -7572,15 +7670,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 75,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Simantic (Fall 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7595,15 +7693,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Simulithic (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7660,15 +7758,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 76,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Sona8 (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7683,15 +7781,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Sourcebot (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7706,15 +7804,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Spacesheep (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7746,15 +7844,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Speko (Summer 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7769,15 +7867,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Spur (Summer 2024)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -7826,15 +7924,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Stacktrace (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Astro / Starlight",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7880,15 +7978,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Stoa (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -7977,6 +8075,29 @@
       "signal_types": [],
       "url": "https://synapsesemi.org"
     },
+    "domain:taan.ai": {
+      "domain": "taan.ai",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 0,
+      "last_score": 75,
+      "last_seen": "2026-12-15",
+      "last_stars": 0,
+      "name": "Taan.ai (Fall 2026)",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Custom / Other",
+      "repo": "",
+      "seen_count": 1,
+      "signal_dates": {
+        "YC_BATCH": "2026-12-15"
+      },
+      "signal_types": [
+        "YC_BATCH"
+      ],
+      "star_base": 0,
+      "star_base_date": "",
+      "star_prev": 0,
+      "url": "https://taan.ai/"
+    },
     "domain:tagohealth.com": {
       "domain": "tagohealth.com",
       "first_seen": "2026-11-29",
@@ -8016,15 +8137,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 74,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Tasklet (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8053,15 +8174,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Tesora (Summer 2025)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8166,15 +8287,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 81,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Tilion (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8189,15 +8310,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Tilo (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8246,15 +8367,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Touchmark (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8394,15 +8515,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "truthsystems (Summer 2025)",
-      "opportunity_track": "0\u21921 Contract",
+      "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8417,15 +8538,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Ardent (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8440,15 +8561,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Cardinal (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8551,15 +8672,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Glen (Summer 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8662,15 +8783,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 51,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Scott AI (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8699,15 +8820,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Terra API (Winter 2021)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "GitBook",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_HIRING": "2026-12-07"
+        "YC_HIRING": "2026-12-15"
       },
       "signal_types": [
         "YC_HIRING"
@@ -8722,15 +8843,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 59,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Tsenta (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Fumadocs",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -8892,15 +9013,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Chamber (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9056,21 +9177,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Polymorph (Winter 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://usepolymorph.com/"
     },
@@ -9113,15 +9234,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Salus (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Fly.io",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9136,15 +9257,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Terse (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9176,15 +9297,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Torus (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Railway",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9284,15 +9405,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 59,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Veritus (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9375,21 +9496,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Volaren (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://www.volaren.com"
     },
@@ -9429,15 +9550,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 8,
       "last_score": 73,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Waddle Labs (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9483,15 +9604,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 75,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Wayco (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9537,15 +9658,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Hopper (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9577,21 +9698,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 63,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Sherpa (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://www.withsherpa.ai/"
     },
@@ -9637,15 +9758,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Workers IO (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9708,21 +9829,21 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 0,
       "last_score": 90,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Zoo -- https://zoo.dev/ -- Los Angeles (hybrid) or US remote",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Next.js Custom",
       "repo": "",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "HN_HIRING_DOCS": "2026-12-07"
+        "HN_HIRING_DOCS": "2026-12-15"
       },
       "signal_types": [
         "HN_HIRING_DOCS"
       ],
       "star_base": 0,
-      "star_base_date": "",
+      "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://news.ycombinator.com/item?id=50748231"
     },
@@ -9739,6 +9860,29 @@
       "seen_count": 1,
       "signal_types": [],
       "url": "https://github.com/6pac/SlickGrid"
+    },
+    "repo:a2ui-project/a2ui": {
+      "domain": "a2ui.org",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 19768,
+      "last_score": 37,
+      "last_seen": "2026-12-15",
+      "last_stars": 19768,
+      "name": "a2ui-project/a2ui",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "a2ui-project/a2ui",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 19768,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/a2ui-project/a2ui/issues/4700"
     },
     "repo:abel-ai-lab/andrey": {
       "domain": "andrey.abel.ai",
@@ -9761,22 +9905,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 47,
       "last_score": 80,
-      "last_seen": "2026-12-07",
-      "last_stars": 48,
+      "last_seen": "2026-12-15",
+      "last_stars": 49,
       "name": "Acyclic Labs (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "acyclic-labs/sdk",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 48,
-      "star_base_date": "2026-12-07",
-      "star_prev": 47,
+      "star_base": 49,
+      "star_base_date": "2026-12-15",
+      "star_prev": 48,
       "url": "https://acyclic.dev"
     },
     "repo:adalkiran/webrtc-nuts-and-bolts": {
@@ -9798,15 +9942,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 70,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Agency Tool Company (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "agency-tool-company/atc-action",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -9861,21 +10005,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 133,
       "last_score": 66,
-      "last_seen": "2026-12-07",
-      "last_stars": 133,
+      "last_seen": "2026-12-15",
+      "last_stars": 135,
       "name": "AgentPhone (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Fern",
       "repo": "agentphone-ai/agentphone-mcp",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 133,
-      "star_base_date": "2026-12-07",
+      "star_base": 135,
+      "star_base_date": "2026-12-15",
       "star_prev": 133,
       "url": "https://agentphone.ai/"
     },
@@ -9884,21 +10028,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 3,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 3,
       "name": "AirCaps AI (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "aircaps/a5s-async-v1-benchmark",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 3,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 3,
       "url": "https://aircaps.ai"
     },
@@ -9944,22 +10088,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 763,
       "last_score": 78,
-      "last_seen": "2026-12-07",
-      "last_stars": 763,
+      "last_seen": "2026-12-15",
+      "last_stars": 761,
       "name": "Aletheore/Aletheore",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "aletheore/aletheore",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 763,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 761,
+      "star_base_date": "2026-12-15",
+      "star_prev": 763,
       "url": "https://github.com/Aletheore/Aletheore/issues/1403"
     },
     "repo:alexmarqs/zod-config": {
@@ -10007,6 +10151,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://github.com/algotiqa/docs/commit/5000729751cf3da51e4311de775304fb58da485e"
+    },
+    "repo:aliansoftwareteam/alianhub-project-management-system": {
+      "domain": "alianhub.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 34,
+      "last_score": 74,
+      "last_seen": "2026-12-15",
+      "last_stars": 34,
+      "name": "aliansoftwareteam/AlianHub-Project-Management-System",
+      "opportunity_track": "Portfolio PR",
+      "platform": "GitHub Pages",
+      "repo": "aliansoftwareteam/alianhub-project-management-system",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 34,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/aliansoftwareteam/AlianHub-Project-Management-System/issues/1878"
     },
     "repo:alisaitteke/photoshop-mcp": {
       "domain": "",
@@ -10079,24 +10246,24 @@
       "domain": "drony-bydgoszcz.flyreelstudio.eu",
       "first_seen": "2026-12-07",
       "first_seen_stars": 125,
-      "last_score": 49,
-      "last_seen": "2026-12-07",
-      "last_stars": 125,
+      "last_score": 59,
+      "last_seen": "2026-12-15",
+      "last_stars": 174,
       "name": "AndriiShramko/shramko-goggles-link",
       "opportunity_track": "Portfolio PR",
       "platform": "AI / llms.txt",
       "repo": "andriishramko/shramko-goggles-link",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 125,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
-      "url": "https://github.com/AndriiShramko/shramko-goggles-link/issues/27"
+      "star_base": 174,
+      "star_base_date": "2026-12-15",
+      "star_prev": 125,
+      "url": "https://github.com/AndriiShramko/shramko-goggles-link/issues/241"
     },
     "repo:aniket-508/awesome-oss-perks": {
       "domain": "",
@@ -10257,6 +10424,29 @@
       "star_prev": 0,
       "url": "https://armorerlabs.com"
     },
+    "repo:arnaudsm/relecture": {
+      "domain": "arnaud.at",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 37,
+      "last_score": 33,
+      "last_seen": "2026-12-15",
+      "last_stars": 37,
+      "name": "Trained a 2B LLM for multilingual grammar checking",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Custom / Other",
+      "repo": "arnaudsm/relecture",
+      "seen_count": 1,
+      "signal_dates": {
+        "SHOW_HN_DEVTOOL": "2026-12-15"
+      },
+      "signal_types": [
+        "SHOW_HN_DEVTOOL"
+      ],
+      "star_base": 37,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/arnaudsm/Relecture"
+    },
     "repo:arpahls/skillware": {
       "domain": "skillware.site",
       "first_seen": "2026-11-29",
@@ -10279,6 +10469,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://github.com/ARPAHLS/skillware/issues/477"
+    },
+    "repo:asr4memory/staf": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 3,
+      "last_score": 30,
+      "last_seen": "2026-12-15",
+      "last_stars": 3,
+      "name": "asr4memory/staf",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "MkDocs",
+      "repo": "asr4memory/staf",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 3,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/asr4memory/staf/commit/9321528599843370b64a25e77037f47fb08a902f"
     },
     "repo:asymptote-labs/agent-beacon": {
       "domain": "beacon.sh",
@@ -10331,15 +10544,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Aucert (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "aucert/aucert-hermes-agent",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -10391,21 +10604,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 3,
       "last_score": 64,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 3,
       "name": "Autosana (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "autosana/autosana-ci",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 3,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 3,
       "url": "https://autosana.ai"
     },
@@ -10437,15 +10650,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 78,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Aviern (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "aviern/aviern-cg-field-guide",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -10454,6 +10667,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://aviern.com/"
+    },
+    "repo:azzurriii/egron": {
+      "domain": "getegron.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 279,
+      "last_score": 75,
+      "last_seen": "2026-12-15",
+      "last_stars": 279,
+      "name": "Egron, an open-source macOS firewall in the spirit of Little Snitch",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Greenfield / None",
+      "repo": "azzurriii/egron",
+      "seen_count": 1,
+      "signal_dates": {
+        "SHOW_HN_DEVTOOL": "2026-12-15"
+      },
+      "signal_types": [
+        "SHOW_HN_DEVTOOL"
+      ],
+      "star_base": 279,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/Azzurriii/egron"
     },
     "repo:baomidou/mybatis-plus-doc": {
       "domain": "",
@@ -10540,23 +10776,23 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 10,
       "last_score": 20,
-      "last_seen": "2026-12-07",
-      "last_stars": 13,
+      "last_seen": "2026-12-15",
+      "last_stars": 14,
       "name": "bestagentkits/agentkit-docs",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "bestagentkits/agentkit-docs",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 13,
-      "star_base_date": "2026-12-07",
-      "star_prev": 10,
-      "url": "https://github.com/bestagentkits/agentkit-docs/issues/606"
+      "star_base": 14,
+      "star_base_date": "2026-12-15",
+      "star_prev": 13,
+      "url": "https://github.com/bestagentkits/agentkit-docs/issues/672"
     },
     "repo:biomate-ai/biomate-bioconductor-kb": {
       "domain": "",
@@ -10600,45 +10836,45 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 37,
       "last_score": 22,
-      "last_seen": "2026-11-30",
-      "last_stars": 37,
+      "last_seen": "2026-12-15",
+      "last_stars": 36,
       "name": "bjcoombs/ai-native-toolkit",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "bjcoombs/ai-native-toolkit",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-11-30"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 37,
-      "star_base_date": "2026-11-29",
-      "star_prev": 0,
-      "url": "https://github.com/bjcoombs/ai-native-toolkit/issues/1780"
+      "star_base": 36,
+      "star_base_date": "2026-12-15",
+      "star_prev": 37,
+      "url": "https://github.com/bjcoombs/ai-native-toolkit/issues/1918"
     },
     "repo:bolna-ai/bolna": {
       "domain": "bolna.ai",
       "first_seen": "2026-11-29",
       "first_seen_stars": 839,
       "last_score": 73,
-      "last_seen": "2026-12-07",
-      "last_stars": 842,
+      "last_seen": "2026-12-15",
+      "last_stars": 856,
       "name": "Bolna AI (Fall 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "bolna-ai/bolna",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 842,
-      "star_base_date": "2026-12-07",
-      "star_prev": 839,
+      "star_base": 856,
+      "star_base_date": "2026-12-15",
+      "star_prev": 842,
       "url": "https://bolna.ai"
     },
     "repo:botswin/botbrowser": {
@@ -10734,22 +10970,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 950,
       "last_score": 69,
-      "last_seen": "2026-12-07",
-      "last_stars": 968,
+      "last_seen": "2026-12-15",
+      "last_stars": 757,
       "name": "ByteAsk (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Docusaurus",
       "repo": "byteask/cli",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 968,
-      "star_base_date": "2026-12-07",
-      "star_prev": 951,
+      "star_base": 757,
+      "star_base_date": "2026-12-15",
+      "star_prev": 968,
       "url": "https://byteask.ai/"
     },
     "repo:bytepioneer-ai/codex-host": {
@@ -10774,6 +11010,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://github.com/BytePioneer-AI/codex-host/commit/97bed922dd4c7b29698958c0f7fbc0ace68c01aa"
+    },
+    "repo:bytethecookies/cookiefarm": {
+      "domain": "cookiefarm.bytethecookies.org",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 32,
+      "last_score": 60,
+      "last_seen": "2026-12-15",
+      "last_stars": 32,
+      "name": "ByteTheCookies/CookieFarm",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Custom / Other",
+      "repo": "bytethecookies/cookiefarm",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 32,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/ByteTheCookies/CookieFarm/commit/d3e0e04f8688782f1b349c0a9ef9dfa36b5cfec0"
     },
     "repo:c-address-onboarding-bridge/c-address-onboarding-bridge--frontend-": {
       "domain": "",
@@ -10803,22 +11062,22 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 14996,
       "last_score": 74,
-      "last_seen": "2026-12-07",
-      "last_stars": 15182,
+      "last_seen": "2026-12-15",
+      "last_stars": 15456,
       "name": "Cactus Compute (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "GitHub Pages",
       "repo": "cactus-compute/cactus",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 15182,
-      "star_base_date": "2026-12-07",
-      "star_prev": 15000,
+      "star_base": 15456,
+      "star_base_date": "2026-12-15",
+      "star_prev": 15182,
       "url": "https://www.cactuscompute.com/"
     },
     "repo:cardano-foundation/developer-portal": {
@@ -10840,22 +11099,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 960,
       "last_score": 76,
-      "last_seen": "2026-12-07",
-      "last_stars": 966,
+      "last_seen": "2026-12-15",
+      "last_stars": 972,
       "name": "Caveman (Fall 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "caveman-ai/caveman-code",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 966,
-      "star_base_date": "2026-12-07",
-      "star_prev": 960,
+      "star_base": 972,
+      "star_base_date": "2026-12-15",
+      "star_prev": 966,
       "url": "https://caveman.so"
     },
     "repo:characterquilt/dinner-play-skill": {
@@ -10863,21 +11122,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 15,
       "last_score": 76,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 15,
       "name": "CharacterQuilt (Spring 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Greenfield / None",
       "repo": "characterquilt/dinner-play-skill",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 15,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 15,
       "url": "https://characterquilt.com"
     },
@@ -10894,6 +11153,52 @@
       "seen_count": 1,
       "signal_types": [],
       "url": "https://github.com/chengpeiquan/learning-vue3"
+    },
+    "repo:chenxin-yan/crust": {
+      "domain": "crustjs.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 418,
+      "last_score": 65,
+      "last_seen": "2026-12-15",
+      "last_stars": 418,
+      "name": "chenxin-yan/crust",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Fumadocs",
+      "repo": "chenxin-yan/crust",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 418,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/chenxin-yan/crust/commit/dcf6d0dd077b1007997aea42d03de45f04db3ecc"
+    },
+    "repo:chimeranext/better-toolkits": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 5,
+      "last_score": 30,
+      "last_seen": "2026-12-15",
+      "last_stars": 5,
+      "name": "chimeranext/better-toolkits",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Docusaurus",
+      "repo": "chimeranext/better-toolkits",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 5,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/chimeranext/better-toolkits/commit/914571d31691c9769f286e3369bb9ac74b5a165a"
     },
     "repo:chipadevteam/binaryoptionstools-v2": {
       "domain": "chipatrade.com",
@@ -11021,22 +11326,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 4,
       "last_score": 40,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 4,
       "name": "cloverx-id/luminamoon",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "cloverx-id/luminamoon",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
       "star_base": 4,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base_date": "2026-12-15",
+      "star_prev": 4,
       "url": "https://github.com/cloverx-id/luminamoon/commit/e31ac97fc11792dabe932018cbd9ef4bd0b47231"
     },
     "repo:codergamester/mcp-unity": {
@@ -11106,28 +11411,51 @@
       "star_prev": 0,
       "url": "https://github.com/ComposioHQ/composio/issues/5411"
     },
-    "repo:corvus-gateway/corvus": {
-      "domain": "corvusgateway.org",
-      "first_seen": "2026-12-07",
-      "first_seen_stars": 67,
-      "last_score": 47,
-      "last_seen": "2026-12-07",
-      "last_stars": 67,
-      "name": "corvus-gateway/corvus",
+    "repo:corail-labs/labcraft": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 10,
+      "last_score": 35,
+      "last_seen": "2026-12-15",
+      "last_stars": 10,
+      "name": "corail-labs/labcraft",
       "opportunity_track": "Portfolio PR",
-      "platform": "Custom / Other",
-      "repo": "corvus-gateway/corvus",
+      "platform": "Greenfield / None",
+      "repo": "corail-labs/labcraft",
       "seen_count": 1,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 67,
-      "star_base_date": "2026-12-07",
+      "star_base": 10,
+      "star_base_date": "2026-12-15",
       "star_prev": 0,
-      "url": "https://github.com/corvus-gateway/corvus/issues/734"
+      "url": "https://github.com/corail-labs/labcraft/issues/454"
+    },
+    "repo:corvus-gateway/corvus": {
+      "domain": "corvusgateway.org",
+      "first_seen": "2026-12-07",
+      "first_seen_stars": 67,
+      "last_score": 59,
+      "last_seen": "2026-12-15",
+      "last_stars": 271,
+      "name": "corvus-gateway/corvus",
+      "opportunity_track": "Portfolio PR",
+      "platform": "MkDocs",
+      "repo": "corvus-gateway/corvus",
+      "seen_count": 2,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 271,
+      "star_base_date": "2026-12-15",
+      "star_prev": 67,
+      "url": "https://github.com/corvus-gateway/corvus/issues/824"
     },
     "repo:criticalflaw/tf2hud.editor": {
       "domain": "",
@@ -11240,23 +11568,23 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 81,
       "last_score": 47,
-      "last_seen": "2026-12-07",
-      "last_stars": 81,
+      "last_seen": "2026-12-15",
+      "last_stars": 83,
       "name": "DahanItamar/DockNest",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "dahanitamar/docknest",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 81,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
-      "url": "https://github.com/DahanItamar/DockNest/issues/352"
+      "star_base": 83,
+      "star_base_date": "2026-12-15",
+      "star_prev": 81,
+      "url": "https://github.com/DahanItamar/DockNest/issues/409"
     },
     "repo:datadog/dd-trace-rb": {
       "domain": "",
@@ -11331,21 +11659,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 7,
       "last_score": 74,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 7,
       "name": "Dedalus Labs (Summer 2025)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "dedalus-labs/dedalus-cli",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 7,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 7,
       "url": "https://www.dedaluslabs.ai/"
     },
@@ -11416,22 +11744,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 16,
       "last_score": 32,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 16,
       "name": "digitalgroundgame/pragmatic-papers",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "digitalgroundgame/pragmatic-papers",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
       "star_base": 16,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base_date": "2026-12-15",
+      "star_prev": 16,
       "url": "https://github.com/digitalgroundgame/pragmatic-papers/issues/1545"
     },
     "repo:doctoolchain/bausteinsicht": {
@@ -11498,21 +11826,21 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 3,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 3,
       "name": "Dreamscale Labs (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "dreamscale-labs/dreamscale-hud",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 3,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 3,
       "url": "https://dreamscalelabs.com"
     },
@@ -11573,6 +11901,29 @@
       "seen_count": 1,
       "signal_types": [],
       "url": "https://github.com/elonen/clapshot"
+    },
+    "repo:engity-com/bifroest": {
+      "domain": "bifroest.engity.org",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 95,
+      "last_score": 60,
+      "last_seen": "2026-12-15",
+      "last_stars": 95,
+      "name": "engity-com/bifroest",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Hugo",
+      "repo": "engity-com/bifroest",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 95,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/engity-com/bifroest/commit/28b5f0934d29dc45a33d6f674588108545be586a"
     },
     "repo:entria/jobs": {
       "domain": "",
@@ -11653,22 +12004,22 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 523,
       "last_score": 63,
-      "last_seen": "2026-12-07",
-      "last_stars": 524,
+      "last_seen": "2026-12-15",
+      "last_stars": 525,
       "name": "Expected Parrot (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "expectedparrot/edsl",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 524,
-      "star_base_date": "2026-12-07",
-      "star_prev": 523,
+      "star_base": 525,
+      "star_base_date": "2026-12-15",
+      "star_prev": 524,
       "url": "https://www.expectedparrot.com"
     },
     "repo:experientiallabs/experiential": {
@@ -11676,22 +12027,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 19959,
       "last_score": 89,
-      "last_seen": "2026-12-07",
-      "last_stars": 21571,
+      "last_seen": "2026-12-15",
+      "last_stars": 23239,
       "name": "Experiential Labs (Summer 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "experientiallabs/experiential",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 21571,
-      "star_base_date": "2026-12-07",
-      "star_prev": 19969,
+      "star_base": 23239,
+      "star_base_date": "2026-12-15",
+      "star_prev": 21571,
       "url": "https://experientiallabs.ai"
     },
     "repo:fabraix/playground": {
@@ -11788,17 +12139,23 @@
       "domain": "financialdatasets.ai",
       "first_seen": "2026-11-23",
       "first_seen_stars": 2332,
-      "last_score": 64,
-      "last_seen": "2026-11-29",
-      "last_stars": 2332,
+      "last_score": 62,
+      "last_seen": "2026-12-15",
+      "last_stars": 2336,
       "name": "Financial Datasets (Summer 2026)",
-      "opportunity_track": "0\u21921 Contract",
+      "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "financial-datasets/mcp-server",
-      "seen_count": 1,
+      "seen_count": 2,
+      "signal_dates": {
+        "YC_BATCH": "2026-12-15"
+      },
       "signal_types": [
         "YC_BATCH"
       ],
+      "star_base": 2336,
+      "star_base_date": "2026-12-15",
+      "star_prev": 2332,
       "url": "https://financialdatasets.ai/"
     },
     "repo:flemay/3musketeers": {
@@ -11889,22 +12246,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 26,
       "last_score": 65,
-      "last_seen": "2026-12-07",
-      "last_stars": 27,
+      "last_seen": "2026-12-15",
+      "last_stars": 26,
       "name": "Computable (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "getcomputable/gpu-index",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 27,
-      "star_base_date": "2026-12-07",
-      "star_prev": 26,
+      "star_base": 26,
+      "star_base_date": "2026-12-15",
+      "star_prev": 27,
       "url": "https://getcomputable.com"
     },
     "repo:getlark/openlily": {
@@ -11912,21 +12269,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 32,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 32,
       "name": "Lark (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "getlark/openlily",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 32,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 32,
       "url": "https://getlark.ai/"
     },
@@ -11935,22 +12292,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 239,
       "last_score": 40,
-      "last_seen": "2026-12-07",
-      "last_stars": 239,
+      "last_seen": "2026-12-15",
+      "last_stars": 242,
       "name": "Ghy0501/MCITlib",
       "opportunity_track": "0\u21921 Contract",
       "platform": "VitePress",
       "repo": "ghy0501/mcitlib",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
-      "star_base": 239,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 242,
+      "star_base_date": "2026-12-15",
+      "star_prev": 239,
       "url": "https://github.com/Ghy0501/MCITlib/commit/75aefded4e3718d35d9683830bcb60874451ff45"
     },
     "repo:gin-gonic/website": {
@@ -12046,38 +12403,61 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 2,
       "last_score": 65,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 2,
       "name": "Gojiberry AI (Spring 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "gojiberry-ai/gojiberry-cursor-plugin",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 2,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 2,
       "url": "https://www.gojiberry.ai"
+    },
+    "repo:gradiated/grad": {
+      "domain": "gradiated.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 517,
+      "last_score": 76,
+      "last_seen": "2026-12-15",
+      "last_stars": 517,
+      "name": "Grad \u2013 open-source post-training stack for developers",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Custom / Other",
+      "repo": "gradiated/grad",
+      "seen_count": 1,
+      "signal_dates": {
+        "SHOW_HN_DEVTOOL": "2026-12-15"
+      },
+      "signal_types": [
+        "SHOW_HN_DEVTOOL"
+      ],
+      "star_base": 517,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/gradiated/grad"
     },
     "repo:graphidehq/ci-merge-sample": {
       "domain": "graphide.com",
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 72,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Graphide (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "graphidehq/ci-merge-sample",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -12126,6 +12506,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://github.com/gulivan/worker755"
+    },
+    "repo:hardkoded/e2e-dotnet": {
+      "domain": "hardkoded.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 18,
+      "last_score": 32,
+      "last_seen": "2026-12-15",
+      "last_stars": 18,
+      "name": "hardkoded/e2e-dotnet",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "hardkoded/e2e-dotnet",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 18,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/hardkoded/e2e-dotnet/issues/3550"
     },
     "repo:harryheman/my-js": {
       "domain": "",
@@ -12195,6 +12598,52 @@
       "star_prev": 0,
       "url": "https://github.com/henrique-coder/perplexity-webui-scraper/commit/7bad2f6b6471c9bc00eea52ddd08f44ce05275f6"
     },
+    "repo:higher-kinded-j/higher-kinded-j": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 93,
+      "last_score": 37,
+      "last_seen": "2026-12-15",
+      "last_stars": 93,
+      "name": "higher-kinded-j/higher-kinded-j",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "higher-kinded-j/higher-kinded-j",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 93,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/higher-kinded-j/higher-kinded-j/issues/1878"
+    },
+    "repo:hikyo-org/hikyo": {
+      "domain": "hikyo.app",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 29,
+      "last_score": 74,
+      "last_seen": "2026-12-15",
+      "last_stars": 29,
+      "name": "Hikyo-Org/Hikyo",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Custom / Other",
+      "repo": "hikyo-org/hikyo",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 29,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/Hikyo-Org/Hikyo/issues/1784"
+    },
     "repo:hpcc-systems/hpcc-js-wasm": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -12231,22 +12680,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 124,
       "last_score": 95,
-      "last_seen": "2026-12-07",
-      "last_stars": 124,
+      "last_seen": "2026-12-15",
+      "last_stars": 127,
       "name": "hua0512/rust-srec",
       "opportunity_track": "Docs Rescue",
       "platform": "VitePress",
       "repo": "hua0512/rust-srec",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
-      "star_base": 124,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 127,
+      "star_base_date": "2026-12-15",
+      "star_prev": 124,
       "url": "https://github.com/hua0512/rust-srec/commit/48c8244342a0cb61dbd26e77863e08b6ec4de588"
     },
     "repo:huntridge-labs/argus": {
@@ -12288,26 +12737,49 @@
       "star_prev": 0,
       "url": "https://github.com/HuskerMinion/techo5/issues/637"
     },
+    "repo:hyperse-io/hps": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 3,
+      "last_score": 40,
+      "last_seen": "2026-12-15",
+      "last_stars": 3,
+      "name": "hyperse-io/hps",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Fumadocs",
+      "repo": "hyperse-io/hps",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 3,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/hyperse-io/hps/commit/edb08d3ed006c20f3b68d2aa803818528e624602"
+    },
     "repo:hyperspell/hyperspell-openclaw": {
       "domain": "hyperspell.com",
       "first_seen": "2026-11-29",
       "first_seen_stars": 96,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 96,
       "name": "Hyperspell (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "hyperspell/hyperspell-openclaw",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 96,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 96,
       "url": "https://hyperspell.com"
     },
@@ -12538,22 +13010,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 9,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 10,
       "name": "Invertix (Fall 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "invertix-ai/open-sb",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 10,
-      "star_base_date": "2026-12-07",
-      "star_prev": 9,
+      "star_base_date": "2026-12-15",
+      "star_prev": 10,
       "url": "https://www.invertix.ai"
     },
     "repo:irsyadadl/intentui": {
@@ -12575,15 +13047,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "isoquant (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Next.js Custom",
       "repo": "isoquant-ai/research",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -12598,22 +13070,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 395,
       "last_score": 50,
-      "last_seen": "2026-12-07",
-      "last_stars": 395,
+      "last_seen": "2026-12-15",
+      "last_stars": 402,
       "name": "istupakov/onnx-asr",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "istupakov/onnx-asr",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
-      "star_base": 395,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 402,
+      "star_base_date": "2026-12-15",
+      "star_prev": 395,
       "url": "https://github.com/istupakov/onnx-asr/commit/a30cd11ef6c165923e84ae5a76f42b87f5c74679"
     },
     "repo:jeffallan/claude-skills": {
@@ -12750,27 +13222,50 @@
       "signal_types": [],
       "url": "https://github.com/JupiterOne/security-policy-templates"
     },
+    "repo:kazama-suichiku/houdini-agent": {
+      "domain": "houdini-agent.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 380,
+      "last_score": 49,
+      "last_seen": "2026-12-15",
+      "last_stars": 380,
+      "name": "Kazama-Suichiku/Houdini-Agent",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "kazama-suichiku/houdini-agent",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 380,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/Kazama-Suichiku/Houdini-Agent/issues/52"
+    },
     "repo:kcp-dev/api-syncagent": {
       "domain": "kcp.io",
       "first_seen": "2026-12-07",
       "first_seen_stars": 25,
       "last_score": 60,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 25,
       "name": "kcp-dev/api-syncagent",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "kcp-dev/api-syncagent",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
       "star_base": 25,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base_date": "2026-12-15",
+      "star_prev": 25,
       "url": "https://github.com/kcp-dev/api-syncagent/commit/8e4e92c7f1a15c07b7f5db8057809f791d9293f8"
     },
     "repo:kernel/kernel-images": {
@@ -12778,24 +13273,24 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 1169,
       "last_score": 100,
-      "last_seen": "2026-12-07",
-      "last_stars": 1190,
+      "last_seen": "2026-12-15",
+      "last_stars": 1195,
       "name": "KERNEL (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "kernel/kernel-images",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "HIRING_DOCS_ROLE": "2026-12-07",
-        "YC_BATCH": "2026-12-07"
+        "HIRING_DOCS_ROLE": "2026-12-15",
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "HIRING_DOCS_ROLE",
         "YC_BATCH"
       ],
-      "star_base": 1190,
-      "star_base_date": "2026-12-07",
-      "star_prev": 1169,
+      "star_base": 1195,
+      "star_base_date": "2026-12-15",
+      "star_prev": 1190,
       "url": "https://jobs.ashbyhq.com/usekernel/bc510f08-013c-49cb-8399-125b77ebc071"
     },
     "repo:keyframelabs/docs": {
@@ -12850,22 +13345,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 2463,
       "last_score": 105,
-      "last_seen": "2026-12-07",
-      "last_stars": 2463,
+      "last_seen": "2026-12-15",
+      "last_stars": 2483,
       "name": "kokonut-labs/kokonutui",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Fumadocs",
       "repo": "kokonut-labs/kokonutui",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
-      "star_base": 2463,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 2483,
+      "star_base_date": "2026-12-15",
+      "star_prev": 2463,
       "url": "https://github.com/kokonut-labs/kokonutui/commit/b568121fdd6f070332cbe75ba55fd1fb630d4156"
     },
     "repo:kulterryan/who-to-bother-at-on-x": {
@@ -12910,6 +13405,29 @@
       "signal_types": [],
       "url": "https://github.com/Laith0003/ux-skill"
     },
+    "repo:langgenius/dify-docs": {
+      "domain": "dify.ai",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 182,
+      "last_score": 90,
+      "last_seen": "2026-12-15",
+      "last_stars": 182,
+      "name": "langgenius/dify-docs",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Mintlify",
+      "repo": "langgenius/dify-docs",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 182,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/langgenius/dify-docs/commit/f31ddf0eb8a234e84763868934d61a382cf4cb9e"
+    },
     "repo:larkxai/larkx": {
       "domain": "larkx.ai",
       "first_seen": "2026-11-29",
@@ -12932,6 +13450,29 @@
       "star_base_date": "2026-11-29",
       "star_prev": 0,
       "url": "https://github.com/larkxai/larkx/commit/77c6847fdbe9dabc71ee6ecbaa7b49c820cb21ca"
+    },
+    "repo:learningcircuit/local-deep-research": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 9797,
+      "last_score": 27,
+      "last_seen": "2026-12-15",
+      "last_stars": 9797,
+      "name": "LearningCircuit/local-deep-research",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "learningcircuit/local-deep-research",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 9797,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/LearningCircuit/local-deep-research/issues/10858"
     },
     "repo:liberseek/boft-cli": {
       "domain": "",
@@ -12972,27 +13513,50 @@
       ],
       "url": "https://github.com/Life-Framework/Life-Framework/issues/5378"
     },
+    "repo:linedesk/linedesk": {
+      "domain": "linedesk.ai",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 39,
+      "last_score": 74,
+      "last_seen": "2026-12-15",
+      "last_stars": 39,
+      "name": "linedesk/linedesk",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "linedesk/linedesk",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 39,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/linedesk/linedesk/issues/250"
+    },
     "repo:luminal-ai/luminal": {
       "domain": "luminal.com",
       "first_seen": "2026-11-29",
       "first_seen_stars": 3067,
       "last_score": 76,
-      "last_seen": "2026-12-07",
-      "last_stars": 3071,
+      "last_seen": "2026-12-15",
+      "last_stars": 3083,
       "name": "Luminal (Summer 2025)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Next.js Custom",
       "repo": "luminal-ai/luminal",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 3071,
-      "star_base_date": "2026-12-07",
-      "star_prev": 3067,
+      "star_base": 3083,
+      "star_base_date": "2026-12-15",
+      "star_prev": 3071,
       "url": "https://luminal.com"
     },
     "repo:luongnv89/sleek-ui": {
@@ -13060,23 +13624,23 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 12,
       "last_score": 20,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 12,
       "name": "Marine-Biodiversity-Conservation-Lab/ocean3d",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "marine-biodiversity-conservation-lab/ocean3d",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
       "star_base": 12,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
-      "url": "https://github.com/Marine-Biodiversity-Conservation-Lab/ocean3d/issues/205"
+      "star_base_date": "2026-12-15",
+      "star_prev": 12,
+      "url": "https://github.com/Marine-Biodiversity-Conservation-Lab/ocean3d/issues/206"
     },
     "repo:marvisak/victory": {
       "domain": "",
@@ -13115,6 +13679,52 @@
       "signal_types": [],
       "url": "https://github.com/mbailey/bash-my-aws"
     },
+    "repo:mc-music-workshop/midi-captain-max": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 27,
+      "last_score": 35,
+      "last_seen": "2026-12-15",
+      "last_stars": 27,
+      "name": "MC-Music-Workshop/midi-captain-max",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "VitePress",
+      "repo": "mc-music-workshop/midi-captain-max",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 27,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/MC-Music-Workshop/midi-captain-max/commit/c886cac5190a9aa9f209e55def791d7fddb137b1"
+    },
+    "repo:md2docx/md2docx": {
+      "domain": "md2docx.mayankchaudhari.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 43,
+      "last_score": 85,
+      "last_seen": "2026-12-15",
+      "last_stars": 43,
+      "name": "md2docx/md2docx",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Fumadocs",
+      "repo": "md2docx/md2docx",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 43,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/md2docx/md2docx/commit/024520974835d87bfefe94e6e7df9e50169fa0d1"
+    },
     "repo:melgarafael/deskcommcrm": {
       "domain": "deskcomm.com.br",
       "first_seen": "2026-11-30",
@@ -13143,22 +13753,22 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 3381,
       "last_score": 78,
-      "last_seen": "2026-12-07",
-      "last_stars": 3385,
+      "last_seen": "2026-12-15",
+      "last_stars": 3388,
       "name": "Metorial (Fall 2025)",
       "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "metorial/metorial",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 3385,
-      "star_base_date": "2026-12-07",
-      "star_prev": 3381,
+      "star_base": 3388,
+      "star_base_date": "2026-12-15",
+      "star_prev": 3385,
       "url": "https://metorial.com"
     },
     "repo:mintlify/guides": {
@@ -13251,6 +13861,29 @@
       "star_base_date": "2026-12-07",
       "star_prev": 0,
       "url": "https://github.com/modern-python/that-depends/commit/e1c31a84e9a1ce5cbf12b26e3ef25e7ee4f1580a"
+    },
+    "repo:mootantjs/mootant": {
+      "domain": "mootant.org",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 11,
+      "last_score": 55,
+      "last_seen": "2026-12-15",
+      "last_stars": 11,
+      "name": "mootantjs/mootant",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Custom / Other",
+      "repo": "mootantjs/mootant",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 11,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/mootantjs/mootant/commit/c45174c8e20f02ace2b4477286a7c3440fbff1f2"
     },
     "repo:mosaico-labs/mosaico": {
       "domain": "mosaico.dev",
@@ -13395,17 +14028,23 @@
       "domain": "multifactor.com",
       "first_seen": "2026-11-29",
       "first_seen_stars": 44,
-      "last_score": 66,
-      "last_seen": "2026-11-29",
+      "last_score": 69,
+      "last_seen": "2026-12-15",
       "last_stars": 44,
       "name": "Multifactor (Fall 2025)",
-      "opportunity_track": "Full-Time Pitch",
+      "opportunity_track": "Docs Rescue",
       "platform": "Next.js Custom",
       "repo": "multifactor/mfkdf",
-      "seen_count": 1,
+      "seen_count": 2,
+      "signal_dates": {
+        "YC_BATCH": "2026-12-15"
+      },
       "signal_types": [
         "YC_BATCH"
       ],
+      "star_base": 44,
+      "star_base_date": "2026-12-15",
+      "star_prev": 44,
       "url": "https://multifactor.com"
     },
     "repo:mxhm11cr/wsm": {
@@ -13482,21 +14121,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 14,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 14,
       "name": "Nessie (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Custom / Other",
       "repo": "nessielabs/codequiz",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 14,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 14,
       "url": "https://nessielabs.com/"
     },
@@ -13624,22 +14263,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 8,
       "last_score": 30,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 8,
       "name": "Nullifier-Systems/velo",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Docusaurus",
       "repo": "nullifier-systems/velo",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
       "star_base": 8,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base_date": "2026-12-15",
+      "star_prev": 8,
       "url": "https://github.com/Nullifier-Systems/velo/commit/efffc9c9a9f2458e2a7fea0a9f5286edb9db1ef1"
     },
     "repo:nvisycom/docs": {
@@ -13670,22 +14309,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 47,
       "last_score": 79,
-      "last_seen": "2026-12-07",
-      "last_stars": 52,
+      "last_seen": "2026-12-15",
+      "last_stars": 53,
       "name": "ObsessionDB (Fall 2026)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "obsessiondb/chkit",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 52,
-      "star_base_date": "2026-12-07",
-      "star_prev": 47,
+      "star_base": 53,
+      "star_base_date": "2026-12-15",
+      "star_prev": 52,
       "url": "https://obsessiondb.com"
     },
     "repo:octos-org/octos": {
@@ -13693,22 +14332,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 770,
       "last_score": 24,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 770,
       "name": "octos-org/octos",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "octos-org/octos",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
       "star_base": 770,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base_date": "2026-12-15",
+      "star_prev": 770,
       "url": "https://github.com/octos-org/octos/issues/3499"
     },
     "repo:oliver-zehentleitner/unicorn-binance-websocket-api": {
@@ -13730,22 +14369,22 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 3458,
       "last_score": 67,
-      "last_seen": "2026-12-07",
-      "last_stars": 3481,
+      "last_seen": "2026-12-15",
+      "last_stars": 3493,
       "name": "Omnara (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "omnara-ai/omnara",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 3481,
-      "star_base_date": "2026-12-07",
-      "star_prev": 3458,
+      "star_base": 3493,
+      "star_base_date": "2026-12-15",
+      "star_prev": 3481,
       "url": "https://omnara.com"
     },
     "repo:omnirexflora-labs/omnidaemon": {
@@ -13807,22 +14446,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 2012,
       "last_score": 36,
-      "last_seen": "2026-12-07",
-      "last_stars": 2012,
+      "last_seen": "2026-12-15",
+      "last_stars": 2038,
       "name": "openchoreo/openchoreo",
       "opportunity_track": "Portfolio PR",
       "platform": "Docusaurus",
       "repo": "openchoreo/openchoreo",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 2012,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 2038,
+      "star_base_date": "2026-12-15",
+      "star_prev": 2012,
       "url": "https://github.com/openchoreo/openchoreo/issues/5715"
     },
     "repo:opencoredev/email-sdk": {
@@ -13870,6 +14509,52 @@
       "star_base_date": "2026-12-07",
       "star_prev": 33,
       "url": "https://github.com/OpenCRQ-Platform/opencrq/issues/261"
+    },
+    "repo:opendefensecloud/artifact-conduit": {
+      "domain": "arc.opendefense.cloud",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 15,
+      "last_score": 55,
+      "last_seen": "2026-12-15",
+      "last_stars": 15,
+      "name": "opendefensecloud/artifact-conduit",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Hugo",
+      "repo": "opendefensecloud/artifact-conduit",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 15,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/opendefensecloud/artifact-conduit/commit/54952d44ba33fb1d54af0bf8f393bc01f41aff51"
+    },
+    "repo:openfashion-labs/ac9_cloth_sim": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 149,
+      "last_score": 24,
+      "last_seen": "2026-12-15",
+      "last_stars": 149,
+      "name": "openfashion-labs/ac9_cloth_sim",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "openfashion-labs/ac9_cloth_sim",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 149,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/openfashion-labs/ac9_cloth_sim/issues/34"
     },
     "repo:openfoodfacts/openfoodfacts-server": {
       "domain": "",
@@ -13941,27 +14626,50 @@
       "signal_types": [],
       "url": "https://github.com/OranAi-Ltd/oransim"
     },
+    "repo:oss-apps/split-pro-cloud": {
+      "domain": "splitpro.app",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 3,
+      "last_score": 55,
+      "last_seen": "2026-12-15",
+      "last_stars": 3,
+      "name": "oss-apps/split-pro-cloud",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Fumadocs",
+      "repo": "oss-apps/split-pro-cloud",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 3,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/oss-apps/split-pro-cloud/commit/654c0e82671afe31cb82143973230052d72c0062"
+    },
     "repo:overshoot-ai/vlm-benchmarks": {
       "domain": "overshoot.ai",
       "first_seen": "2026-11-29",
       "first_seen_stars": 32,
       "last_score": 62,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 33,
       "name": "Overshoot (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "overshoot-ai/vlm-benchmarks",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 33,
-      "star_base_date": "2026-12-07",
-      "star_prev": 32,
+      "star_base_date": "2026-12-15",
+      "star_prev": 33,
       "url": "https://overshoot.ai"
     },
     "repo:owasp/masvs": {
@@ -13983,23 +14691,46 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 2,
       "last_score": 66,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 2,
       "name": "Oximy (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Fumadocs",
       "repo": "oximyhq/oximy-reality-checks",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 2,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 2,
       "url": "https://oximy.com"
+    },
+    "repo:p-toy-factory/anti-pua": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 5,
+      "last_score": 40,
+      "last_seen": "2026-12-15",
+      "last_stars": 5,
+      "name": "p-toy-factory/anti-pua",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Astro / Starlight",
+      "repo": "p-toy-factory/anti-pua",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 5,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/p-toy-factory/anti-pua/commit/74f213d5353b51a22fb8ffa1fe5cc89f37b36c33"
     },
     "repo:patientdesk-ai/antalia": {
       "domain": "patientdesk.ai",
@@ -14017,6 +14748,29 @@
         "YC_BATCH"
       ],
       "url": "https://patientdesk.ai/"
+    },
+    "repo:pfaulabs/mcrs": {
+      "domain": "mc.rs",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 79,
+      "last_score": 32,
+      "last_seen": "2026-12-15",
+      "last_stars": 79,
+      "name": "PfauLabs/mcrs",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Custom / Other",
+      "repo": "pfaulabs/mcrs",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 79,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/PfauLabs/mcrs/issues/1222"
     },
     "repo:phone-harness/phone-harness": {
       "domain": "phone-harness.com",
@@ -14077,21 +14831,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 2,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 2,
       "name": "Piris Labs (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Redocly",
       "repo": "pirislabs/max-layout",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 2,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 2,
       "url": "https://pirislabs.io/"
     },
@@ -14114,23 +14868,46 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 1843,
       "last_score": 70,
-      "last_seen": "2026-12-07",
-      "last_stars": 1858,
+      "last_seen": "2026-12-15",
+      "last_stars": 1872,
       "name": "Pomerado (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "pomerado/pomerado",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 1858,
-      "star_base_date": "2026-12-07",
-      "star_prev": 1845,
+      "star_base": 1872,
+      "star_base_date": "2026-12-15",
+      "star_prev": 1858,
       "url": "https://www.pomerado.ai"
+    },
+    "repo:postdot/postdot": {
+      "domain": "postdot.app",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 17,
+      "last_score": 45,
+      "last_seen": "2026-12-15",
+      "last_stars": 17,
+      "name": "postdot/postdot",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Fumadocs",
+      "repo": "postdot/postdot",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 17,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/postdot/postdot/commit/f0339cf08d7fac015a82af1210c739c60d5819bf"
     },
     "repo:prefecthq/fastmcp": {
       "domain": "gofastmcp.com",
@@ -14193,23 +14970,46 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 19,
       "last_score": 37,
-      "last_seen": "2026-11-30",
-      "last_stars": 19,
+      "last_seen": "2026-12-15",
+      "last_stars": 25,
       "name": "pyrite-wiki/pyrite",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "pyrite-wiki/pyrite",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-11-30"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 19,
-      "star_base_date": "2026-11-29",
+      "star_base": 25,
+      "star_base_date": "2026-12-15",
+      "star_prev": 19,
+      "url": "https://github.com/pyrite-wiki/pyrite/issues/2261"
+    },
+    "repo:quick-ai-ml/moofs": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 22,
+      "last_score": 40,
+      "last_seen": "2026-12-15",
+      "last_stars": 22,
+      "name": "Quick-AI-ML/moofs",
+      "opportunity_track": "Docs Rescue",
+      "platform": "MkDocs",
+      "repo": "quick-ai-ml/moofs",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 22,
+      "star_base_date": "2026-12-15",
       "star_prev": 0,
-      "url": "https://github.com/pyrite-wiki/pyrite/issues/1867"
+      "url": "https://github.com/Quick-AI-ML/moofs/commit/944986c785a6df2fc1ac54d8c5474b30c1a0eb02"
     },
     "repo:quivly/skills": {
       "domain": "quivly.ai",
@@ -14241,6 +15041,29 @@
       "seen_count": 1,
       "signal_types": [],
       "url": "https://github.com/r3bl-org/r3bl-open-core"
+    },
+    "repo:radarml/abstract-dataloader": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 4,
+      "last_score": 40,
+      "last_seen": "2026-12-15",
+      "last_stars": 4,
+      "name": "RadarML/abstract-dataloader",
+      "opportunity_track": "Docs Rescue",
+      "platform": "MkDocs",
+      "repo": "radarml/abstract-dataloader",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 4,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/RadarML/abstract-dataloader/commit/4b471ca8f2cfd168e0e352a8d384f2d7811529c1"
     },
     "repo:raspibolt/raspibolt": {
       "domain": "",
@@ -14358,15 +15181,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 75,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Riften (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "riften-ai/.github",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -14463,21 +15286,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 306,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 306,
       "name": "Runtime (Spring 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "runtm-ai/runtm",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 306,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 306,
       "url": "https://www.runtm.com/"
     },
@@ -14551,22 +15374,22 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 170,
       "last_score": 71,
-      "last_seen": "2026-12-07",
-      "last_stars": 177,
+      "last_seen": "2026-12-15",
+      "last_stars": 185,
       "name": "Sazabi (Spring 2026)",
       "opportunity_track": "Full-Time Pitch",
       "platform": "Mintlify",
       "repo": "sazabi/cve.now",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 177,
-      "star_base_date": "2026-12-07",
-      "star_prev": 170,
+      "star_base": 185,
+      "star_base_date": "2026-12-15",
+      "star_prev": 177,
       "url": "https://www.sazabi.com/"
     },
     "repo:screenpipe/screenpipe": {
@@ -14574,22 +15397,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 22602,
       "last_score": 65,
-      "last_seen": "2026-12-07",
-      "last_stars": 22698,
+      "last_seen": "2026-12-15",
+      "last_stars": 22777,
       "name": "screenpipe (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "screenpipe/screenpipe",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 22698,
-      "star_base_date": "2026-12-07",
-      "star_prev": 22603,
+      "star_base": 22777,
+      "star_base_date": "2026-12-15",
+      "star_prev": 22698,
       "url": "https://screenpipe.com"
     },
     "repo:seiu-tech/python-date-parser": {
@@ -14620,23 +15443,46 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 74,
       "last_score": 79,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 74,
       "name": "SF Tensor (Fall 2025)",
       "opportunity_track": "Docs Rescue",
       "platform": "Custom / Other",
       "repo": "sf-tensor/tcgen05",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 74,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 74,
       "url": "https://sf-tensor.com"
+    },
+    "repo:shadcn-labs/ogimagecn": {
+      "domain": "ogimagecn.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 293,
+      "last_score": 65,
+      "last_seen": "2026-12-15",
+      "last_stars": 293,
+      "name": "shadcn-labs/ogimagecn",
+      "opportunity_track": "Docs Rescue",
+      "platform": "Fumadocs",
+      "repo": "shadcn-labs/ogimagecn",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 293,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/shadcn-labs/ogimagecn/commit/9420d1240cd228f4cfb08459e41cdc753a778234"
     },
     "repo:shellhub-io/shellhub": {
       "domain": "",
@@ -14657,23 +15503,69 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 699,
       "last_score": 49,
-      "last_seen": "2026-12-07",
-      "last_stars": 699,
+      "last_seen": "2026-12-15",
+      "last_stars": 709,
       "name": "simple-acme/simple-acme",
       "opportunity_track": "Portfolio PR",
       "platform": "Greenfield / None",
       "repo": "simple-acme/simple-acme",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 699,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 709,
+      "star_base_date": "2026-12-15",
+      "star_prev": 699,
       "url": "https://github.com/simple-acme/simple-acme/issues/858"
+    },
+    "repo:skillland-io/skill-validator": {
+      "domain": "skillland.io",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 40,
+      "last_score": 37,
+      "last_seen": "2026-12-15",
+      "last_stars": 40,
+      "name": "An open-source linter for SKILL.md where every rule quotes the docs",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Greenfield / None",
+      "repo": "skillland-io/skill-validator",
+      "seen_count": 1,
+      "signal_dates": {
+        "SHOW_HN_DEVTOOL": "2026-12-15"
+      },
+      "signal_types": [
+        "SHOW_HN_DEVTOOL"
+      ],
+      "star_base": 40,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/skillland-io/skill-validator"
+    },
+    "repo:skillshield-hq/skillshield": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 400,
+      "last_score": 39,
+      "last_seen": "2026-12-15",
+      "last_stars": 400,
+      "name": "skillshield-hq/skillshield",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "skillshield-hq/skillshield",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 400,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/skillshield-hq/skillshield/issues/315"
     },
     "repo:skillsynchq/txcript": {
       "domain": "skillsync.com",
@@ -14697,22 +15589,22 @@
       "first_seen": "2026-12-07",
       "first_seen_stars": 8,
       "last_score": 30,
-      "last_seen": "2026-12-07",
-      "last_stars": 8,
+      "last_seen": "2026-12-15",
+      "last_stars": 12,
       "name": "SlopCommunistCooperative/gemini-app-host-repl-bridge",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Fumadocs",
       "repo": "slopcommunistcooperative/gemini-app-host-repl-bridge",
-      "seen_count": 1,
+      "seen_count": 2,
       "signal_dates": {
-        "DOCS_CONFIG_ADDED": "2026-12-07"
+        "DOCS_CONFIG_ADDED": "2026-12-15"
       },
       "signal_types": [
         "DOCS_CONFIG_ADDED"
       ],
-      "star_base": 8,
-      "star_base_date": "2026-12-07",
-      "star_prev": 0,
+      "star_base": 12,
+      "star_base_date": "2026-12-15",
+      "star_prev": 8,
       "url": "https://github.com/SlopCommunistCooperative/gemini-app-host-repl-bridge/commit/ab84f9ccffc3ff447628f40ad9ba0ab41fab8edb"
     },
     "repo:smlight-tech/zerostack": {
@@ -14783,6 +15675,29 @@
       "signal_types": [],
       "url": "https://github.com/spiffe/spiffe.io"
     },
+    "repo:spiritagents/spirit": {
+      "domain": "spirit.dev",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 4,
+      "last_score": 45,
+      "last_seen": "2026-12-15",
+      "last_stars": 4,
+      "name": "SpiritAgents/spirit",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Fumadocs",
+      "repo": "spiritagents/spirit",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 4,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/SpiritAgents/spirit/commit/9f7d5004c3438c0bcb6faafdfcbe588831407428"
+    },
     "repo:stefanwebb/named-pipes": {
       "domain": "",
       "first_seen": "2026-11-30",
@@ -14846,6 +15761,29 @@
       "star_prev": 0,
       "url": "https://github.com/storybook-astro/storybook-astro/issues/400"
     },
+    "repo:suanmosuanyangtechnology/memorybear": {
+      "domain": "memorybear.ai",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 10937,
+      "last_score": 85,
+      "last_seen": "2026-12-15",
+      "last_stars": 10937,
+      "name": "SuanmoSuanyangTechnology/MemoryBear",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Custom / Other",
+      "repo": "suanmosuanyangtechnology/memorybear",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 10937,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/SuanmoSuanyangTechnology/MemoryBear/issues/2917"
+    },
     "repo:supabase/etl": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -14879,22 +15817,22 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 524,
       "last_score": 69,
-      "last_seen": "2026-12-07",
-      "last_stars": 530,
+      "last_seen": "2026-12-15",
+      "last_stars": 531,
       "name": "Superserve (Fall 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "superserve-ai/superserve",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 530,
-      "star_base_date": "2026-12-07",
-      "star_prev": 524,
+      "star_base": 531,
+      "star_base_date": "2026-12-15",
+      "star_prev": 530,
       "url": "https://superserve.ai"
     },
     "repo:swagger-api/swagger.io-docs": {
@@ -14979,15 +15917,15 @@
       "first_seen": "2026-11-23",
       "first_seen_stars": 0,
       "last_score": 71,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Pluto (Summer 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "talentpluto/orbit-mcp",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -15076,6 +16014,29 @@
       "signal_types": [],
       "url": "https://github.com/thedataengineeringbook/thedataengineeringbook"
     },
+    "repo:therohit/lookout": {
+      "domain": "try-lookout.rohitm.dev",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 119,
+      "last_score": 55,
+      "last_seen": "2026-12-15",
+      "last_stars": 119,
+      "name": "TheRohit/lookout",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Fumadocs",
+      "repo": "therohit/lookout",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 119,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/TheRohit/lookout/commit/eaec56128718f17173aa4f0e526af023923a6d7b"
+    },
     "repo:thetokencompany/the-token-company-python": {
       "domain": "thetokencompany.com",
       "first_seen": "2026-11-29",
@@ -15092,6 +16053,29 @@
         "YC_BATCH"
       ],
       "url": "https://thetokencompany.com"
+    },
+    "repo:tmservers/tmcontrolpanel": {
+      "domain": "tmcontrolpanel.com",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 11,
+      "last_score": 30,
+      "last_seen": "2026-12-15",
+      "last_stars": 11,
+      "name": "tmservers/tmcontrolpanel",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "tmservers/tmcontrolpanel",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 11,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/tmservers/tmcontrolpanel/issues/475"
     },
     "repo:tolulabs/stellarcred": {
       "domain": "",
@@ -15175,22 +16159,22 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 1499,
       "last_score": 72,
-      "last_seen": "2026-12-07",
-      "last_stars": 1573,
+      "last_seen": "2026-12-15",
+      "last_stars": 1644,
       "name": "traceroot (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "traceroot-ai/traceroot",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
-      "star_base": 1573,
-      "star_base_date": "2026-12-07",
-      "star_prev": 1500,
+      "star_base": 1644,
+      "star_base_date": "2026-12-15",
+      "star_prev": 1573,
       "url": "https://traceroot.ai"
     },
     "repo:trustno1-coder/victory-nvidia": {
@@ -15230,6 +16214,29 @@
       "signal_types": [],
       "url": "https://github.com/trycompai/comp"
     },
+    "repo:tue-bmd/zea": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 118,
+      "last_score": 49,
+      "last_seen": "2026-12-15",
+      "last_stars": 118,
+      "name": "tue-bmd/zea",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Read the Docs",
+      "repo": "tue-bmd/zea",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 118,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/tue-bmd/zea/issues/755"
+    },
     "repo:ucbrise/confluo": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -15244,6 +16251,29 @@
       "signal_types": [],
       "url": "https://github.com/ucbrise/confluo"
     },
+    "repo:udecode/ustack": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 1166,
+      "last_score": 42,
+      "last_seen": "2026-12-15",
+      "last_stars": 1166,
+      "name": "udecode/ustack",
+      "opportunity_track": "Full-Time Pitch",
+      "platform": "Fumadocs",
+      "repo": "udecode/ustack",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 1166,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/udecode/ustack/commit/69680e7a96af0c95d217f04af23daafa8861834b"
+    },
     "repo:umami-software/shiso": {
       "domain": "",
       "first_seen": "2026-11-23",
@@ -15257,6 +16287,29 @@
       "seen_count": 1,
       "signal_types": [],
       "url": "https://github.com/umami-software/shiso"
+    },
+    "repo:under-research-labs/continuum": {
+      "domain": "",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 27,
+      "last_score": 37,
+      "last_seen": "2026-12-15",
+      "last_stars": 27,
+      "name": "Under-Research-Labs/CONTINUUM",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "under-research-labs/continuum",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 27,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/Under-Research-Labs/CONTINUUM/issues/2486"
     },
     "repo:uniclipboard/uniclipboard": {
       "domain": "uniclipboard.app",
@@ -15286,21 +16339,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 32,
       "last_score": 67,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 32,
       "name": "Unsiloed AI (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "unsiloed-ai/cookbook",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 32,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 32,
       "url": "https://www.unsiloed.ai/"
     },
@@ -15326,21 +16379,21 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 36,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 36,
       "name": "Autumn (Summer 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "useautumn/summer",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 36,
-      "star_base_date": "2026-12-07",
+      "star_base_date": "2026-12-15",
       "star_prev": 36,
       "url": "https://useautumn.com"
     },
@@ -15349,23 +16402,46 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 8,
       "last_score": 61,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 9,
       "name": "Lemma (Fall 2025)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Mintlify",
       "repo": "uselemma/lemma",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
       ],
       "star_base": 9,
-      "star_base_date": "2026-12-07",
-      "star_prev": 8,
+      "star_base_date": "2026-12-15",
+      "star_prev": 9,
       "url": "https://www.uselemma.ai/"
+    },
+    "repo:utopyin/effect-gpui": {
+      "domain": "effect-gpui.utopy.sh",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 24,
+      "last_score": 45,
+      "last_seen": "2026-12-15",
+      "last_stars": 24,
+      "name": "utopyin/effect-gpui",
+      "opportunity_track": "0\u21921 Contract",
+      "platform": "Fumadocs",
+      "repo": "utopyin/effect-gpui",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOCS_CONFIG_ADDED": "2026-12-15"
+      },
+      "signal_types": [
+        "DOCS_CONFIG_ADDED"
+      ],
+      "star_base": 24,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/utopyin/effect-gpui/commit/6aa1e8711d945fc4b5582463e1a0cf210b1fe7b6"
     },
     "repo:uxduckhq/uxduck-core": {
       "domain": "uxduck.com",
@@ -15531,6 +16607,29 @@
       ],
       "url": "https://wakeshift.ai"
     },
+    "repo:web-fragments/web-fragments": {
+      "domain": "web-fragments.dev",
+      "first_seen": "2026-12-15",
+      "first_seen_stars": 500,
+      "last_score": 49,
+      "last_seen": "2026-12-15",
+      "last_stars": 500,
+      "name": "web-fragments/web-fragments",
+      "opportunity_track": "Portfolio PR",
+      "platform": "Greenfield / None",
+      "repo": "web-fragments/web-fragments",
+      "seen_count": 1,
+      "signal_dates": {
+        "DOC_ISSUE_OPEN": "2026-12-15"
+      },
+      "signal_types": [
+        "DOC_ISSUE_OPEN"
+      ],
+      "star_base": 500,
+      "star_base_date": "2026-12-15",
+      "star_prev": 0,
+      "url": "https://github.com/web-fragments/web-fragments/issues/394"
+    },
     "repo:webbrain-one/webbrain": {
       "domain": "webbrain.one",
       "first_seen": "2026-11-29",
@@ -15573,23 +16672,23 @@
       "first_seen": "2026-11-30",
       "first_seen_stars": 13,
       "last_score": 45,
-      "last_seen": "2026-12-07",
-      "last_stars": 13,
+      "last_seen": "2026-12-15",
+      "last_stars": 14,
       "name": "wheelgap/wheelgap",
       "opportunity_track": "Portfolio PR",
       "platform": "MkDocs",
       "repo": "wheelgap/wheelgap",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "DOC_ISSUE_OPEN": "2026-12-07"
+        "DOC_ISSUE_OPEN": "2026-12-15"
       },
       "signal_types": [
         "DOC_ISSUE_OPEN"
       ],
-      "star_base": 13,
-      "star_base_date": "2026-12-07",
+      "star_base": 14,
+      "star_base_date": "2026-12-15",
       "star_prev": 13,
-      "url": "https://github.com/wheelgap/wheelgap/issues/897"
+      "url": "https://github.com/wheelgap/wheelgap/issues/895"
     },
     "repo:wx-chevalier/awesome-books-notes": {
       "domain": "",
@@ -15712,15 +16811,15 @@
       "first_seen": "2026-11-29",
       "first_seen_stars": 0,
       "last_score": 68,
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-15",
       "last_stars": 0,
       "name": "Zatanna (Winter 2026)",
       "opportunity_track": "0\u21921 Contract",
       "platform": "Greenfield / None",
       "repo": "zatanna-ai/zatannayc",
-      "seen_count": 2,
+      "seen_count": 3,
       "signal_dates": {
-        "YC_BATCH": "2026-12-07"
+        "YC_BATCH": "2026-12-15"
       },
       "signal_types": [
         "YC_BATCH"
@@ -15848,6 +16947,6 @@
       "url": "https://www.ycombinator.com/companies/rubric-ai"
     }
   },
-  "total_tracked": 857,
-  "updated_at": "2026-12-07 18:47 UTC"
+  "total_tracked": 904,
+  "updated_at": "2026-12-15 00:51 UTC"
 }
