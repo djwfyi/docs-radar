@@ -207,6 +207,28 @@ class RateLimits(unittest.TestCase):
         self.assertLess(len(calls), 65)
         self.assertFalse(any(x["stopped"] for x in fs._search_state.values()))
 
+    def test_timed_out_search_slows_the_next_one(self):
+        with mock.patch.object(fs, "gh_get", side_effect=[Resp(data={"incomplete_results": True}), Resp(data={}), Resp(data={})]), \
+                mock.patch.object(fs.time, "monotonic", lambda: 1000.0), mock.patch.object(fs.time, "sleep") as sleep:
+            for _ in range(3):
+                fs._search_page("commits", "q", "s", 1, "t")
+        self.assertEqual([c[0][0] for c in sleep.call_args_list], [fs.SEARCH_PAUSE + fs.SEARCH_COOLDOWN, fs.SEARCH_PAUSE])
+
+    def test_platform_queries_rotate_and_moves_stay_first(self):
+        orders = []
+        for week in (1, 2):
+            class Day(datetime.date):
+                @classmethod
+                def today(cls):
+                    return datetime.date.fromisocalendar(2026, week, 1)
+            with mock.patch.object(fs.datetime, "date", Day), mock.patch.object(fs, "gh_search_window", return_value=[]) as search, \
+                    mock.patch.object(fs, "fetch_github_repo_metas", return_value={}):
+                fs.collect_github_docs_configs()
+            orders.append([c[0][1] for c in search.call_args_list])
+        self.assertEqual(orders[0][:4], orders[1][:4])
+        self.assertNotEqual(orders[0][4], orders[1][4])
+        self.assertEqual(sorted(orders[0]), sorted(orders[1]))
+
     def test_run_wide_wait_cap(self):
         with mock.patch.object(fs.requests, "get", return_value=self.reply(403)) as get, mock.patch.object(fs.time, "sleep") as sleep:
             for _ in range(100):
@@ -425,8 +447,9 @@ class NewSources(unittest.TestCase):
         def repo(login, name="acme-sdk", kind="Organization", description="Python SDK", stars=30):
             return {"full_name": f"{login}/{name}", "name": name, "owner": {"login": login, "type": kind}, "description": description,
                     "stargazers_count": stars, "html_url": "u", "homepage": "", "created_at": ""}
-        found = [repo("acme"), repo("acme", "acme-sdk-go", stars=5), repo("person", kind="User"), repo("nvidia"), repo("fan", description="Unofficial SDK"),
-                 repo("other", "website"), repo("nosite"), repo("huge")]
+        found = [repo("acme", description="Python SDK with examples"), repo("acme", "acme-sdk-go", stars=5), repo("person", kind="User"), repo("nvidia"), repo("fan", description="Unofficial SDK"),
+                 repo("other", "website"), repo("audio", "audio-sdk-examples"), repo("bets", description="Official client: live odds"),
+                 repo("cat", "cat", description="Official address directory and client downloads"), repo("nosite"), repo("huge")]
         orgs = {"acme": {"name": "Acme", "blog": "https://acme.com", "public_repos": 5}, "nosite": {"public_repos": 1},
                 "huge": {"blog": "https://huge.com", "public_repos": 500}}
         with mock.patch.object(fs, "gh_search_window", return_value=found), \

@@ -238,9 +238,10 @@ def _looks_parked(text: str) -> bool:
 
 SECONDARY_LIMIT_WAIT = 65        # seconds to back off when GitHub does not say how long
 SEARCH_PAUSE = 6.5               # seconds between searches; faster runs trip GitHub's secondary limit
+SEARCH_COOLDOWN = 30             # extra seconds after a search that GitHub timed out on; a block often follows one
 SEARCH_MAX_WAITS = 2             # rate-limit waits per search kind; the next block ends that search
 SEARCH_MAX_FAILURES = 2          # other failed pages before that search ends
-SEARCH_TIME_BUDGET = 420         # seconds of searching per kind
+SEARCH_TIME_BUDGET = 540         # seconds of searching per kind
 GH_MAX_WAITS = 12                # rate-limit waits per run; then remaining GitHub lookups are skipped
 
 _rate_limit_lock = threading.Lock()
@@ -547,6 +548,7 @@ def _search_page(kind: str, query: str, sort: str, page: int, label: str) -> Opt
     data = resp.json()
     if data.get("incomplete_results"):
         print(f"[!] {label}: GitHub returned incomplete results", file=sys.stderr)
+        _last_search_at += SEARCH_COOLDOWN  # makes the next search wait longer
     return data
 
 
@@ -828,12 +830,14 @@ def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
     leads: List[dict] = []
     org_cache: Dict[str, bool] = {}
 
-    queries = [
-        # Strongest signals first: a blocked or slow run stops partway.
+    # Strongest signals first: a blocked or slow run stops partway.
+    moves = [
         ('"migrate docs"', "", "core"),
         ('"migrate documentation"', "", "core"),
         ('"move docs to"', "", "core"),
         ('"switch docs to"', "", "core"),
+    ]
+    platforms = [
         ("add mintlify", "Mintlify", "core"),
         ("migrate mintlify", "Mintlify", "core"),
         ("add docusaurus", "Docusaurus", "core"),
@@ -844,6 +848,10 @@ def collect_github_docs_configs(days_back: int = 14) -> List[dict]:
         ("add fumadocs", "Fumadocs", "core"),
         ("migrate fumadocs", "Fumadocs", "core"),
         ("antora", "Antora", "core"),
+    ]
+    # Start at a different platform each week, so a block does not always skip the same ones.
+    turn = datetime.date.today().isocalendar()[1] * 3 % len(platforms)
+    queries = moves + platforms[turn:] + platforms[:turn] + [
         ('"add llms.txt"', "AI / llms.txt", "aux"),
         ('"vale linter"', "Vale Linter", "aux"),
     ]
@@ -2486,8 +2494,10 @@ SDK_NAME_RE = re.compile(r"(?:^|[-_.])sdks?(?:$|[-_.])|[a-z]SDK", re.UNICODE)
 SDK_OFFICIAL_RE = re.compile(r"\bofficial\b.*\b(?:sdk|client|library|cli)\b", re.IGNORECASE)
 SDK_NOT_THEIRS = re.compile(
     r"\b(unofficial|not affiliated|community[- ]maintained|reverse[- ]engineer\w*|decomp\w*|firmware|mods?|"
-    r"wrapper (?:for|around)|template|boilerplate|example|betting|casino|gambling|vpn)\b", re.IGNORECASE,
+    r"wrapper (?:for|around)|betting|odds|casino|gambling|vpn|client downloads?)\b", re.IGNORECASE,
 )
+# Only in the repo name: a real SDK's description may well mention its examples.
+SDK_NAME_NOISE = re.compile(r"(?:^|[-_.])(examples?|samples?|templates?|boilerplate|demos?)(?:$|[-_.])", re.IGNORECASE)
 
 
 def collect_new_sdks(days_back: int = SDK_LOOKBACK_DAYS) -> List[dict]:
@@ -2500,6 +2510,7 @@ def collect_new_sdks(days_back: int = SDK_LOOKBACK_DAYS) -> List[dict]:
             if (
                 owner.get("type") != "Organization" or not is_early_stage_repo(repo)
                 or not (SDK_NAME_RE.search(repo.get("name") or "") or SDK_OFFICIAL_RE.search(description))
+                or SDK_NAME_NOISE.search(repo.get("name") or "")
                 or SDK_NOT_THEIRS.search(f"{repo.get('name')} {description}".replace("-", " "))
             ):
                 continue
@@ -2735,7 +2746,7 @@ def reasons_now(lead: dict) -> List[Tuple[str, str]]:
     if "SDK_RELEASED" in types:
         out.append(("sdk", f"published a new SDK or API client ({lead.get('sdk_repo') or lead.get('repo')})"))
     if "DOCS_CONFIG_ADDED" in types:
-        out.append(("docs_commit", "set up or moved docs in the last two weeks"))
+        out.append(("docs_commit", "worked on its docs site in the last two weeks"))
     if changes.get("docs_appeared"):
         out.append(("docs_appeared", "a docs site appeared where we had found none"))
     if lead.get("devrel_roles"):

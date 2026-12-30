@@ -27,7 +27,7 @@
 {{ $groups := slice
   (dict "id" "sdk" "kinds" (slice "sdk") "title" "Just released an SDK" "text" "Outside developers are about to need a quickstart and a reference.")
   (dict "id" "growing" "kinds" (slice "devrel" "growth" "hiring") "title" "Growing a developer product" "text" "They are paying to hire. The docs may not have kept up.")
-  (dict "id" "docs" "kinds" (slice "docs_commit" "docs_appeared" "launch") "title" "Launching, or working on docs now" "text" "Docs are already on their minds, or new users are about to need them.")
+  (dict "id" "docs" "kinds" (slice "docs_commit" "docs_appeared" "launch") "title" "Working on docs now" "text" "Docs are already on their minds.")
   (dict "id" "funded" "kinds" (slice "funded") "title" "Just funded" "text" "New Y Combinator startups with signs of a real product. Most are very small.")
 }}
 {{ $new := slice }}
@@ -50,6 +50,10 @@
   {{ end }}
   {{ with first 6 $match }}
     {{ range . }}{{ $used = $used | append (partial "lead.html" .).key }}{{ end }}
+    {{ $hasLaunch := false }}{{ range . }}{{ if in (.now_kinds | default slice) "launch" }}{{ $hasLaunch = true }}{{ end }}{{ end }}
+    {{ if and (eq $g.id "docs") $hasLaunch }}
+      {{ $g = merge $g (dict "title" "Launching, or working on docs now" "text" "Docs are already on their minds, or new users are about to need them.") }}
+    {{ end }}
     {{ $sections = $sections | append (merge $g (dict "leads" . "total" $total)) }}
   {{ end }}
 {{ end }}
