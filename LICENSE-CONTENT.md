@@ -16,7 +16,7 @@ The [Apache License 2.0](LICENSE) covers the software in this repository:
 The Apache License does not cover the following. To the extent they can be protected by copyright or similar rights, all rights are reserved:
 
 - `content/`, including the Guide
-- `static/`: the site icons and social image
+- `static/`: the site icons and social image, but not the font in `static/fonts/`
 - `data/curation.yaml`: the picks and notes
 - the selection, scoring, and arrangement of leads in `data/` and `snapshots/`
 - the published site's text and lead lists, and any newsletter or edition made from them
@@ -28,6 +28,8 @@ Running the Apache-licensed code to collect your own data is allowed.
 ## Third-party material
 
 Company names and descriptions, job titles, issue titles, commit messages, and similar text belong to their owners. They are included to identify a lead and link to its source. No license to them is granted here.
+
+The Atkinson Hyperlegible Next font in `static/fonts/` is under the [SIL Open Font License 1.1](static/fonts/OFL.txt).
 
 ## Earlier versions
 

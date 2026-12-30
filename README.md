@@ -72,7 +72,7 @@ Edit [`data/curation.yaml`](data/curation.yaml) to feature a lead, hide it, or a
 | `snapshots/` | One copy of the leads per week, created by the first full run |
 | `content/guide.md` | Label definitions and scoring rules |
 | `layouts/`, `assets/` | Site templates, styles, and filters |
-| `static/` | Site icons and the social sharing image |
+| `static/` | Site icons, the social sharing image, and the font |
 | `tests/` | Offline tests |
 | `.github/workflows/` | Weekly collection and site deployment |
 
