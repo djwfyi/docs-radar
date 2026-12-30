@@ -19,22 +19,97 @@
 {{ $leads := $curated.leads }}
 {{ $picks := $curated.picks }}
 {{ $all := (site.GetPage "leads").RelPermalink }}
-{{/* A lead appears once: picks first, then hiring, strongest, new. */}}
+{{/* A lead appears once: picks first, then the first reason group that fits, then hiring. */}}
 {{ $unpicked := where $leads "pick" "ne" true }}
 {{ $hiring := where $unpicked "hiring_now" true }}
-{{ $rest := where $unpicked "hiring_now" "ne" true }}
 {{ $hiringPicks := where $picks "hiring_now" true }}
-{{/* Likely to pay first: signs of a business, and not an unpaid issue. Older data has no "commercial" field. */}}
-{{ $rest = where $rest "opportunity_track" "ne" "Portfolio PR" }}
-{{ $paying := where $rest "commercial" true }}
-{{ $top := first 12 (cond (gt (len $paying) 0) $paying $rest) }}
+{{ $cold := where (where $unpicked "hiring_now" "ne" true) "opportunity_track" "ne" "Portfolio PR" }}
+{{ $groups := slice
+  (dict "id" "sdk" "kinds" (slice "sdk") "title" "Just released an SDK" "text" "Outside developers are about to need a quickstart and a reference.")
+  (dict "id" "growing" "kinds" (slice "devrel" "growth" "hiring") "title" "Growing a developer product" "text" "They are paying to hire. The docs may not have kept up.")
+  (dict "id" "docs" "kinds" (slice "docs_commit" "docs_appeared" "launch") "title" "Launching, or working on docs now" "text" "Docs are already on their minds, or new users are about to need them.")
+  (dict "id" "funded" "kinds" (slice "funded") "title" "Just funded" "text" "New Y Combinator startups with signs of a real product. Most are very small.")
+}}
 {{ $new := slice }}
 {{ range $leads }}{{ if (partial "lead.html" .).isNew }}{{ $new = $new | append . }}{{ end }}{{ end }}
-{{ $topKeys := slice }}
-{{ range $top }}{{ $topKeys = $topKeys | append (partial "lead.html" .).key }}{{ end }}
 
-<h1>Find companies that may need a technical writer</h1>
-<p class="lede">Most of these companies haven’t posted a job. A lead means we found a sign they may need help with docs, so check it before you reach out. <a href="{{ (site.GetPage "guide").RelPermalink }}">How to use a lead</a></p>
+<h1>Find companies that may not know they need a technical writer</h1>
+<p class="lede">This is a list of cold leads, not a job board. Each company shows a sign that it can pay and a recent reason to reach out. You still have to make the case. <a href="{{ (site.GetPage "guide").RelPermalink }}">How to use a lead</a></p>
+<p>Looking for open roles instead? Try <a href="https://findmyrole.dev/">findmyrole.dev</a>, which collects technical writing jobs from employers’ own sites.</p>
+
+{{/* Work out the sections first, so the links at the top list only what is on the page. */}}
+{{ $used := slice }}{{ $sections := slice }}
+{{ range $g := $groups }}
+  {{ $match := slice }}{{ $total := 0 }}
+  {{ range $l := $cold }}
+    {{ if intersect ($l.now_kinds | default slice) $g.kinds }}
+      {{ $total = add $total 1 }}
+      {{ $key := (partial "lead.html" $l).key }}
+      {{ if not (in $used $key) }}{{ $match = $match | append $l }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with first 6 $match }}
+    {{ range . }}{{ $used = $used | append (partial "lead.html" .).key }}{{ end }}
+    {{ $sections = $sections | append (merge $g (dict "leads" . "total" $total)) }}
+  {{ end }}
+{{ end }}
+
+<nav class="jump" aria-labelledby="jump-title">
+  <h2 id="jump-title">On this page</h2>
+  <ul>
+    {{ if $picks }}<li><a href="#picks">Editor’s picks</a> ({{ len $picks }})</li>{{ end }}
+    {{ range $sections }}<li><a href="#{{ .id }}">{{ .title }}</a> ({{ .total }})</li>{{ end }}
+    {{ if not $sections }}<li><a href="#top">Strongest cold leads</a></li>{{ end }}
+    <li><a href="#hiring">Hiring now</a> ({{ len (where $leads "hiring_now" true) }})</li>
+    <li><a href="#choose">Browse by what you want to do</a></li>
+  </ul>
+</nav>
+
+{{ partial "scoring.html" . }}
+
+{{ if $picks }}
+<section aria-labelledby="picks">
+  <h2 id="picks">Editor’s picks</h2>
+  <ul class="cards">{{ range $picks }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+</section>
+{{ end }}
+
+{{ range $g := $sections }}
+<section aria-labelledby="{{ $g.id }}">
+  <h2 id="{{ $g.id }}">{{ $g.title }}</h2>
+  <p>{{ $g.text }}</p>
+  <ul class="cards">{{ range $g.leads }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+  {{ if gt $g.total (len $g.leads) }}
+  <p>See all:
+    {{ $links := slice }}
+    {{ range partial "reasons.html" . }}
+      {{ $r := . }}{{ $n := 0 }}
+      {{ if in $g.kinds .kind }}{{ range $cold }}{{ if in (.now_kinds | default slice) $r.kind }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ end }}
+      {{ if $n }}{{ $links = $links | append (printf `<a href="%s?now=%s">%s</a> (%d)` $all .kind .label $n) }}{{ end }}
+    {{ end }}
+    {{ delimit $links ", " | safeHTML }}
+  </p>
+  {{ end }}
+</section>
+{{ end }}
+{{ if not $used }}{{/* data from before reasons were recorded */}}
+<section aria-labelledby="top">
+  <h2 id="top">Strongest cold leads</h2>
+  <ul class="cards">{{ range first 12 (where $cold "commercial" true) }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+</section>
+{{ end }}
+
+<section aria-labelledby="hiring">
+  <h2 id="hiring">Hiring now</h2>
+  <p>Docs roles we came across while looking for leads. For a full search, use <a href="https://findmyrole.dev/">findmyrole.dev</a>.</p>
+  {{ if $hiring }}
+    <ul class="cards">{{ range $hiring }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
+  {{ else if $hiringPicks }}
+    <p>Every confirmed docs role this week is in the editor’s picks above.</p>
+  {{ else }}
+    <p>We found no confirmed docs roles in the latest run. The leads below are cold: no one has posted a docs job.</p>
+  {{ end }}
+</section>
 
 <section aria-labelledby="choose">
   <h2 id="choose">What do you want to do?</h2>
@@ -52,46 +127,7 @@
   </ul>
 </section>
 
-{{ if $picks }}
-<section aria-labelledby="picks">
-  <h2 id="picks">Editor’s picks</h2>
-  <ul class="cards">{{ range $picks }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
-</section>
-{{ end }}
-
-<section aria-labelledby="hiring">
-  <h2 id="hiring">Hiring now</h2>
-  {{ if $hiring }}
-    <ul class="cards">{{ range $hiring }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
-  {{ else if $hiringPicks }}
-    <p>Every confirmed docs role this week is in the editor’s picks above.</p>
-  {{ else }}
-    <p>We found no confirmed docs roles in the latest run. The leads below are cold: no one has posted a docs job.</p>
-  {{ end }}
-</section>
-
-<section aria-labelledby="top">
-  <h2 id="top">Strongest cold leads</h2>
-  <p>Companies with signs of a business, such as pricing or a careers page. Higher scores mean more or stronger signs. They don’t predict your chance of getting hired.</p>
-  <ul class="cards">{{ range $top }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
-</section>
-
-<section aria-labelledby="new">
-  <h2 id="new">New this week</h2>
-  {{ if gt (mul 2 (len $new)) (len $leads) }}
-    <p>Tracking history is still short, so {{ len $new }} of {{ len $leads }} leads count as new. This section will fill in as more weeks are collected.</p>
-  {{ else if $new }}
-    {{ $shown := slice }}
-    {{ range $new }}{{ if and (not .hiring_now) (not .pick) (not (in $topKeys (partial "lead.html" .).key)) }}{{ $shown = $shown | append . }}{{ end }}{{ end }}
-    {{ with first 10 $shown }}
-      <ul class="cards">{{ range . }}{{ partial "card.html" (dict "lead" . "heading" 3) }}{{ end }}</ul>
-    {{ end }}
-    <p><a href="{{ $all }}?new=1">See all {{ len $new }} new leads</a></p>
-  {{ else }}
-    <p>No new leads were found in the last seven days.</p>
-  {{ end }}
-</section>
-
+{{ with $new }}<p><a href="{{ $all }}?new=1">See the {{ len . }} leads that are new this week</a></p>{{ end }}
 <p><a class="button" href="{{ $all }}">Browse all {{ len $leads }} leads</a></p>
 {{ with resources.Get "js/leads.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
 {{ end }}

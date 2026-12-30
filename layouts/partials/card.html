@@ -3,7 +3,7 @@
 {{ $v := partial "lead.html" $l }}
 {{ $roles := delimit ($l.hiring_roles | default slice) " " }}
 {{ $possible := delimit ($l.possible_roles | default slice) ", " }}
-<li class="card" data-key="{{ $v.key }}" data-track="{{ $v.track }}" data-source="{{ delimit $v.types " " }}" data-docs="{{ $v.status }}" data-platform="{{ $v.platform }}"{{ if $v.isNew }} data-new{{ end }}{{ if $l.hiring_now }} data-hiring{{ end }}{{ if $l.pick }} data-pick{{ end }} data-search="{{ lower (printf "%s %s %s %s %s %s %s %s %s" $v.name ($l.repo | default "") ($l.domain | default "") $v.about $v.why $v.platform $roles $possible ($l.note | default "")) }}">
+<li class="card" data-key="{{ $v.key }}" data-track="{{ $v.track }}" data-source="{{ delimit $v.types " " }}" data-docs="{{ $v.status }}" data-platform="{{ $v.platform }}" data-now="{{ delimit $v.nowKinds " " }}"{{ if $v.isNew }} data-new{{ end }}{{ if $l.hiring_now }} data-hiring{{ end }}{{ if $l.pick }} data-pick{{ end }} data-search="{{ lower (printf "%s %s %s %s %s %s %s %s %s" $v.name ($l.repo | default "") ($l.domain | default "") $v.about $v.why $v.platform $roles $possible ($l.note | default "")) }}">
   <article>
     <div class="card-top">
       <span class="tag tag-{{ $v.kindClass }}">{{ $v.kind }}</span>
@@ -14,7 +14,9 @@
     {{ printf "<h%d class=card-name>%s</h%d>" .heading (htmlEscape $v.name) .heading | safeHTML }}
     {{ with $v.about }}<p class="about">{{ . }}</p>{{ end }}
     {{ with $l.note }}<p class="note"><strong>Editor’s note:</strong> {{ . }}</p>{{ end }}
-    <p class="why"><strong>Why it’s here:</strong> {{ $v.why }}</p>
+    {{ with $v.nowSigns }}<p class="why"><strong>Why now:</strong> {{ delimit . "; " | strings.FirstUpper }}.</p>{{ end }}
+    {{ if $v.showWhy }}<p class="why"><strong>{{ cond (gt (len $v.nowSigns) 0) "What we found" "Why it’s here" }}:</strong> {{ $v.why }}</p>{{ end }}
+    {{ with $v.paySigns }}<p class="why"><strong>Signs they can pay:</strong> {{ delimit . ", " | strings.FirstUpper }}.</p>{{ end }}
     {{ if and $possible (not $l.hiring_roles) }}<p class="why"><strong>Possible role, unconfirmed:</strong> {{ $possible }}</p>{{ end }}
     <p class="next"><strong>{{ $v.trackInfo.label }}.</strong> {{ $v.hint }}</p>
     <ul class="facts">

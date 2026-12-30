@@ -1,0 +1,20 @@
+{{/* Short scoring overview for the home page. The full rules are in content/guide.md: change both together. */}}
+<details class="scoring">
+  <summary>How scoring works</summary>
+  <p>A company is listed only if it shows a sign that it can pay and a recent reason to reach out. The score then ranks it, up to 115. More points mean more or stronger signs, not a better chance of being hired.</p>
+  <h3>Where a lead starts</h3>
+  <dl>
+    <div><dt>Open docs role</dt><dd>85, or 70–80 from a Hacker News post</dd></div>
+    <div><dt>New SDK, or a docs commit</dt><dd>50 (35 for <code>llms.txt</code> or Vale)</dd></div>
+    <div><dt>Hiring: Hacker News or Y Combinator</dt><dd>45</dd></div>
+    <div><dt>Open docs issue</dt><dd>40</dd></div>
+    <div><dt>Recent Y Combinator startup</dt><dd>38</dd></div>
+    <div><dt>Show HN launch</dt><dd>35</dd></div>
+  </dl>
+  <h3>What moves it</h3>
+  <ul>
+    <li><strong>Up:</strong> no docs site found or early docs, signs of a business, developer relations or engineering openings, being found through more than one source, and growing GitHub stars.</li>
+    <li><strong>Down:</strong> no signs of a business.</li>
+  </ul>
+  <p>Sources start at different points, so compare scores within a section, not across the page. Each card’s <strong>Details</strong> lists its exact points. <a href="{{ (site.GetPage "guide").RelPermalink }}#what-scores-mean">Full scoring rules</a></p>
+</details>

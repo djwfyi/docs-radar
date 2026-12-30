@@ -27,7 +27,7 @@
     var el = form.elements[name];
     return el.type === "checkbox" ? (el.checked ? "1" : "") : el.value.trim();
   }
-  var names = ["q", "track", "source", "docs", "platform", "hiring", "pick", "new", "hidden"];
+  var names = ["q", "track", "now", "source", "docs", "platform", "hiring", "pick", "new", "hidden"];
 
   function apply() {
     if (!form) {
@@ -41,6 +41,7 @@
     cards.forEach(function (c) {
       var d = c.dataset;
       var ok = (!f.track || d.track === f.track) &&
+        (!f.now || d.now.split(" ").indexOf(f.now) > -1) &&
         (!f.source || d.source.split(" ").indexOf(f.source) > -1) &&
         (!f.docs || d.docs === f.docs) &&
         (!f.platform || d.platform === f.platform) &&

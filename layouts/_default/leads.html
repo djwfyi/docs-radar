@@ -14,7 +14,7 @@
 {{ $platforms := slice }}
 {{ range $leads }}{{ $platforms = $platforms | append (.platform | default "Greenfield / None") }}{{ end }}
 <h1>{{ .Title }}</h1>
-<p class="lede">Companies and projects that may need docs help, strongest signs first. Most are cold leads, not job posts. <a href="{{ (site.GetPage "guide").RelPermalink }}">What the labels mean</a></p>
+<p class="lede">Companies that may need docs help, with a sign they can pay and a recent reason to reach out. Most are cold leads, not job posts. <a href="{{ (site.GetPage "guide").RelPermalink }}">What the labels mean</a></p>
 
 <form id="filters" class="filters js-only" role="search" aria-label="Leads">
   <div class="field search">
@@ -28,10 +28,16 @@
         <select id="track" name="track"><option value="">Anything</option>
           {{ range slice "Full-Time Pitch" "0→1 Contract" "Docs Rescue" "Portfolio PR" }}<option value="{{ . }}">{{ (partial "track.html" .).label }}</option>{{ end }}
         </select></div>
+      <div class="field"><label for="now">Why now</label>
+        <select id="now" name="now"><option value="">Any reason</option>
+          {{ range partial "reasons.html" . }}<option value="{{ .kind }}">{{ .label }}</option>{{ end }}
+        </select></div>
       <div class="field"><label for="source">Where we found it</label>
         <select id="source" name="source"><option value="">Any source</option>
           <option value="HIRING_DOCS_ROLE">Open docs role</option>
           <option value="HN_HIRING_DOCS">HN hiring post</option>
+          <option value="SDK_RELEASED">New SDK</option>
+          <option value="HN_HIRING_COMPANY">HN hiring thread</option>
           <option value="DOC_ISSUE_OPEN">Docs issue</option>
           <option value="DOCS_CONFIG_ADDED">Docs commit</option>
           <option value="SHOW_HN_DEVTOOL">Show HN</option>

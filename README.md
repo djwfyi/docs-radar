@@ -1,14 +1,14 @@
 # docs-radar
 
-docs-radar helps technical writers find companies and projects that may need docs help. Once a week it checks public sources, scores what it finds, and publishes the results:
+docs-radar helps technical writers find companies that may need docs help, including ones that don't know it yet. It is a cold sales list, not a job board. Once a week it checks public sources, scores what it finds, and publishes the results:
 
 **https://radar.djw.fyi/**
 
-Most leads are not job posts. A lead means the collector found a sign that someone may need a writer. The site's [Guide](https://radar.djw.fyi/guide/) explains the labels, scores, and known limits.
+A company is listed only if it shows a sign that it can pay and a recent reason to reach out. The site's [Guide](https://radar.djw.fyi/guide/) explains the labels, scores, and known limits.
 
 ## Sources
 
-- **GitHub:** commits that add or migrate docs, and open docs issues
+- **GitHub:** commits that add or migrate docs, open docs issues, and newly published SDKs
 - **Hacker News:** Show HN launches, "Who is hiring?", and "Freelancer? Seeking freelancer?"
 - **Y Combinator:** recent batches, and larger companies that are hiring, from the [yc-oss API](https://github.com/yc-oss/api)
 - **Company sites:** docs, pricing, and careers pages

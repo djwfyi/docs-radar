@@ -302,7 +302,8 @@ class FailedCollectors(unittest.TestCase):
             before = out.read_text()
             names = {"collect_github_doc_issues": "DOC_ISSUE_OPEN", "collect_github_docs_configs": "DOCS_CONFIG_ADDED",
                      "collect_show_hn_devtools": "SHOW_HN_DEVTOOL", "collect_yc_companies": "YC_BATCH",
-                     "collect_yc_hiring": "YC_HIRING", "collect_hn_hiring_threads": "HN_HIRING_DOCS"}
+                     "collect_yc_hiring": "YC_HIRING", "collect_hn_hiring_threads": "HN_HIRING_DOCS",
+                     "collect_new_sdks": "SDK_RELEASED", "collect_hn_companies": "HN_HIRING_COMPANY"}
             patches = [mock.patch.object(fs, fn, return_value=results.get(kind, [])) for fn, kind in names.items()]
             patches += [mock.patch.object(fs, "enrich_with_site_signals", return_value=[]),
                         mock.patch.object(sys, "argv", ["x", "--out", str(out), "--seen", str(Path(tmp) / "seen.json")]),
@@ -320,14 +321,119 @@ class FailedCollectors(unittest.TestCase):
             return code, out.read_text() != before, gh.read_text() if gh.exists() else "", json.loads(out.read_text())["leads"]
 
     def test_main(self):
-        fresh = {k: [self.old(f"{k}{i}".lower(), kind=k, stars=0, score_breakdown="", detail="") for i in range(3)]
+        ok = {"pay_signs": ["pricing page"], "devrel_roles": ["Developer Advocate"]}
+        fresh = {k: [self.old(f"{k}{i}".lower(), kind=k, stars=0, score_breakdown="", detail="", **ok) for i in range(3)]
                  for k in fs.CORE_COLLECTORS}
         code, changed, output, leads = self.run_main(fresh, [])
-        self.assertEqual((code, changed, output, len(leads)), (0, True, "failed=\n", 15))
-        code, changed, output, leads = self.run_main({**fresh, "DOC_ISSUE_OPEN": []}, [self.old(1)])
-        self.assertEqual((code, output, len(leads)), (0, "failed=DOC_ISSUE_OPEN\n", 13))
+        self.assertEqual((code, changed, output, len(leads)), (0, True, "failed=\n", 21))
+        code, changed, output, leads = self.run_main({**fresh, "DOC_ISSUE_OPEN": []}, [self.old(1, **ok), self.old(2)])
+        self.assertEqual((code, output, len(leads)), (0, "failed=DOC_ISSUE_OPEN\n", 19))  # 18 and the one carried lead that can pay
         code, changed, _, _ = self.run_main({}, [self.old(1)])
         self.assertEqual((code, changed), (1, False))
+
+
+class BoardOwnership(unittest.TestCase):
+    def test_owns_board(self):
+        for token, domain in (("usekernel", "kernel.sh"), ("sieve", "sievedata.com"), ("apollo-graphql", "apollographql.com"),
+                              ("sauna.ai", "sauna.ai"), ("pulse", "runpulse.com"), ("bem", "bem.ai"), ("avent-industrial-inc", "aventindustrial.com")):
+            self.assertTrue(fs.owns_board(token, domain), token)
+        for token, domain in (("Pear-VC", "spurtest.com"), ("sigmacomputing", "getcargo.io"), ("Antares", "artifact.engineer"), ("arcteryx", "arc.dev")):
+            self.assertFalse(fs.owns_board(token, domain), token)
+        self.assertTrue(fs.owns_board("bigbrand", "xyz.io", ["Big Brand"]))
+
+    def test_other_company_jobs_are_not_credited(self):
+        feed = {"jobs": [{"title": "Technical Writer", "jobUrl": "u"}]}
+        out = probe('<a href="https://jobs.ashbyhq.com/globex">Our customer is hiring</a>', feed)
+        self.assertEqual((out["ats"], out["docs_roles"]), ("", []))
+        both = '<a href="https://jobs.ashbyhq.com/globex">x</a><a href="https://jobs.ashbyhq.com/acme">y</a>'
+        self.assertEqual(probe(both, feed)["ats_token"], "acme")
+
+    def test_own_careers_address_that_redirects_to_a_board_counts(self):
+        def fake(url, timeout=3):
+            if url == "https://acme.com":
+                return Resp("home", url=url)
+            if url == "https://acme.com/careers":
+                return Resp("board", url="https://jobs.ashbyhq.com/oldname")
+            return Resp(data={"jobs": [{"title": "Docs Lead", "jobUrl": "u"}]}) if "api.ashbyhq.com" in url else None
+        with mock.patch.object(fs, "_fetch", fake):
+            self.assertEqual(fs.probe_company_site("acme.com")["docs_roles"], ["Docs Lead"])
+
+    def test_pricing_needs_a_link(self):
+        for page, expected in (("<p>We compare pricing models.</p>", False), ('<a href="/pricing">Plans</a>', True)):
+            with mock.patch.object(fs, "_fetch", lambda url, timeout=3: Resp(page, url=url) if url == "https://acme.com" else None):
+                self.assertEqual(fs.probe_company_site("acme.com")["commercial"], expected, page)
+
+
+class OutreachRule(unittest.TestCase):
+    @staticmethod
+    def lead(kind="YC_BATCH", **kw):
+        return dict({"signal_type": kind, "signal_types": [kind], "docs_status": "none_found", "opportunity_track": "0→1 Contract"}, **kw)
+
+    def test_needs_money_and_a_reason(self):
+        pay = {"pay_signs": ["pricing page"]}
+        for lead, expected in (
+            (self.lead(**pay), False), (self.lead(new_batch=True), False), (self.lead(new_batch=True, **pay), True),
+            (self.lead(new_batch=True, description="Unmanned cargo airplanes", **pay), False),
+            (self.lead(new_batch=True, description="Cloud inference for robotics", **pay), True),
+            (self.lead(devrel_roles=["DevRel"], **pay), True), (self.lead("SDK_RELEASED"), False), (self.lead("SDK_RELEASED", **pay), True),
+            (self.lead("HN_HIRING_COMPANY", commercial=True), True), (self.lead("HN_HIRING_DOCS", hiring_now=True), True),
+        ):
+            self.assertEqual(fs.apply_outreach_rule(lead), expected, lead)
+
+    def test_pitch_matches_docs_status(self):
+        for status, words in (("none_found", "found no docs site"), ("found", "own quickstart"), ("unverified", "own quickstart")):
+            lead = self.lead("SDK_RELEASED", pay_signs=["x"], docs_status=status)
+            fs.apply_outreach_rule(lead)
+            self.assertIn(words, lead["opportunity_hint"])
+
+    def test_changes_and_listing_date(self):
+        week = ScoringOverTime()
+        base = {"signal_type": "YC_HIRING", "docs_status": "none_found", "pay_signs": ["x"], "hiring_engineers": 4, "score_breakdown": ""}
+        later = {**base, "docs_status": "found", "platform": "Mintlify", "hiring_engineers": 8}
+        runs = week.weeks([[week.lead(**base)], [week.lead(**later)]] + [[week.lead(**later)] for _ in range(5)])
+        self.assertEqual([sorted(x["changes"]) for x in runs], [[]] + [["docs_appeared", "eng_jump"]] * 5 + [[]])
+        self.assertEqual([x["listed_since"] for x in runs], [""] + ["2026-12-08"] * 6)
+
+
+class NewSources(unittest.TestCase):
+    def test_hn_names(self):
+        for line, name in (("Zoo -- https://zoo.dev/ -- Los Angeles (hybrid) or US remote", "Zoo"), ("Acme (https://acme.com) | Engineer | Remote", "Acme"),
+                           ("Acme (YC S24) | Remote", "Acme"), ("REMOTE | Acme-Corp | Engineer", "Acme-Corp"), ("https://x.co", "HN employer")):
+            self.assertEqual(fs._hn_company_name(line), name)
+
+    def test_name_resembles_domain(self):
+        self.assertEqual(fs._matching_name("Acme Inc", "acme.com", []), "Acme Inc")
+        self.assertEqual(fs._matching_name("Cologne, Germany", "umh.app", ["Home", "UMH"]), "UMH")
+        self.assertEqual(fs._matching_name("Sales Manager", "acme.com", ["Home"]), "acme.com")
+
+    def test_hn_companies(self):
+        def post(n, text, url, parent="1"):
+            return {"objectID": n, "parent_id": parent, "comment_text": f'{text} | Remote<p>Our API. <a href="{url}">x</a>'}
+        posts = [post(1, "Dev | Engineer", "https://dev.com"), post(2, "Golf | Engineer", "https://golf.com"), post(3, "Reply", "https://r.com", "9"),
+                 post(4, "Docs | Technical Writer", "https://docsrole.com"), post(5, "City | Engineer", "https://careers.sf.gov"),
+                 post(6, "Big | Engineer", "https://big.com"), post(7, "Board | Engineer", "https://grnh.se/abc")]
+        def hn(endpoint, params):
+            return posts if endpoint == "search" else [{"objectID": "1", "title": "Ask HN: Who is hiring? (December 2026)"}]
+        def site(domain):
+            return {"summary": "Golf simulators" if domain == "golf.com" else "The API for x", "description": "d", "eng_roles": 99 if domain == "big.com" else 2}
+        with mock.patch.object(fs, "_hn_search", hn), mock.patch.object(fs, "cached_company_site", site), \
+                mock.patch.object(fs, "probe_docs_infrastructure", return_value=("Greenfield / None", "e", False)):
+            leads = fs.collect_hn_companies()
+        self.assertEqual([(x["name"], x["domain"], x["score"], x["hn_month"]) for x in leads], [("Dev", "dev.com", 57, "December 2026")])
+
+    def test_new_sdks(self):
+        def repo(login, name="acme-sdk", kind="Organization", description="Python SDK", stars=30):
+            return {"full_name": f"{login}/{name}", "name": name, "owner": {"login": login, "type": kind}, "description": description,
+                    "stargazers_count": stars, "html_url": "u", "homepage": "", "created_at": ""}
+        found = [repo("acme"), repo("acme", "acme-sdk-go", stars=5), repo("person", kind="User"), repo("nvidia"), repo("fan", description="Unofficial SDK"),
+                 repo("other", "website"), repo("nosite"), repo("huge")]
+        orgs = {"acme": {"name": "Acme", "blog": "https://acme.com", "public_repos": 5}, "nosite": {"public_repos": 1},
+                "huge": {"blog": "https://huge.com", "public_repos": 500}}
+        with mock.patch.object(fs, "gh_search_window", return_value=found), \
+                mock.patch.object(fs, "gh_get", lambda url, **kw: Resp(data=orgs[url.rsplit("/", 1)[1]])), \
+                mock.patch.object(fs, "probe_docs_infrastructure", return_value=("Mintlify", "e", True)):
+            leads = fs.collect_new_sdks()
+        self.assertEqual([(x["name"], x["sdk_repo"], x["score"]) for x in leads], [("Acme", "acme/acme-sdk", 57)])
 
 
 class YCHiring(unittest.TestCase):

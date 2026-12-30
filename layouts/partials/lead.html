@@ -50,6 +50,10 @@
   {{ $source = "Docs issue" }}{{ $why = $summary | replaceRE `^Open issue \([^)]*\): ` "Open docs issue: " }}
 {{ else if eq $type "DOCS_CONFIG_ADDED" }}
   {{ $source = "Docs commit" }}{{ $why = replaceRE `^Commit: ` "Recent docs commit: " $summary }}
+{{ else if eq $type "SDK_RELEASED" }}
+  {{ $source = "New SDK" }}{{ $why = $summary }}
+{{ else if eq $type "HN_HIRING_COMPANY" }}
+  {{ $source = "HN hiring thread" }}{{ $why = $summary }}
 {{ else if eq $type "HN_HIRING_DOCS" }}
   {{ $source = "HN hiring post" }}{{ $why = $summary }}
 {{ else if eq $type "HIRING_DOCS_ROLE" }}
@@ -68,7 +72,8 @@
   {{ $linkText = cond (eq $link ($l.careers_url | default "")) "View careers page" "View job" }}
 {{ else if eq $type "DOC_ISSUE_OPEN" }}{{ $linkText = "View issue" }}
 {{ else if eq $type "DOCS_CONFIG_ADDED" }}{{ $linkText = "View commit" }}
-{{ else if and $l.hn_url (in (slice "HN_HIRING_DOCS" "SHOW_HN_DEVTOOL") $type) }}
+{{ else if eq $type "SDK_RELEASED" }}{{ $linkText = "View SDK" }}
+{{ else if and $l.hn_url (in (slice "HN_HIRING_DOCS" "SHOW_HN_DEVTOOL" "HN_HIRING_COMPANY") $type) }}
   {{ $link = $l.hn_url }}{{ $linkText = "View HN post" }}
 {{ else if $l.yc_url }}{{ $link = $l.yc_url }}{{ $linkText = "View YC page" }}
 {{ else }}{{ $linkText = "View website" }}{{ end }}
@@ -90,12 +95,17 @@
 
 {{ $updated := time.AsTime (substr (hugo.Data.signals.updated_at | default "1970-01-01") 0 10) }}
 {{ $isNew := false }}
-{{ with $l.first_seen }}{{ $isNew = ge . (($updated.AddDate 0 0 -6).Format "2006-01-02") }}{{ end }}
+{{/* A company can be known for weeks before it has a reason to be listed. */}}
+{{ with $l.listed_since | default $l.first_seen }}{{ $isNew = ge . (($updated.AddDate 0 0 -6).Format "2006-01-02") }}{{ end }}
 
+{{/* The specific commit, issue, role or launch. For other sources the reasons below say it all. */}}
+{{ $nowSigns := $l.now_signs | default slice }}
+{{ $showWhy := or (not $nowSigns) (in (slice "DOC_ISSUE_OPEN" "DOCS_CONFIG_ADDED" "HN_HIRING_DOCS" "HIRING_DOCS_ROLE") $type) }}
 {{ $types := $l.signal_types | default (slice $type) }}
 {{ return (dict
   "key" ($l.repo | default $l.domain | default $l.url)
   "name" $name "about" $about "why" $why "source" $source "types" $types
+  "showWhy" $showWhy "nowSigns" $nowSigns "nowKinds" ($l.now_kinds | default slice) "paySigns" ($l.pay_signs | default slice)
   "status" $status "statusText" $statusText "platform" $platform "evidence" $evidence
   "link" $link "linkText" $linkText "others" $others
   "track" $track "trackInfo" (partial "track.html" $track) "hint" ($l.opportunity_hint | default "")

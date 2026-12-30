@@ -18,8 +18,8 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
-from urllib.parse import urljoin, urlparse
+from typing import Dict, Iterable, List, Optional, Tuple
+from urllib.parse import unquote, urljoin, urlparse
 
 import requests
 
@@ -1226,7 +1226,7 @@ ISSUE_STAR_BONUS = ((5000, 15), (1000, 12), (100, 8), (15, 4))      # (minimum s
 COMMIT_STAR_BONUS = ((1000, 25), (100, 20), (25, 10))
 COMMIT_AUX_STAR_BONUS = ((250, 20), (25, 10))
 NO_BUSINESS_PENALTY = 20         # GitHub and Show HN leads with no pricing, demo, careers page or job board
-BUSINESS_CHECKED_SIGNALS = {"DOC_ISSUE_OPEN", "DOCS_CONFIG_ADDED", "SHOW_HN_DEVTOOL"}
+BUSINESS_CHECKED_SIGNALS = {"DOC_ISSUE_OPEN", "DOCS_CONFIG_ADDED", "SHOW_HN_DEVTOOL", "SDK_RELEASED", "HN_HIRING_COMPANY"}
 
 ORG_MAX_PUBLIC_REPOS = 60        # owners with more than this are treated as mature enterprises
 
@@ -1243,6 +1243,14 @@ YC_HIRING_MIN_TEAM = 10          # YC companies marked as hiring: big enough to 
 YC_HIRING_MAX_TEAM = 200         # ...small enough to lack a docs team
 YC_HIRING_MIN_ENG = 3            # open engineering roles that qualify a developer product without a docs role
 YC_HIRING_MAX_LEADS = 80
+
+SDK_LOOKBACK_DAYS = 45           # a new SDK stays a reason to reach out for longer than one run
+SDK_MIN_STARS = 2                # drops most empty and test repos
+SDK_MAX_ORGS = 80                # organization profiles read per run
+SDK_STAR_BONUS = ((100, 8), (25, 5))
+HN_COMPANY_THREADS = 2           # monthly "Who is hiring?" threads read for companies
+HN_COMPANY_MAX_ENG = 40          # more open engineering roles than this suggests a docs team already exists
+ENG_JUMP = (3, 1.5)              # new engineering openings since the last run: count and ratio
 
 STAR_RISING = (10, 0.02)         # new stars since the previous weekly run: count and share of the total
 STAR_FAST = (25, 0.05)
@@ -1342,9 +1350,11 @@ EARLY_TEXT_RE = re.compile(
     re.IGNORECASE,
 )
 COMMERCIAL_HINT_RE = re.compile(
-    r"(book a demo|request a demo|get a demo|contact sales|start (?:your )?free trial|\bpricing\b)",
+    r"(book a demo|request a demo|get a demo|contact sales|start (?:your )?free trial)",
     re.IGNORECASE,
 )
+# The word "pricing" in running text says nothing. A link to a pricing page does.
+PRICING_LINK_RE = re.compile(r"href=[\"'][^\"']*\bpricing\b", re.IGNORECASE)
 
 ATS_PATTERNS = [
     ("greenhouse", re.compile(r"greenhouse\.io/embed/job_board(?:/js)?\?for=([A-Za-z0-9_-]+)", re.IGNORECASE)),
@@ -1375,6 +1385,7 @@ COMPANY_URL_SKIP = (
     "smartrecruiters.com", "myworkdayjobs.com", "jobvite.com", "pinpointhq.com", "gem.com",
     "workatastartup.com", "join.com", "welcometothejungle.com", "typeform.com", "tally.so",
     "airtable.com", "medium.com", "substack.com", "techcrunch.com", "wikipedia.org",
+    "grnh.se", "indeed.com", "lnkd.in", "glassdoor.com", "crunchbase.com",
 )
 
 HN_THREAD_KINDS = (
@@ -1392,15 +1403,58 @@ GENERIC_HN_SEGMENTS = re.compile(
 )
 
 
-def find_ats(*blobs: str) -> Tuple[str, str]:
-    """Find a public ATS board (Greenhouse, Lever, Ashby, Workable) referenced in page HTML or a URL."""
+def _plain(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", unquote(text or "").lower())
+
+
+def page_identity(page_html: str) -> dict:
+    """The site's own words about itself: {"names": [...], "summary": title and description}."""
+    def meta(key: str) -> str:
+        for tag in re.findall(r"<meta\b[^>]*>", page_html, re.IGNORECASE):
+            if re.search(rf"(?:name|property)=[\"']{re.escape(key)}[\"']", tag, re.IGNORECASE):
+                m = re.search(r"content=(\"[^\"]*\"|'[^']*')", tag, re.IGNORECASE)
+                if m:
+                    return html.unescape(m.group(1)[1:-1]).strip()
+        return ""
+
+    m = re.search(r"<title[^>]*>(.*?)</title>", page_html, re.IGNORECASE | re.DOTALL)
+    title = _strip_tags(m.group(1)) if m else ""
+    description = meta("description") or meta("og:description")
+    names = [meta("og:site_name")] + re.split(r"\s*[|:\u2013\u2014\u00b7]\s*|\s+-\s+", title)
+    return {
+        "names": [n for n in names if n and len(n) <= 30],
+        "description": re.sub(r"\s+", " ", description or title)[:200],
+        "summary": f"{title} {description}",
+    }
+
+
+def owns_board(token: str, domain: str, names: Iterable[str] = ()) -> bool:
+    """
+    True when a job board's ID looks like this company. Pages also link to the boards of customers,
+    investors and partners, and those jobs must not be credited to the company.
+    """
+    board = _plain(token)
+    labels = [_plain(x) for x in domain.lower().split(".")[:-1]] + [_plain(domain)]
+    for own in labels + [_plain(n) for n in names]:
+        if own and board == own:
+            return True
+        if min(len(own), len(board)) >= 4 and (own in board or board in own):
+            return True
+    return False
+
+
+def find_ats(*blobs: str, domain: str = "", names: Iterable[str] = ()) -> Tuple[str, str]:
+    """
+    Find a public ATS board (Greenhouse, Lever, Ashby, Workable) referenced in page HTML or a URL.
+    With a domain, boards that belong to someone else are skipped.
+    """
     for blob in blobs:
         if not blob:
             continue
         for ats, pattern in ATS_PATTERNS:
             for m in pattern.finditer(blob):
                 token = m.group(1)
-                if token.lower() in ATS_TOKEN_SKIP:
+                if token.lower() in ATS_TOKEN_SKIP or (domain and not owns_board(token, domain, names)):
                     continue
                 return ats, token
     return "", ""
@@ -1533,6 +1587,7 @@ def _apply_jobs(out: dict, jobs: List[dict], source: str) -> None:
     docs_jobs = [j for j in jobs if j["title"] in docs]
     out["docs_roles"] = docs[:5]
     out["adjacent_roles"] = adjacent[:5]
+    out["devrel_url"] = next((j["url"] for j in jobs if adjacent and j["title"] == adjacent[0]), "")
     out["eng_roles"] = eng
     # Contract terms count only on the docs roles; a contract recruiter says nothing about writers.
     out["contract_roles"] = sum(
@@ -1550,7 +1605,8 @@ def probe_company_site(root_domain: Optional[str]) -> dict:
     out: dict = {
         "commercial": False, "has_pricing": False, "careers_url": "", "ats": "", "ats_token": "",
         "docs_roles": [], "adjacent_roles": [], "eng_roles": 0, "contract_roles": 0, "role_urls": {},
-        "possible_roles": [], "role_source": "", "reachable": False,
+        "possible_roles": [], "role_source": "", "reachable": False, "has_cta": False, "devrel_url": "",
+        "description": "", "summary": "", "names": [],
     }
     if not root_domain:
         return out
@@ -1559,8 +1615,12 @@ def probe_company_site(root_domain: Optional[str]) -> dict:
     home_html = home.text[:300000] if home is not None and home.status_code == 200 else ""
     home_snip = home_html[:5000]
     out["reachable"] = bool(home_html)
+    identity = page_identity(home_html)
+    out.update(identity)
     if COMMERCIAL_HINT_RE.search(home_html):
-        out["commercial"] = True
+        out["has_cta"] = out["commercial"] = True
+    if PRICING_LINK_RE.search(home_html):
+        out["has_pricing"] = out["commercial"] = True
 
     pricing = _fetch(f"https://{root_domain}/pricing", timeout=4)
     if (
@@ -1584,6 +1644,7 @@ def probe_company_site(root_domain: Optional[str]) -> dict:
     ]
 
     careers_html = ""
+    redirected = ("", "")  # the company's own careers address leads to this board, so it is theirs
     tried = set()
     for url in candidates:
         if url in tried:
@@ -1591,6 +1652,8 @@ def probe_company_site(root_domain: Optional[str]) -> dict:
         tried.add(url)
         host = urlparse(url).netloc.lower()
         is_ats_host = any(k in host for k in ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com"))
+        if is_ats_host and not find_ats(url, domain=root_domain, names=identity["names"])[0]:
+            continue  # someone else's board
         resp = _fetch(url, timeout=4)
         if resp is None or resp.status_code != 200:
             continue
@@ -1598,9 +1661,13 @@ def probe_company_site(root_domain: Optional[str]) -> dict:
             continue  # soft 404 / SPA shell
         out["careers_url"] = resp.url
         careers_html = resp.text[:300000]
+        if not is_ats_host:
+            redirected = find_ats(resp.url)
         break
 
-    ats, token = find_ats(out["careers_url"], careers_html, home_html)
+    ats, token = redirected if redirected[0] else find_ats(
+        out["careers_url"], careers_html, home_html, domain=root_domain, names=identity["names"]
+    )
     if ats:
         out["ats"], out["ats_token"] = ats, token
         if not out["careers_url"]:
@@ -1651,6 +1718,21 @@ def apply_business_check(lead: dict, commercial: bool, known: bool = True) -> No
     lead["score_breakdown"] = " · ".join(parts)
 
 
+def pay_signs(info: dict) -> List[str]:
+    """What on the company's own site suggests that it has money to spend."""
+    signs = []
+    if info.get("has_pricing"):
+        signs.append("pricing page")
+    if info.get("has_cta"):
+        signs.append("sells through demos or trials")
+    n = int(info.get("eng_roles") or 0)
+    if n:
+        signs.append(f"{n} open engineering role{'' if n == 1 else 's'}")
+    elif info.get("careers_url"):
+        signs.append("careers page")
+    return signs
+
+
 def enrich_with_site_signals(leads: List[dict], max_domains: int = 600) -> List[dict]:
     """
     Probe each lead's domain for commercial + hiring signals. Adjusts scores in place and
@@ -1688,6 +1770,13 @@ def enrich_with_site_signals(leads: List[dict], max_domains: int = 600) -> List[
             if info["possible_roles"]:
                 lead["possible_roles"] = info["possible_roles"]
             apply_business_check(lead, bool(info["commercial"]), known=info.get("reachable", True))
+            lead["pay_signs"] = pay_signs(info)
+            if info.get("adjacent_roles"):
+                lead["devrel_roles"] = info["adjacent_roles"][:3]
+                lead["devrel_url"] = info.get("devrel_url", "")
+                if lead.get("signal_type") != "YC_HIRING":  # that collector already counts it
+                    lead["score"] = min(115, lead["score"] + 5)
+                    lead["score_breakdown"] += f" · +5 hiring in developer relations ({info['adjacent_roles'][0]})"
             if info["eng_roles"] >= 3:
                 lead["score"] = min(115, lead["score"] + 5)
                 lead["score_breakdown"] += f" · +5 hiring {info['eng_roles']} engineers"
@@ -1724,6 +1813,7 @@ def enrich_with_site_signals(leads: List[dict], max_domains: int = 600) -> List[
                 "docs_status": base.get("docs_status", ""),
                 "docs_evidence": base.get("docs_evidence", ""),
                 "commercial": True,
+                "pay_signs": pay_signs(info),
                 "hiring_engineers": info["eng_roles"],
                 "early_stage": bool(base.get("early_stage")),
                 "batch": base.get("batch", ""),
@@ -1795,11 +1885,32 @@ def hn_role_line(text: str, kind: str) -> Optional[str]:
     return None
 
 
+def _hn_text(raw: str) -> str:
+    text = html.unescape(re.sub(r"<[^>]+>", " ", raw.replace("<p>", "\n")))
+    return "\n".join(re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines() if ln.strip())
+
+
+def _hn_company_name(text: str) -> str:
+    """The employer's name from a post's header line ("Acme (https://acme.com) | Engineer | Remote")."""
+    first = re.sub(r"\(?\s*(?:https?://|www\.)\S+", " | ", text.splitlines()[0])
+    segments = [seg.strip(" -\u2013\u2014,:()") for seg in re.split(r"\s*[|•]\s*|\s+(?:--|\u2013|\u2014)\s+", first)]
+    segments = [seg for seg in segments if seg and not GENERIC_HN_SEGMENTS.match(seg)]
+    name = re.sub(r"\s*\([^)]*\)?\s*$", "", segments[0]).strip() if segments else ""
+    return (name or "HN employer")[:60]
+
+
+def _matching_name(header: str, domain: str, site_names: List[str]) -> str:
+    """Headers do not always start with the employer, so prefer whichever name resembles the domain."""
+    for name in [header] + site_names:
+        if owns_board(name, domain):
+            return name
+    return domain
+
+
 def _hn_comment_to_lead(hit: dict, kind: str, month: str) -> Optional[dict]:
     raw = hit.get("comment_text") or ""
     hrefs = re.findall(r"href=\"([^\"]+)\"", raw)
-    text = html.unescape(re.sub(r"<[^>]+>", " ", raw.replace("<p>", "\n")))
-    text = "\n".join(re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines() if ln.strip())
+    text = _hn_text(raw)
     if not text:
         return None
     if kind == "freelancer" and "seeking freelancer" not in text[:120].lower():
@@ -1808,11 +1919,7 @@ def _hn_comment_to_lead(hit: dict, kind: str, month: str) -> Optional[dict]:
     if role_line is None:
         return None
 
-    first = text.splitlines()[0]
-    segments = [seg.strip() for seg in re.split(r"\s*[|•]\s*", first) if seg.strip()]
-    segments = [seg for seg in segments if not GENERIC_HN_SEGMENTS.match(seg)]
-    name = re.sub(r"\s*\([^)]*\)\s*$", "", segments[0]).strip() if segments else ""
-    name = (name or "HN employer")[:60]
+    name = _hn_company_name(text)
 
     domain, _site = _first_company_domain(hrefs)
     role_line = role_line[:160]
@@ -2165,6 +2272,7 @@ def collect_yc_companies(limit: int = 200) -> List[dict]:
                 "batch": batch,
                 "team_size": team_size or "",
                 "early_stage": bool(early),
+                "new_batch": batch_rank == 0,
                 "yc_url": f"https://www.ycombinator.com/companies/{comp['slug']}" if comp.get("slug") else "",
                 "score": min(score, 115),
                 "score_breakdown": " · ".join(parts),
@@ -2296,6 +2404,146 @@ def collect_yc_hiring() -> List[dict]:
 
     with ThreadPoolExecutor(max_workers=12) as pool:
         return list(pool.map(build, kept[:YC_HIRING_MAX_LEADS]))
+
+
+def docs_need_points(status: Optional[bool], platform: str) -> Tuple[int, str]:
+    """Shared by the two collectors below: how much room the docs check suggests there is."""
+    if status is False:
+        return 12, "no docs site found"
+    if status is None:
+        return 4, "docs not verified"
+    if platform in ESTABLISHED_PLATFORMS:
+        return 2, f"docs already on {platform}"
+    return 8, "custom or early docs"
+
+
+def collect_hn_companies(threads: int = HN_COMPANY_THREADS) -> List[dict]:
+    """
+    Companies with a developer product that are hiring for anything in HN's "Who is hiring?" threads.
+    The post shows money and growth. Whether users need docs is judged from the company's own homepage,
+    because most posts mention APIs or databases only as part of the job.
+    """
+    stories = _hn_search("search_by_date", {"tags": "story,author_whoishiring", "hitsPerPage": 30})
+    stories = [s for s in stories if "who is hiring" in (s.get("title") or "").lower()][:threads]
+    posts: Dict[str, dict] = {}
+    read = 0
+    for story in stories:
+        sid = str(story.get("objectID"))
+        m = re.search(r"\(([^)]+)\)", story.get("title") or "")
+        for hit in _hn_search("search", {"tags": f"comment,story_{sid}", "hitsPerPage": 1000}):
+            raw = hit.get("comment_text") or ""
+            text = _hn_text(raw)
+            if str(hit.get("parent_id")) != sid or not text:
+                continue
+            read += 1
+            if not YC_DOCS_PRODUCT.search(text) or hn_role_line(text, "hiring"):
+                continue  # posts that name a docs role belong to collect_hn_hiring_threads
+            domain, _url = _first_company_domain(re.findall(r"href=\"([^\"]+)\"", raw))
+            domain = re.sub(r"^(?:careers|jobs)\.", "", domain or "")
+            if domain and not domain.endswith((".gov", ".edu", ".mil")):
+                posts.setdefault(domain, {"text": text, "id": str(hit.get("objectID")), "month": m.group(1) if m else ""})
+
+    def build(item: Tuple[str, dict]) -> Optional[dict]:
+        domain, post = item
+        try:
+            info = cached_company_site(domain)
+            if (
+                not YC_DOCS_PRODUCT.search(info["summary"]) or YC_HARDWARE_TERMS.search(info["description"])
+                or info["eng_roles"] > HN_COMPANY_MAX_ENG or is_blocked_org(domain.split(".")[0])
+            ):
+                return None
+            platform, evidence, has_docs = probe_docs_infrastructure(domain)
+        except Exception as exc:
+            print(f"[!] HN company probe failed for {domain}: {exc}", file=sys.stderr)
+            return None
+        points, why = docs_need_points(has_docs, platform)
+        score, parts = 45 + points, ["45 base (developer product, hiring on HN)", f"+{points} {why}"]
+        early = bool(EARLY_TEXT_RE.search(post["text"]))
+        if early:
+            score += 5
+            parts.append("+5 early-stage language (seed / YC / founding)")
+        hn_url = f"https://news.ycombinator.com/item?id={post['id']}"
+        return {
+            "name": _matching_name(_hn_company_name(post["text"]), domain, info.get("names") or []), "domain": domain, "repo": "", "stars": 0,
+            "url": hn_url, "hn_url": hn_url, "hn_month": post["month"],
+            "signal_type": "HN_HIRING_COMPANY", "category": "outreach_lead",
+            "platform": platform, "docs_status": docs_status(has_docs), "docs_evidence": evidence,
+            "early_stage": early, "score": score, "score_breakdown": " · ".join(parts),
+            "detail": f"Hiring on Hacker News ({post['month']})", "description": info["description"],
+        }
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        leads = [x for x in pool.map(build, posts.items()) if x]
+    print(f"    -> {read} HN posts, {len(posts)} company sites checked, {len(leads)} with a developer product")
+    return leads
+
+
+SDK_QUERIES = (
+    ("new SDKs", f"sdk in:name fork:false stars:>={SDK_MIN_STARS}"),
+    ("official clients", f'"official" client in:description fork:false stars:>={SDK_MIN_STARS}'),
+)
+SDK_NAME_RE = re.compile(r"(?:^|[-_.])sdks?(?:$|[-_.])|[a-z]SDK", re.UNICODE)
+SDK_OFFICIAL_RE = re.compile(r"\bofficial\b.*\b(?:sdk|client|library|cli)\b", re.IGNORECASE)
+SDK_NOT_THEIRS = re.compile(
+    r"\b(unofficial|not affiliated|community[- ]maintained|reverse[- ]engineer\w*|decomp\w*|firmware|mods?|"
+    r"wrapper (?:for|around)|template|boilerplate|example|betting|casino|gambling|vpn)\b", re.IGNORECASE,
+)
+
+
+def collect_new_sdks(days_back: int = SDK_LOOKBACK_DAYS) -> List[dict]:
+    """Organizations that just published an SDK or official API client: outside developers will need docs."""
+    best: Dict[str, dict] = {}
+    for label, terms in SDK_QUERIES:
+        for repo in gh_search_window("repositories", terms, "created", "stars", days_back, 2, f"repo search '{label}'"):
+            owner = repo.get("owner") or {}
+            description = repo.get("description") or ""
+            if (
+                owner.get("type") != "Organization" or not is_early_stage_repo(repo)
+                or not (SDK_NAME_RE.search(repo.get("name") or "") or SDK_OFFICIAL_RE.search(description))
+                or SDK_NOT_THEIRS.search(f"{repo.get('name')} {description}".replace("-", " "))
+            ):
+                continue
+            login = owner["login"]
+            if login not in best or repo.get("stargazers_count", 0) > best[login].get("stargazers_count", 0):
+                best[login] = repo
+    ranked = sorted(best.items(), key=lambda x: -x[1].get("stargazers_count", 0))[:SDK_MAX_ORGS]
+
+    def build(item: Tuple[str, dict]) -> Optional[dict]:
+        login, repo = item
+        resp = gh_get(f"https://api.github.com/orgs/{login}", label=f"org {login}", retry=False)
+        org = resp.json() if resp is not None else {}
+        if int(org.get("public_repos") or 0) > ORG_MAX_PUBLIC_REPOS:
+            return None
+        domain = extract_root_domain(org.get("blog") or "") or extract_root_domain(repo.get("homepage") or "")
+        if not domain:
+            return None
+        try:
+            platform, evidence, has_docs = probe_docs_infrastructure(domain)
+        except Exception as exc:
+            print(f"[!] SDK lead probe failed for {domain}: {exc}", file=sys.stderr)
+            return None
+        stars = int(repo.get("stargazers_count") or 0)
+        points, why = docs_need_points(has_docs, platform)
+        score, parts = 50 + points, ["50 base (new SDK or API client)", f"+{points} {why}"]
+        star_bonus = next((pts for minimum, pts in SDK_STAR_BONUS if stars >= minimum), 0)
+        if star_bonus:
+            score += star_bonus
+            parts.append(f"+{star_bonus} repo traction ({stars}★)")
+        description = (repo.get("description") or "")[:200]
+        return {
+            "name": (org.get("name") or login)[:60], "domain": domain, "repo": repo["full_name"].lower(),
+            "stars": stars, "url": repo.get("html_url") or "", "signal_type": "SDK_RELEASED", "_star_bonus": star_bonus,
+            "sdk_repo": repo["full_name"], "category": "outreach_lead", "platform": platform,
+            "docs_status": docs_status(has_docs), "docs_evidence": evidence,
+            "score": score, "score_breakdown": " · ".join(parts),
+            "detail": f"New SDK or API client: {repo['full_name']} (created {(repo.get('created_at') or '')[:10]})",
+            "description": description,
+        }
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        leads = [x for x in pool.map(build, ranked) if x]
+    print(f"    -> {len(best)} organizations with a new SDK, {len(leads)} with a company site")
+    return leads
 
 
 # ---------------------------------------------------------------------------
@@ -2477,6 +2725,98 @@ def classify_opportunity_track(lead: dict, all_signals: set) -> Tuple[str, str]:
     )
 
 
+def reasons_now(lead: dict) -> List[Tuple[str, str]]:
+    """Recent events that give a writer an opening line: [(kind, plain wording)], strongest first."""
+    types = set(lead.get("signal_types") or [lead.get("signal_type")])
+    changes = lead.get("changes") or {}
+    out: List[Tuple[str, str]] = []
+    if types & {"HIRING_DOCS_ROLE", "HN_HIRING_DOCS"} and lead.get("hiring_now"):
+        out.append(("docs_role", "has an open docs role"))
+    if "SDK_RELEASED" in types:
+        out.append(("sdk", f"published a new SDK or API client ({lead.get('sdk_repo') or lead.get('repo')})"))
+    if "DOCS_CONFIG_ADDED" in types:
+        out.append(("docs_commit", "set up or moved docs in the last two weeks"))
+    if changes.get("docs_appeared"):
+        out.append(("docs_appeared", "a docs site appeared where we had found none"))
+    if lead.get("devrel_roles"):
+        out.append(("devrel", f"hiring in developer relations ({lead['devrel_roles'][0].strip()})"))
+    if "SHOW_HN_DEVTOOL" in types:
+        out.append(("launch", "launched on Hacker News in the last two weeks"))
+    if changes.get("eng_jump"):
+        out.append(("growth", changes["eng_jump"]["text"]))
+    about = lead.get("description") or ""
+    hardware = YC_HARDWARE_TERMS.search(about) and not YC_DEV_TERMS.search(about)
+    if lead.get("new_batch") and not hardware:  # funding alone is no docs reason for a cargo plane
+        out.append(("funded", "just funded, in Y Combinator's newest batch"))
+    if "HN_HIRING_COMPANY" in types:
+        out.append(("hiring", f"hiring on Hacker News ({lead.get('hn_month') or 'recent thread'})"))
+    if "DOC_ISSUE_OPEN" in types:
+        out.append(("docs_issue", "users or maintainers opened a docs issue in the last two weeks"))
+    return out
+
+
+# The case a writer can make. These companies may not know that they need one: (no docs found, otherwise).
+PITCHES = {
+    "sdk": ("Developers can't adopt an SDK they can't get started with, and we found no docs site. Offer to write the quickstart.",
+            "A new SDK needs its own quickstart and reference. Check whether their docs cover it yet, and offer to fill the gap."),
+    "docs_appeared": ("", "They have just started on docs, so it is on their minds. Offer to review the structure before it sets."),
+    "devrel": ("They are about to pay someone to bring developers in, and we found no docs to send them to. Offer to build the first guides.",
+               "They are investing in developers. Better docs make that hire more effective. Bring one page you would improve."),
+    "launch": ("New users are trying it now, and we found no docs site. Go through setup yourself, and show them where a newcomer gets stuck.",
+               "New users are trying it now. Go through setup yourself, and show them where the docs lose a newcomer."),
+    "growth": ("The team is growing faster than its written knowledge. Offer docs that answer repeat questions once.",
+               "The team is growing. Check whether the docs have kept up, and bring one gap you found."),
+    "funded": ("Founders are probably answering setup questions themselves. Offer one small, fixed-price guide that takes that off them.",
+               "They have docs but probably no one who owns them. Bring one specific fix and offer a small, fixed-price project."),
+    "hiring": ("They are paying to grow a developer product, and we found no docs site. Show what a first guide would save their engineers.",
+               "They are paying to grow a developer product. Bring one gap in their docs and what it costs new users."),
+}
+
+
+def apply_outreach_rule(lead: dict) -> bool:
+    """
+    A lead is listed only with both a sign that it can pay and a recent reason to reach out.
+    Fills pay_signs, now_signs and, for cold leads, the pitch. Returns whether the lead qualifies.
+    """
+    reasons = reasons_now(lead)
+    pays = list(lead.get("pay_signs") or [])
+    if lead.get("hiring_now"):
+        pays = ["open docs role"] + [p for p in pays if p != "open docs role"]
+    elif not pays and lead.get("commercial"):
+        pays = ["signs of a business on its site"]  # data from before pay_signs existed
+    lead["pay_signs"], lead["now_signs"] = pays, [text for _kind, text in reasons]
+    lead["now_kinds"] = [kind for kind, _text in reasons]
+    if not lead.get("hiring_now") and lead.get("opportunity_track") != "Portfolio PR":
+        pitch = next((PITCHES[k] for k, _text in reasons if k in PITCHES), None)
+        if pitch and not (reasons[0][0] == "docs_commit"):  # those tracks already have a specific hint
+            lead["opportunity_hint"] = (lead.get("docs_status") == "none_found" and pitch[0]) or pitch[1]
+    return bool(pays and reasons)
+
+
+def keep_qualified(payload: dict) -> None:
+    """Drop leads that fail the outreach rule from the published list. seen.json still remembers them."""
+    kept = [lead for lead in payload["leads"] if apply_outreach_rule(lead)]
+    payload["checked_count"] = len(payload["leads"])
+    payload["leads"] = kept
+    payload["new_count"] = sum(1 for lead in kept if lead.get("is_new"))
+    print(f"    {len(kept)} of {payload['checked_count']} leads have both a sign they can pay and a recent reason to reach out")
+
+
+def detect_changes(prev: Optional[dict], lead: dict, today: datetime.date) -> dict:
+    """Changes since earlier runs, kept for SIGNAL_MEMORY_DAYS: {kind: {"date", "text"}}."""
+    if not prev:
+        return {}
+    cutoff = (today - datetime.timedelta(days=SIGNAL_MEMORY_DAYS)).isoformat()
+    changes = {k: v for k, v in (prev.get("changes") or {}).items() if v.get("date", "") >= cutoff}
+    if prev.get("platform") == "Greenfield / None" and prev.get("domain") and lead.get("docs_status") == "found" \
+            and lead.get("platform") != "Greenfield / None":
+        changes["docs_appeared"] = {"date": today.isoformat(), "text": "docs site appeared"}
+    before, now = int(prev.get("eng_roles") or 0), int(lead.get("hiring_engineers") or 0)
+    if before and now >= before + ENG_JUMP[0] and now >= before * ENG_JUMP[1]:
+        changes["eng_jump"] = {"date": today.isoformat(), "text": f"engineering openings rose from {before} to {now}"}
+    return changes
+
+
 def source_groups(signals: set) -> set:
     """The two YC lists are one source, so matching both is not a second signal."""
     return {"YC" if s.startswith("YC_") else s for s in signals if s}
@@ -2585,7 +2925,8 @@ def merge_with_existing_state(
                 primary["repo"] = secondary["repo"]
             if not primary.get("domain") and secondary.get("domain"):
                 primary["domain"] = secondary["domain"]
-            for extra in ("batch", "team_size", "careers_url", "hn_url", "yc_url", "hiring_roles", "role_url", "docs_status", "docs_evidence", "description", "possible_roles", "commercial", "hiring_engineers"):
+            for extra in ("batch", "team_size", "careers_url", "hn_url", "yc_url", "hiring_roles", "role_url", "docs_status", "docs_evidence", "description", "possible_roles", "commercial", "hiring_engineers",
+                          "pay_signs", "devrel_roles", "devrel_url", "sdk_repo", "new_batch", "hn_month"):
                 if not primary.get(extra) and secondary.get(extra):
                     primary[extra] = secondary[extra]
             if secondary.get("early_stage"):
@@ -2675,8 +3016,17 @@ def merge_with_existing_state(
         track, track_hint = classify_opportunity_track(lead, distinct_signals)
         lead["opportunity_track"] = track
         lead["opportunity_hint"] = track_hint
+        lead["changes"] = detect_changes(prev, lead, today)
+        # "New" on the site means newly listed. Records from before the outreach rule were all listed.
+        listed_since = (prev.get("listed_since", first_seen) if prev else "") or ""
+        if not listed_since and apply_outreach_rule(lead):
+            listed_since = today_str
+        lead["listed_since"] = listed_since
 
         seen_items[k] = {
+            "listed_since": listed_since,
+            "changes": lead["changes"],
+            "eng_roles": int(lead.get("hiring_engineers") or 0) or int((prev or {}).get("eng_roles") or 0),
             "name": lead.get("name", ""),
             "url": lead.get("url", ""),
             "domain": lead_dom,
@@ -2721,7 +3071,9 @@ def merge_with_existing_state(
 # ---------------------------------------------------------------------------
 
 # Collectors that always have results when they work. The two hiring collectors can honestly be empty.
-CORE_COLLECTORS = ("DOC_ISSUE_OPEN", "DOCS_CONFIG_ADDED", "SHOW_HN_DEVTOOL", "YC_BATCH", "YC_HIRING")
+CORE_COLLECTORS = (
+    "DOC_ISSUE_OPEN", "DOCS_CONFIG_ADDED", "SHOW_HN_DEVTOOL", "YC_BATCH", "YC_HIRING", "SDK_RELEASED", "HN_HIRING_COMPANY",
+)
 
 
 def _lead_types(lead: dict) -> set:
@@ -2781,6 +3133,7 @@ def carry_over_leads(payload: dict, previous: List[dict], failed: List[str]) -> 
 SNAPSHOT_FIELDS = (
     "name", "domain", "repo", "url", "role_url", "signal_type", "signal_types", "opportunity_track",
     "score", "hiring_now", "hiring_roles", "first_seen", "docs_status", "platform", "stars", "team_size",
+    "pay_signs", "now_kinds", "listed_since",
 )
 
 
@@ -2858,6 +3211,8 @@ def main() -> None:
         ("YC_HIRING", "Checking larger YC companies that are hiring...", collect_yc_hiring),
         ("HN_HIRING_DOCS", "Scanning HN hiring + freelancer threads for docs/writer roles...",
          lambda: collect_hn_hiring_threads()),
+        ("SDK_RELEASED", "Looking for new SDKs and API clients on GitHub...", collect_new_sdks),
+        ("HN_HIRING_COMPANY", "Finding developer companies that are hiring on HN...", collect_hn_companies),
     ]
     total_steps = len(steps) + 1
     for i, (label, message, collector) in enumerate(steps, 1):
@@ -2896,6 +3251,7 @@ def main() -> None:
     if failed:
         kept = carry_over_leads(payload, previous, failed)
         print(f"::warning::failed collectors: {', '.join(failed)}; kept {kept} of their earlier leads")
+    keep_qualified(payload)
 
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     snapshot_dir = args.snapshots or ("snapshots" if args.out == parser.get_default("out") else None)
